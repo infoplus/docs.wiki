@@ -6,8 +6,8 @@
 * GET /occupies?timestamp={long}  @returns List&lt;Occupy&gt;
 
 ==Parameters==
-* timestamp: unix timestamp(seconds from 1970/01/01), return entities' update timestamp should be >= timestamp
-* optional.
+* timestamp: optional.
+** unix timestamp(seconds from 1970/01/01), only return entities' that last update &gt;= timestamp
 
 ==Data struct==
 *User:
