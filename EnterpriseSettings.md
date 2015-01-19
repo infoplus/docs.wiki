@@ -2,18 +2,18 @@
 即一个企业（学校）的全局配置，不同企业可以有不同配置，可配置项包括：
 
 * 通用
-** Name：企业名称
-** Secret：密钥，用于企业级的API调用
-** Domain：域名，不可修改，用于License发放
-** Hosts：正则表达式，用于未登录时，通过请求的URL来识别企业
-** TIMEZONE：时区，每个企业只能有一个时区作为其时间上的标准
-** TRACKING_ID：Google Analytics的TrackingId，用于对站点行为的一个统计分析
-** COPY_RIGHT：版权说明，现在是页面footer位置，如未配置，使用默认
-** URI_ENGINE：引擎地址，用于后台任务计算URL
-** URI_TASK_CENTER：任务中心地址
-** STORAGE_FILE_EXTS：允许上传的文件扩展名
-** License：授权签名
-** Disabled：停用该租户
+* * Name：企业名称
+* * Secret：密钥，用于企业级的API调用
+* * Domain：域名，不可修改，用于License发放
+* * Hosts：正则表达式，用于未登录时，通过请求的URL来识别企业
+* * TIMEZONE：时区，每个企业只能有一个时区作为其时间上的标准
+* * TRACKING_ID：Google Analytics的TrackingId，用于对站点行为的一个统计分析
+* * COPY_RIGHT：版权说明，现在是页面footer位置，如未配置，使用默认
+* * URI_ENGINE：引擎地址，用于后台任务计算URL
+* * URI_TASK_CENTER：任务中心地址
+* * STORAGE_FILE_EXTS：允许上传的文件扩展名
+* * License：授权签名
+* * Disabled：停用该租户
 
 * 认证
 ** MembershipType：登录类型，可选方式为：BuildIn（内置），OAuth1，OAuth2，ThAuth（清华），CAS
