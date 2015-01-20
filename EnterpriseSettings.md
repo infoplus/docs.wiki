@@ -7,6 +7,7 @@
 * Domain：域名，不可修改，用于License发放
 * Hosts：正则表达式，用于未登录时，通过请求的URL来识别企业
 * TIMEZONE：时区，每个企业只能有一个时区作为其时间上的标准
+* SYSTEM_USER_ID：系统用户的用户Id，用于API办理
 * TRACKING_ID：Google Analytics的TrackingId，用于对站点行为的一个统计分析
 * COPY_RIGHT：版权说明，现在是页面footer位置，如未配置，使用默认
 * URI_ENGINE：引擎地址，用于后台任务计算URL
@@ -54,4 +55,3 @@
 ${task.url}
 </#list>
 </pre>
-
