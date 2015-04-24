@@ -1,15 +1,23 @@
 ==Interface==
 
-* GET /users?timestamp={long}  @returns List&lt;User&gt;
-* GET /depts?timestamp={long}  @returns List&lt;Dept&gt;
-* GET /posts?timestamp={long}  @returns List&lt;Post&gt;
-* GET /occupies?timestamp={long}  @returns List&lt;Occupy&gt;
+* GET /users?timestamp={long}  @returns Response&lt;User&gt;
+* GET /depts?timestamp={long}  @returns Response&lt;Dept&gt;
+* GET /posts?timestamp={long}  @returns Response&lt;Post&gt;
+* GET /occupies?timestamp={long}  @returns Response&lt;Occupy&gt;
 
 ==Parameters==
 * timestamp: optional.
 ** unix timestamp(seconds from 1970/01/01), only return entities' that last update &gt;= timestamp
 
 ==Data struct==
+* Response<T>:
+    {
+    errno: {int},          // 0 for success, else for failed
+    error: {string},       // if failed, user friendly error message
+    entities: List<T>,     
+    total: {int}           // total entity count for pagination. 
+    }
+
 *User:
     { 
     account: {string},
