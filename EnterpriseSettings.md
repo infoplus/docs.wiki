@@ -17,8 +17,9 @@
 * Disabled：停用该租户
 
 ### 认证
-* MembershipType：登录类型，可选方式为：BuildIn（内置），OAuth1，OAuth2，ThAuth（清华），CAS
-* OAUTH_URI_REQUEST：用于OAuth1
+* MembershipType：登录类型，可选方式为：BuildIn（内置），OAuth1，OAuth2，ThAuth（清华），CAS, IDStar（金智）
+
+* OAUTH_URI_REQUEST：仅用于OAuth1
 * OAUTH_URI_AUTH：OAuth1/2共用的Auth接口
 * OAUTH_URI_TOKEN：OAuth1/2共用的Token接口
 * OAUTH_CONSUMER_KEY：OAuth1/2的ConsumerKey
@@ -26,6 +27,10 @@
 * CAS_SERVER_URL_PREFIX：CAS认证方式所需
 * CAS_SERVER_LOGIN_URL：CAS认证方式登录URL
 * TH_APP_ID：清华认证方式所需
+* IDSTAR_USERNAME：TDStar SSO的用户名
+* IDSTAR_PASSWORD：TDStar SSO的密码
+* IDSTAR_PROXY：TDStar的Proxy配置，样例格式：IdentityManager:tcp -p 20000 -h {IP}
+
 * URI_LOGOUT：SSO的登出地址，比如支持retUrl参数
 * MOCK_LOGIN_PASSWORD：伪造登录密码，供调试使用
 
