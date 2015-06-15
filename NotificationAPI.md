@@ -31,13 +31,13 @@
 
 
 # Data struct
-* Response&lt;T&gt;
+Response&lt;T&gt;
       
-        {
-           "errno": {int},            // 成功返回0，失败返回错误号
-           "error": {string},         // 如果有错，返回错误信息，如果成功返回空字符串
-           "entities": [{T}],         // 总是空数组
-           "total": {int}             // entities总数量，总是0 
-        }
+    {
+        "errno": {int},            // 成功返回0，失败返回错误号
+        "error": {string},         // 如果有错，返回错误信息，如果成功返回空字符串
+        "entities": [{T}],         // 总是空数组
+        "total": {int}             // entities总数量，总是0 
+    }
 
 一个典型的成功返回的信息为{ “errno”:0, “error”:””, “total”:0, “entities”:[]} json序列化后的字串
