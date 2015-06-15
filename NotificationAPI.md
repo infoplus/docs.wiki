@@ -7,9 +7,7 @@
 说明
 
 1. put和post都支持，url建议为/Notification，但不是必须的，通知api上可以配置任意url
-
 2. 返回值是Response数据类型（见下方定义）json序列化的字串
-
 
 # Parameter
 参数在body里，是以下格式的json字串，从body里取出后需要解析一下使用
@@ -27,21 +25,19 @@
 
 说明
 
-1. 目前通知的内容仅存在于content字段，其余几个字段body,html,abstract预留备用。
-
-2. users是用户账号数组，可以用于一条消息发送给多个用户，目前基本是一个消息发送给一个用户，但不排除将来扩展。
-
-3. channels是推送方式数组，例如“channels”:["weixin","weibo","qq"] 。
+1. 目前通知的内容仅存在于content字段，其余几个字段body,html,abstract预留备用。    
+2. users是用户账号数组，可以用于一条消息发送给多个用户，目前基本是一个消息发送给一个用户，但不排除将来扩展。    
+3. channels是推送方式数组，例如“channels”:["weixin","weibo","qq"] 。    
 
 
 # Data struct
 * Response&lt;T&gt;
       
-        {
-            "errno": {int},            // 成功返回0，失败返回错误号
-            "error": {string},         // 如果有错，返回错误信息，如果成功返回空字符串
-            "entities": [{T}],         // 总是空数组
-            "total": {int}             // entities总数量，总是0 
-        }
+    {
+        "errno": {int},            // 成功返回0，失败返回错误号
+        "error": {string},         // 如果有错，返回错误信息，如果成功返回空字符串
+        "entities": [{T}],         // 总是空数组
+        "total": {int}             // entities总数量，总是0 
+    }
 
 一个典型的成功返回的信息为{ “errno”:0, “error”:””, “total”:0, “entities”:[]} json序列化后的字串
