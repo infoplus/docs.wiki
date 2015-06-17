@@ -1,6 +1,6 @@
 # Table of Contents
 1. [Glossary](#glossary)
-2. [APIs](#apis)
+2. [InfoPlus APIs](#infoplus_apis)
 3. [Platform APIs](#platform_apis)
 
 # Glossary
@@ -34,7 +34,7 @@ App分为三种类型：
 | Enterprise  | tenantId    |  null   | 企业应用，隶属于特定租户，用于和企业那个各种系统集成  |
 | Workflow    | tenantId    |  code   | 工作流应用，即一个流程，典型应用如一个Messenger     |
 
-# APIs
+# InfoPlus APIs
 
 ## Versions
 
