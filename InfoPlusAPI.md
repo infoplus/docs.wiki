@@ -1,7 +1,7 @@
 # Table of Contents
 1. [Glossary](#glossary)
-2. [InfoPlus APIs](#infoplus_apis)
-3. [Platform APIs](#platform_apis)
+2. [InfoPlus APIs](#infoplus-apis)
+3. [Platform APIs](#platform-apis)
 
 # Glossary
 InfoPlus official APIs for Workflow & InfoPlus Apps developers.
@@ -52,16 +52,16 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 
 | Id       | Method | EndPoint |  Scope   | Token | Description    |
 |:---------|:-------|:---------|:---------|:------|:---------------|
-| 1.1(s)   | GET    | /me/profile   | profile      |u/s | 获取用户信息 ｜
-| 1.2(s)   | POST   | /me/profile   | profile_edit |u/s | 修改用户偏好 ｜
-| 1.3(5.9s)| GET    | /me/positions | triple       |user| 获取用户岗位 ｜
+| 1.1(s)   | GET    | /me/profile   | profile      |u/s | 获取用户信息
+| 1.2(s)   | POST   | /me/profile   | profile_edit |u/s | 修改用户偏好
+| 1.3(5.9s)| GET    | /me/positions | triple       |user| 获取用户岗位
 
-* 关于上述表格的几点通用说明：
-* 形如1.1(s)格式的Id表示此API可同时支持user和sys两种token，但事实上有两点不同：
-** /me/profile仅支持user类型的token，相应的sys版的接口需要换成 /user/{userId}/profile
-** sys版本的scope需要前缀sys_，本例中应该申请 sys_profile 
+* 注意：形如1.1(s)格式的Id表示此API可同时支持user和sys两种token，但事实上有两点不同：  
+** /me/profile仅支持user类型的token，相应的sys版的接口需要换成 /user/{userId}/profile  
+** sys版本的scope需要前缀sys_，本例中应该申请 sys_profile   
 
-* GET <span style="text-decoration:underline;color=blue">/me/profile</span> returns Response&lt;Profile&gt;
+* GET <span style="text-decoration:underline;color=blue">/me/profile</span> returns Response&lt;Profile&gt;  
+获取用户信息，包括用户所在企业的信息和用户偏好。  
 
     {
         "id":{guid},              // 无意义的唯一id
