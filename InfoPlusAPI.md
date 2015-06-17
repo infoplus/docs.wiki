@@ -1,6 +1,7 @@
 # Table of Contents
-1. [Overview](#overview)
+1. [Glossary](#glossary)
 2. [APIs](#apis)
+3. [Platform APIs](#platform_apis)
 
 # Glossary
 InfoPlus official APIs for Workflow & InfoPlus Apps developers.
@@ -60,7 +61,7 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 ** /me/profile仅支持user类型的token，相应的sys版的接口需要换成 /user/{userId}/profile
 ** sys版本的scope需要前缀sys_，本例中应该申请 sys_profile 
 
-* 1.1 GET /me/profile returns Response<Profile>
+* GET <span style="text-decoration:underline;color=blue">/me/profile</span> returns Response&lt;Profile&gt;
 
     {
         "id":{guid},              // 无意义的唯一id
@@ -101,9 +102,6 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 * 文档尚待完善
 
 ## Messenger API
-* 文档尚待完善
-
-## 
 * 文档尚待完善
 
 # Platform APIs
