@@ -59,36 +59,34 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 ### 1.1 GET /me/profile returns Response<Profile>
 
     {
-  "id":{guid},              // 无意义的唯一id
-  "name":{string},          // 实名
-  "account":{string},       // 租户内的用户id，租户唯一
-  "favoriteApps": [ {string} ],  // Favorite的应用code
-  "favoriteTasks": [ {string} ], // Favorite的任务id
-  "favoriteTags": [ {string} ],  // Favorite的标签
-  "enterprise":
-  {
-    "id":{guid},
-    "name":{string},
-    "domain":{string},
-    "style":{string},
-    "logo":{uri}
-  }
+        "id":{guid},              // 无意义的唯一id
+        "name":{string},          // 实名
+        "account":{string},       // 租户内的用户id，租户唯一
+        "favoriteApps": [ {string} ],  // Favorite的应用code
+        "favoriteTasks": [ {string} ], // Favorite的任务id
+        "favoriteTags": [ {string} ],  // Favorite的标签
+        "enterprise":
+        {
+            "id":{guid},
+            "name":{string},
+            "domain":{string},
+            "style":{string},
+            "logo":{uri}
+        }
     }
 
 
-
-
-## 2.x Task API
-## 3.x Task Execution API
-## 4.x Admin API
-* 文档尚待完善
-## 5.x Enterprise API
-* 文档尚待完善
-## 6.x System API
-* 文档尚待完善
-## 7.x Authorize API
-* 文档尚待完善
-## 8.x Stats API
-* 文档尚待完善
+## 2.x Task API  
+## 3.x Task Execution API  
+## 4.x Admin API  
+* 文档尚待完善  
+## 5.x Enterprise API  
+* 文档尚待完善  
+## 6.x System API  
+* 文档尚待完善  
+## 7.x Authorize API  
+* 文档尚待完善  
+## 8.x Stats API  
+* 文档尚待完善  
 
 ## Message API (Long polling)
