@@ -2,18 +2,18 @@
 1. [Overview](#overview)
 2. [APIs](#apis)
 
-# Overview
+# Glossary
 InfoPlus official APIs for Workflow & InfoPlus Apps developers.
 
-## Glossary
+## General
 * App：应用，分三种，后面详述  
 * Process：流程的一个实例（instance），有唯一的流水号  
 * Task：一个具体的任务，可被一个或多个用户办理，一个task仅能被办理一次  
 * Enterprise: 一个企业（或租户），参见 <https://en.wikipedia.org/wiki/Multitenancy>
 * Triple (User, Dept, Post): 企业架构三要素（用户、院系、岗位）的三元组；Triple作为权限信息，标记用户在企业中的位置（Position:[Dept:Post]）  
 
-## OAuth
-* 如无特殊说明，InfoPlus的API均使用OAuth2协议保护  
+## OAuth2
+* 如无特殊说明，InfoPlus的API均使用OAuth2 <http://oauth.net/2/> 协议保护  
 * 调用API必须拥有一个合法的App身份（appId + secret）  
 * OAuth2支持4种授权方式（如下），InfoPlus仅支持第1，2，4种   
 ** Authorization Code  
@@ -97,4 +97,32 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 ## 8.x Stats API  
 * 文档尚待完善  
 
-## Message API (Long polling)
+## Push API (Long polling)
+* 文档尚待完善
+
+## Messenger API
+* 文档尚待完善
+
+## 
+* 文档尚待完善
+
+# Platform APIs
+
+除InfoPlus引擎提供的上述API外，作为InfoPlus的平台还需要周边的API符合一些规范。  
+
+## EnterpriseAPI
+用于集成企业三元组信息，参见: <https://github.com/infoplus/docs/wiki/EnterpriseAPI>
+
+## NotificationAPI
+两个作用： 
+1. 发送Email通知，和SMTP服务器集成  
+2. 集成其他渠道的通知
+参见： <https://github.com/infoplus/docs/wiki/NotificationAPI>
+
+## FileAPI
+* 非结构化存储  
+* 文档尚待完善  
+
+## TaskAPI
+集成企业内其他系统的任务，统一呈现于任务中心
+* 文档尚待完善  
