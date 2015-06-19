@@ -1,21 +1,21 @@
 # Table of Contents
 1. [Glossary](#glossary)
 2. [InfoPlus APIs](#infoplus-apis)
-  1. [User API](#user-api)  
-  2. [Task API](#task-api)  
-  3. [Task Execution API]
-  4. [Admin API]  
-  5. [Triple API]  
-  6. [System API]  
-  7. [Authorize API]  
-  8. [Stats API]  
-  9. [Push API]  
-  10. [Messenger API]  
+  1. [User API](#1x-user-api)  
+  2. [Task API](#2x-task-api)  
+  3. [Task Execution API](#3x-task-execution-api) 
+  4. [Admin API](#4x-admin-api)   
+  5. [Triple API](#5x-triple-api)   
+  6. [System API](#6x-system-api)   
+  7. [Authorize API](#7x-authorize-api)   
+  8. [Stats API](#8x-stats-api)   
+  9. [Push API](#push-api-long-polling)   
+  10. [Messenger API](#messenger-api)   
 3. [Platform APIs](#platform-apis)
-  1. [Enterprise API]  
-  2. [Notification API]  
-  3. [File API]  
-  4. [Task API]  
+  1. [Enterprise API](#enterprise-api)   
+  2. [Notification API](#notification-api)   
+  3. [File API](#file-api)   
+  4. [Task Integration API](#task-integration-api)   
 
 # Glossary
 InfoPlus official APIs for Workflow & InfoPlus Apps developers.
@@ -100,7 +100,7 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 ## 4.x Admin API  
 * 文档尚待完善  
 
-## 5.x Enterprise API  
+## 5.x Triple API  
 * 文档尚待完善  
 
 ## 6.x System API  
@@ -122,19 +122,19 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 
 除InfoPlus引擎提供的上述API外，作为InfoPlus的平台还需要周边的API符合一些规范。  
 
-## EnterpriseAPI
+## Enterprise API
 用于集成企业三元组信息，参见: <https://github.com/infoplus/docs/wiki/EnterpriseAPI>
 
-## NotificationAPI
+## Notification API
 两个作用： 
 1. 发送Email通知，和SMTP服务器集成  
 2. 集成其他渠道的通知
 参见： <https://github.com/infoplus/docs/wiki/NotificationAPI>
 
-## FileAPI
+## File API
 * 非结构化存储  
 * 文档尚待完善  
 
-## TaskAPI
+## Task Integration API
 集成企业内其他系统的任务，统一呈现于任务中心
 * 文档尚待完善  
