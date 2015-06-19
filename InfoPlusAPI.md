@@ -76,11 +76,12 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 
 * GET <span style="text-decoration:underline;color=blue">/me/profile</span> returns Response&lt;Profile&gt;  
 获取用户信息，包括用户所在企业的信息和用户偏好。  
-
+    
+```json
     {
-        "id":{guid},              // 无意义的唯一id
-        "name":{string},          // 实名
-        "account":{string},       // 租户内的用户id，租户唯一
+        "id":{guid},                   // 无意义的唯一id
+        "name":{string},               // 实名
+        "account":{string},            // 租户内的用户id，租户唯一
         "favoriteApps": [ {string} ],  // Favorite的应用code
         "favoriteTasks": [ {string} ], // Favorite的任务id
         "favoriteTags": [ {string} ],  // Favorite的标签
@@ -93,7 +94,7 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
             "logo":{uri}
         }
     }
-
+```
 
 ## 2.x Task API  
 ## 3.x Task Execution API  
