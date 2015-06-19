@@ -57,6 +57,15 @@ InfoPlus当前API版本是v2，但部分v1的API依然支持。如无特殊说�
 InfoPlus API同时提供两个语法上完全一致的版本：  
 v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流程数据是beta数据  
 
+
+## Invocation
+* 所有API使用RESTful Style。如：GET https://taskcenter.net/infoplus/apis/v2/me/profile
+* REST的动词仅使用GET/PUT/UPDATE/DELETE四种
+* 所有Naming采用Camel命名法，access_token除外
+* Url和参数Case sensitive/大小写敏感
+* 所有语法正确的调用，均返回Status 200，但语义上的出错信息，通过Response结构返回（具体参见下节）
+* access_token参数的使用方式默认为Bearer，请参考：<http://tools.ietf.org/html/rfc6750>
+
 ## Data Types
 
 * Object
@@ -78,7 +87,7 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 
 * 一些通用说明：
   * 所有对象id使用GUID, 但一些外部数据结构可能拥有自己主键类型  
-  * 所有对象的通用属性，除id外，还有name、uri、tags、description，但均可能为空  
+  * 所有对象的通用属性，除id外还有name、uri、tags、description，但均可为空  
   * 所有时间类型使用long型，即[Unix时间戳](https://en.wikipedia.org/wiki/Unix_time)：到UTC 1970年1月1日的秒数  
 
 * Response&lt;T&gt;
@@ -113,7 +122,8 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 ```ruby
 [1.1] GET "/me/profile" @returns Response<Profile>  
 ```
-获取用户信息，包括用户所在企业的信息和用户偏好。  
+* sys版为 GET /user/{id}/profiles，后面类似接口不再赘述   
+* 获取用户信息，包括用户所在企业的信息和用户偏好
     
 ```javascript
 {
@@ -142,11 +152,161 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 ```ruby
 [1.3(5.9s)] GET "/me/positions" @returns Response<Position>  
 ```
-尚未现实
-
+参见5.9s：GET "/user/{userId}/positions"
 
 ## 2.x Task API  
+Task API 提供工作流、任务相关的查询接口
+
+| Id     | Method | EndPoint |  Scope   | Token | Description    |
+|:-------|:-------|:---------|:---------|:------|:---------------|
+| 2.1    | GET    | /me/apps                | app     |u/s | 获取用户可办应用
+| 2.2    | GET    | (reserved, @see 4.3)    |         |    | 保留
+| 2.3    | GET    | /me/tasks/todo          | task    |u/s | 获取用户待办
+| 2.4    | GET    | /me/processes/doing     | process |u/s | 获取用户再办
+| 2.5    | GET    | /me/processes/done      | process |u/s | 获取用户已办
+| 2.6    | GET    | /me/processes/completed | process |u/s | 获取用户doing+done
+| 2.7    | GET    | /me/processes/unrated   | process |u/s | 获取用户待评价
+| 2.8    | GET    | /process/{id}           | process |u/s | 获取指定流程的详情
+| 2.9    | GET    | /process/{id}/data      | ??      |u/s | 获取指定流程的数据
+
+简而言之，任务部分的数据结构，分三个层次：  
+* App：一个工作流应用。  
+```javascript
+{
+    "id":{guid},               // 无意义的唯一id
+    "name":{string},           // 实名
+    "uri":{string},            // 启动uri
+    "code":{string},           // 应用代码，可用于部分api调用，表示该app的发布版
+    "abbreviation":{string},   // 缩略名
+    "description":{string},    // 服务摘要
+    "tags":{string},           // 应用标签，可以有多个，以逗号分隔，第一个作为主分类
+    "icon":{uri},              // 图标uri
+    "palette":{string},        // 调色板颜色，形如：#ff0000
+    "department":{string},     // 负责院系
+    "contact":{string},        // 联系人及其方式描述
+    "online":{long},           // 上线时间的时间戳
+    "offline":{long},          // 下线时间的时间戳
+    "recommend":{integer},     // 推荐度，0到5星
+    "rating":{integer},        // 评价汇总
+    "rated":{integer},         // 评价次数
+    "visible":{boolean},       // 是否可见
+    "system":{string}          // 所属系统。工作流应用的此字段为空；用于区分管理企业内其他系统提供的“可办“
+}
+```
+* Process：工作流应用的实例。一个App可以被发起多个Process
+```javascript
+{
+    "id":{guid},                // 流程的guid
+    "name":{string},            // 流程名称
+    "uri":{string},             // 查看流程用到的uri 
+    "tags":{string},            // 该流程的标签，可以有多个，以逗号分隔
+    "entry":{string},           // 流程流水号
+    "update":{long}             // 流程最后操作时间(本用户)
+    "app":{app},                // 所属应用
+    "status":{string},          // 流程状态：doing、done、killed
+    "rate":{int},               // 评价星级，1-5
+    "review":{string},          // 评价内容
+    "pendingTasks":{string},    // 当前的待办
+    "tasks":[{infoplus.task}]   // 任务列表，仅当GET /process/{id} 时有效
+}
+```
+* Task：需要用户办理的任务。不存在并发的Process最多只有一个当前任务；并发后可有多个。
+```javascript
+{
+    "id":{guid},
+    "name":{string},                 // 当前任务名，如："待审核"、"申请单填写"
+    "uri":{string},                  // 展示表单所需的url
+    "description":{string},          // 摘要
+    "process":{infoplus.process},    // 所属实例
+    "assignUser":{canvas.profile},   // 指派给的用户，可能为空，表示未指定具体用户
+    "assignTime":{long},             // 指派时间
+    "actionUser":{canvas.profile},   // 实际完成的用户，仅对doing|done有效
+    "actionTime":{long},             // 完成时间
+    "actionName":{string},           // 办理时选择的步骤名称
+    "expireTime":{long},             // 超时时间
+    "status":{int},                  // 状态：1.待做，2.已做，3.草稿 
+    "actions":[{                     // 可一键办理的步骤
+         "id":{integer},             // actionId
+         "name":{string},            // 显示名
+         "code":{string},            // action code
+         "remarkRequired":{boolean}, // 是否备注必填
+    }]
+}
+```
+
+```ruby
+[2.1] GET "/me/apps" @returns Response<App> 
+```
+* 获取当前用户可使用（有权限）的服务（工作流应用）
+* 不支持分页
+
+```ruby
+[2.3] GET "/me/tasks/todo" @returns Response<Task> 
+```
+* 获取当前用户可管理/查看的待办任务
+* 不支持分页
+
+```ruby
+[2.4] GET "/me/processes/doing" @returns Response<Process>  
+[2.5] GET "/me/processes/done" @returns Response<Process>  
+[2.6] GET "/me/processes/completed" @returns Response<Process>  
+[2.7] GET "/me/processes/unrated" @returns Response<Process>  
+```
+* 获取当前用户再办（用户已经参与过，但流程为结束）、已办（用户已经参与过的已结束的流程）实例
+* 排序不可指定，均按最后一次办理时间逆序  
+* 已完成(completed) = doing + done，但排序时，doing优先 
+* 待评级，返回由用户发起的、已经结束当尚未评价的Process
+* 上述接口均支持搜索、分页，参数为：
+
+| Parameter | Type  |  Description   | 
+|----------:|:------|:---------------|
+| start	  | integer | 起始条序号，0下标
+| limit	  | integer | 返回数，不给此参数则返回条目数由系统来决定。
+| app	  | string  | 应用的code，只看该应用processes
+| keyword | string  | 搜索关键字，搜索范围包括：标题（name）和标签（tags）
+
+```ruby
+[2.8] GET "/process/{id}" @returns Response<Process>
+```
+* 获取指定Process的详细信息，包括其Task列表
+
 ## 3.x Task Execution API  
+
+| Id         | Method | EndPoint   |  Scope   | Token  | Description    |
+|:-----------|:-------|:-----------|:---------|:-------|:---------------|
+| 3.1u(4.8s) | POST   | /task/{id}    | submit       |u/s| 办理一个任务
+| 3.2        | PUT    | /process      | start        |u/s| 发起一个新流程
+| 3.3u(4.5s) | POST   | /process/{id} | process_edit |u/s| 评价一个流程
+| 3.4        | POST   | /app/{code}   | app_edit     |u/s| 推荐一个应用
+
+```ruby
+[3.1] POST "/task/{id}" @returns Response<>
+```
+* 办理一个任务。参数：
+| Parameter | Type  |  Description   | 
+|----------:|:------|:---------------|
+| actionId  | long    | 动作id，可在Task数据结构的actions获得；如actions为空，表明该任务无法一键办理
+| remark    | string  | 办理任务时，填写的备注信息，是否必需在工作流中配置
+
+```ruby
+[3.2] PUT "/process/" @returns Response<String>
+```
+* 发起一个新流程实例
+* 返回值：Response.entities[0] 为第一步的URL。
+* 参数（标记s的仅限于sys类型token)：
+
+| Parameter | Type  |  Description   | 
+|----------:|:------|:---------------|
+|userId(s)       |string| 可选。所有者，仅当access_token不含用户信息时可用，否则以token颁发给的用户为准
+|assignTo(s)     |string| 可选。第一步可执行人，仅当access_token不含用户信息时可用，否则以token颁发给的用户为准
+|secureURIExpire |long  | 可选。仅当assignTo为快捷用户时，表示返回URL的有效期(秒)。比如希望一天内有效，应给86400（24*60*60）
+|code            |string| 可选。工作流code，仅当使用非Workflow类型app时才需要给出，参见[Glossary Apps](#glossary-apps)
+|businessId      |string| 可选。额外信息的业务对象id，用于和业务系统的关联，可选
+|data            |string| 可选。初始化数据，为JSON序列化的hashmap
+修改流程状态、数据
+
+POST /process/{id} [API 3.3]，同API 4.5。
+
 ## 4.x Admin API  
 * 文档尚待完善  
 
