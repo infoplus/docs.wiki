@@ -29,7 +29,9 @@ InfoPlus official APIs for Workflow & InfoPlus Apps developers.
 
 ## OAuth2
 
-* 相对于平台的访问地址是： /infoplus/oauth2, /infoplus/oauth2/token  
+* 相对于平台的访问地址是： 
+ * /infoplus/oauth2/authorize ：认证地址
+ * /infoplus/oauth2/token ：Token地址
 * 如无特殊说明，InfoPlus的API均使用[OAuth2](http://oauth.net/2/)协议保护  
 * 调用API必须拥有一个合法的App身份（appId + secret）  
 * OAuth2支持4种授权方式（如下），InfoPlus仅支持第1，2，4种   
