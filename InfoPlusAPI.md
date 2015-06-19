@@ -50,17 +50,53 @@ App分为三种类型：
 
 # InfoPlus APIs
 
-## Versions
-
-### By evolution
+## Versions  
+* By evolution
 InfoPlus当前API版本是v2，但部分v1的API依然支持。如无特殊说明，本文档后面提及的api均为v2版  
-
-### By mode
+* By mode  
 InfoPlus API同时提供两个语法上完全一致的版本：  
 v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流程数据是beta数据  
 
+## Data Types
+
+* Object
+如无特殊说明，所有调用采用RESTful风格；复杂对象的数据格式使用JSON表示。比如：
+
+```javascript
+{
+    "id": "a55a00cc-164f-11e5-b54f-deb2e04cda62"
+    "name": "Jinbo Du",
+    "uri": "https://marstone.net/",
+    "account": "marstone",
+    "enterprise":
+    {
+        "id":"a55a2408-164f-11e5-b54f-deb2e04cda62",
+        "name":"Marstone Studio"
+    }
+}
+```
+
+* 一些通用说明：
+  * 所有对象id使用GUID, 但一些外部数据结构可能拥有自己主键类型  
+  * 所有对象的通用属性，除id外，还有name、uri、tags、description，但均可能为空  
+  * 所有时间类型使用long型，即[Unix时间戳](https://en.wikipedia.org/wiki/Unix_time)：到UTC 1970年1月1日的秒数  
+
+* Response&lt;T&gt;
+所有接口
+如无特殊说明，所有的接口返回值均为Response范型。  
+类型描述：
+```javascript
+{
+    "errno": {int},        // 错误代码，仅0表示成功
+    "error": {string},     // 人可读的错误信息，内容会随HTTP头的Accept-Language而异
+    "total": {int},        // 当分页有效时，此字段给出所有数据的总数（可能比entities.length大）；否则为0
+    "entities": [ {T} ]    // 真正的返回数据。当返回的数据不是列表时，请访问entities[0]
+}
+```
+
 ## Scopes
 此处不再集中给出所有的scope列表，请参见每个API后面的说明
+
 
 ## 1.x User API
 
@@ -74,7 +110,9 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 ** /me/profile仅支持user类型的token，相应的sys版的接口需要换成 /user/{userId}/profile  
 ** sys版本的scope需要前缀sys_，本例中应该申请 sys_profile   
 
-* GET <span style="text-decoration:underline;color=blue">/me/profile</span> returns Response&lt;Profile&gt;  
+```ruby
+[1.1] GET "/me/profile" @returns Response<Profile>  
+```
 获取用户信息，包括用户所在企业的信息和用户偏好。  
     
 ```javascript
@@ -96,10 +134,16 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 }
 ```
 
-* POST ~~/me/profile~~ returns Response&lt;Profile&gt;  
+```ruby
+[1.2] POST "/me/profile" @returns Response<Profile>  
+```
 尚未现实
 
-* GET /me/positions    
+```ruby
+[1.3(5.9s)] GET "/me/positions" @returns Response<Position>  
+```
+尚未现实
+
 
 ## 2.x Task API  
 ## 3.x Task Execution API  
