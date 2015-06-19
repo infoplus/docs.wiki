@@ -1,7 +1,21 @@
 # Table of Contents
 1. [Glossary](#glossary)
 2. [InfoPlus APIs](#infoplus-apis)
+  1. [User API](#user-api)  
+  2. [Task API](#task-api)  
+  3. [Task Execution API]
+  4. [Admin API]  
+  5. [Triple API]  
+  6. [System API]  
+  7. [Authorize API]  
+  8. [Stats API]  
+  9. [Push API]  
+  10. [Messenger API]  
 3. [Platform APIs](#platform-apis)
+  1. [Enterprise API]  
+  2. [Notification API]  
+  3. [File API]  
+  4. [Task API]  
 
 # Glossary
 InfoPlus official APIs for Workflow & InfoPlus Apps developers.
