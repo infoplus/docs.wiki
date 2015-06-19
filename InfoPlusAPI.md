@@ -28,6 +28,8 @@ InfoPlus official APIs for Workflow & InfoPlus Apps developers.
 * Triple (User, Dept, Post): 企业架构三要素（用户、院系、岗位）的三元组；Triple作为权限信息，标记用户在企业中的位置（Position:[Dept:Post]）  
 
 ## OAuth2
+
+* 相对于平台的访问地址是： /infoplus/oauth2, /infoplus/oauth2/token  
 * 如无特殊说明，InfoPlus的API均使用OAuth2 <http://oauth.net/2/> 协议保护  
 * 调用API必须拥有一个合法的App身份（appId + secret）  
 * OAuth2支持4种授权方式（如下），InfoPlus仅支持第1，2，4种   
