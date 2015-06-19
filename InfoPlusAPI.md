@@ -1,21 +1,21 @@
 # Table of Contents
 1. [Glossary](#glossary)
 2. [InfoPlus APIs](#infoplus-apis)
-  1. [User API](#1x-user-api)  
-  2. [Task API](#2x-task-api)  
-  3. [Task Execution API](#3x-task-execution-api) 
-  4. [Admin API](#4x-admin-api)   
-  5. [Triple API](#5x-triple-api)   
-  6. [System API](#6x-system-api)   
-  7. [Authorize API](#7x-authorize-api)   
-  8. [Stats API](#8x-stats-api)   
-  9. [Push API](#push-api-long-polling)   
-  10. [Messenger API](#messenger-api)   
+ 1. [User API](#1x-user-api)  
+ 2. [Task API](#2x-task-api)  
+ 3. [Task Execution API](#3x-task-execution-api) 
+ 4. [Admin API](#4x-admin-api)   
+ 5. [Triple API](#5x-triple-api)   
+ 6. [System API](#6x-system-api)   
+ 7. [Authorize API](#7x-authorize-api)   
+ 8. [Stats API](#8x-stats-api)   
+ 9. [Push API](#push-api-long-polling)   
+ 10. [Messenger API](#messenger-api)   
 3. [Platform APIs](#platform-apis)
-  1. [Enterprise API](#enterprise-api)   
-  2. [Notification API](#notification-api)   
-  3. [File API](#file-api)   
-  4. [Task Integration API](#task-integration-api)   
+ 1. [Enterprise API](#enterprise-api)   
+ 2. [Notification API](#notification-api)   
+ 3. [File API](#file-api)   
+ 4. [Task Integration API](#task-integration-api)   
 
 # Glossary
 InfoPlus official APIs for Workflow & InfoPlus Apps developers.
@@ -33,10 +33,10 @@ InfoPlus official APIs for Workflow & InfoPlus Apps developers.
 * 如无特殊说明，InfoPlus的API均使用[OAuth2](http://oauth.net/2/)协议保护  
 * 调用API必须拥有一个合法的App身份（appId + secret）  
 * OAuth2支持4种授权方式（如下），InfoPlus仅支持第1，2，4种   
-** Authorization Code  
-** Implicit   
-** Resource Owner Password Credentials    
-** Client Credentials  
+  * Authorization Code   
+  * Implicit   
+  * Resource Owner Password Credentials    
+  * Client Credentials  
 * 第1，2种授权方式获得的Token称为User Token；第4种称为System Token  
 * 不同的API支持不同类型的Token，用u/s区别  
 
