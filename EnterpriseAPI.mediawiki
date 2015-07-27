@@ -5,50 +5,68 @@
 * GET /posts?timestamp={long}  @returns Response&lt;Post&gt;
 * GET /occupies?timestamp={long}  @returns Response&lt;Occupy&gt;
 
+** the 4 interface names could be changed but "users"/"depts"/"posts"/"occupies" must be exists and be the only difference
+
 ==Parameters==
 * timestamp: optional.
-** unix timestamp(seconds from 1970/01/01), only return entities' that last update &gt;= timestamp
+** unix timestamp(seconds from 1970/01/01), only return entities that last update &gt;= timestamp
+** each interface could be incremental or not
+** if implementation can't return incremental results, just bypass the parameter, and please make sure all returned entities[i].timestamp is null
 
 ==Data struct==
 * Response<T>:
-    {
+
+```javascript
+{
     errno: {int},          // 0 for success, else for failed
     error: {string},       // if failed, user friendly error message
     entities: List<T>,     
     total: {int}           // total entity count for pagination. 
-    }
+}
 
 *User:
-    { 
+
+```javascript
+
+{ 
     account: {string},
     name: {string},
     email: {string},
     timestamp: {long},
     disabled: {boolean}
-    }
+}
+
 * Dept:
-    { 
+
+```javascript
+{ 
     organizeId: {string},
     organizeName: {string},
     parentOrganizeId: {string},    
     independent: {string},     // true for top-level depts. sometimes parent=null is only adequate
     timestamp: {long},
     disabled: {boolean}
-    }
+}
+
 * Post:
-    { 
+
+```javascript
+{ 
     postCode: {string},
     postName: {string},
     formal: {boolean},         // true for triple of this post to mark a user's "official" dept 
     timestamp: {long},
     disabled: {boolean}
-    }
+}
+
 * Occupy:
-    { 
+
+```javascript
+{ 
     account: {string},
     postCode: {string},
     deptCode: {string},
-    userCode: {string},        // student number or any other numbers that according to his/her post.
+    userCode: {string},        // student number or any other numbers that corresponding to his/her post.
     timestamp: {long},
     disabled: {boolean}
-    }
+}
