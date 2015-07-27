@@ -5,7 +5,7 @@
 * GET /posts?timestamp={long}  @returns Response&lt;Post&gt;
 * GET /occupies?timestamp={long}  @returns Response&lt;Occupy&gt;  
 
-** the 4 interface names could be changed but "users"/"depts"/"posts"/"occupies" must be exists and be the only difference
+* the 4 interface names could be changed but "users"/"depts"/"posts"/"occupies" must be exists and be the only difference
 
 ==Parameters==
 * timestamp: optional.
