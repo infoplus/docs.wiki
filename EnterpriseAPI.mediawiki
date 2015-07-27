@@ -3,14 +3,14 @@
 * GET /users?timestamp={long}  @returns Response&lt;User&gt;
 * GET /depts?timestamp={long}  @returns Response&lt;Dept&gt;
 * GET /posts?timestamp={long}  @returns Response&lt;Post&gt;
-* GET /occupies?timestamp={long}  @returns Response&lt;Occupy&gt;
+* GET /occupies?timestamp={long}  @returns Response&lt;Occupy&gt;  
 
 ** the 4 interface names could be changed but "users"/"depts"/"posts"/"occupies" must be exists and be the only difference
 
 ==Parameters==
 * timestamp: optional.
-** unix timestamp(seconds from 1970/01/01), only return entities that last update &gt;= timestamp
-** each interface could be incremental or not
+** unix timestamp(seconds from 1970/01/01), only return entities that last update &gt;= timestamp  
+** each interface could be incremental or not  
 ** if implementation can't return incremental results, just bypass the parameter, and please make sure all returned entities[i].timestamp is null
 
 ==Data struct==
@@ -23,6 +23,7 @@
     entities: List<T>,     
     total: {int}           // total entity count for pagination. 
 }
+```
 
 *User:
 
@@ -35,6 +36,7 @@
     timestamp: {long},
     disabled: {boolean}
 }
+```
 
 * Dept:
 
@@ -47,6 +49,7 @@
     timestamp: {long},
     disabled: {boolean}
 }
+```
 
 * Post:
 
@@ -58,6 +61,7 @@
     timestamp: {long},
     disabled: {boolean}
 }
+```
 
 * Occupy:
 
@@ -70,3 +74,4 @@
     timestamp: {long},
     disabled: {boolean}
 }
+```
