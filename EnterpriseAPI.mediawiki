@@ -18,10 +18,10 @@
 
 ```javascript
 {
-    errno: {int},          // 0 for success, else for failed
-    error: {string},       // if failed, user friendly error message
-    entities: List<T>,     
-    total: {int}           // total entity count for pagination. 
+    "errno": {int},          // 0 for success, else for failed
+    "error": {string},       // if failed, user friendly error message
+    "entities": List<T>,     
+    "total": {int}           // total entity count for pagination. 
 }
 ```
 
@@ -30,11 +30,11 @@
 ```javascript
 
 { 
-    account: {string},
-    name: {string},
-    email: {string},
-    timestamp: {long},
-    disabled: {boolean}
+    "account": {string},
+    "name": {string},
+    "email": {string},
+    "timestamp": {long},
+    "disabled": {boolean}
 }
 ```
 
@@ -42,12 +42,12 @@
 
 ```javascript
 { 
-    organizeId: {string},
-    organizeName: {string},
-    parentOrganizeId: {string},    
-    independent: {string},     // true for top-level depts. sometimes parent=null is only adequate
-    timestamp: {long},
-    disabled: {boolean}
+    "organizeId": {string},
+    "organizeName": {string},
+    "parentOrganizeId": {string},    
+    "independent": {string},     // true for top-level depts. sometimes parent=null is only adequate
+    "timestamp": {long},
+    "disabled": {boolean}
 }
 ```
 
@@ -55,11 +55,11 @@
 
 ```javascript
 { 
-    postCode: {string},
-    postName: {string},
-    formal: {boolean},         // true for triple of this post to mark a user's "official" dept 
-    timestamp: {long},
-    disabled: {boolean}
+    "postCode": {string},
+    "postName": {string},
+    "formal": {boolean},         // true for triple of this post to mark a user's "official" dept 
+    "timestamp": {long},
+    "disabled": {boolean}
 }
 ```
 
@@ -67,11 +67,11 @@
 
 ```javascript
 { 
-    account: {string},
-    postCode: {string},
-    deptCode: {string},
-    userCode: {string},        // student number or any other numbers that corresponding to his/her post.
-    timestamp: {long},
-    disabled: {boolean}
+    "account": {string},
+    "postCode": {string},
+    "deptCode": {string},
+    "userCode": {string},        // student number or any other numbers that corresponding to his/her post.
+    "timestamp": {long},
+    "disabled": {boolean}
 }
 ```
