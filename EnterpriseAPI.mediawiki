@@ -45,7 +45,7 @@
     "organizeId": {string},
     "organizeName": {string},
     "parentOrganizeId": {string},    
-    "independent": {string},     // true for top-level depts. sometimes parent=null is only adequate
+    "independent": {boolean}, // true for top-level depts. sometimes parent=null is only adequate
     "timestamp": {long},
     "disabled": {boolean}
 }
@@ -57,7 +57,7 @@
 { 
     "postCode": {string},
     "postName": {string},
-    "formal": {boolean},         // true for triple of this post to mark a user's "official" dept 
+    "formal": {boolean}, // true for triple of this post to mark a user's "official" dept 
     "timestamp": {long},
     "disabled": {boolean}
 }
