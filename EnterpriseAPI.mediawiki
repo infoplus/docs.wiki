@@ -21,7 +21,7 @@
     "errno": {int},          // 0 for success, else for failed
     "error": {string},       // if failed, user friendly error message
     "entities": List<T>,     
-    "total": {int}           // total entity count for pagination. 
+    "total": {int}           // nullable, total entity count for pagination. 
 }
 ```
 
@@ -30,8 +30,8 @@
 ```javascript
 
 { 
-    "account": {string},
-    "name": {string},
+    "account": {string},    // not null 
+    "name": {string},       // not null 
     "email": {string},
     "timestamp": {long},
     "disabled": {boolean}
@@ -42,9 +42,9 @@
 
 ```javascript
 { 
-    "organizeId": {string},
-    "organizeName": {string},
-    "parentOrganizeId": {string},    
+    "organizeId": {string},       // not null 
+    "organizeName": {string},     // not null 
+    "parentOrganizeId": {string}, // nullable    
     "independent": {boolean}, // true for top-level depts. sometimes parent=null is only adequate
     "timestamp": {long},
     "disabled": {boolean}
@@ -55,9 +55,9 @@
 
 ```javascript
 { 
-    "postCode": {string},
-    "postName": {string},
-    "formal": {boolean}, // true for triple of this post to mark a user's "official" dept 
+    "postCode": {string},  // not null 
+    "postName": {string},  // not null 
+    "formal": {boolean},   // true for triple of this post to mark a user's "official" dept 
     "timestamp": {long},
     "disabled": {boolean}
 }
@@ -67,11 +67,11 @@
 
 ```javascript
 { 
-    "account": {string},
-    "postCode": {string},
-    "deptCode": {string},
-    "userCode": {string},        // student number or any other numbers that corresponding to his/her post.
-    "timestamp": {long},
+    "account": {string},    // not null
+    "postCode": {string},   // not null
+    "deptCode": {string},   // not null
+    "userCode": {string},   // nullable, student number or any other numbers that corresponding to his/her post.
+    "timestamp": {long}, 
     "disabled": {boolean}
 }
 ```
