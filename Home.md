@@ -3,9 +3,36 @@ Welcome to the InfoPlus Documentation! This wiki provides documentation for:
 * Workflow Developers
 * Workflow Admins
 * InfoPlus App Developers
+This wiki is still in draft. Topics are abstracted and under construction
 
-# Get started
-* TODO
+# Workflow Developers
+* Get started with InfoPlus IDE(R)
+* Create a Workflow App. [ApplicationSettings]
+* Design a Form use InfoPath: Tricks & FAQs
+* Controls: Formula, Style and other Properties
+* Workflow Editor
+* Understand Privileges 1: Enterprise Triples
+* Understand Privileges 2: Form Data Lifecycle
+* Integration: Event & Messenger
+* Use a Code Table
+* Visual Workflow Testing
+* Advance Topics: Parallel, Beanshell script, Multiviews, Resources, etc
+
+# Workflow Admins
+* Workflow Instances management: Use InfoPlus Dashboard(R)
+* Manage Enterprise Triples: Use InfoPlus Authorize(R)
+* View Workflow/Instance/Task/User Statistics
+* Data Analysis: Filter & Export 
+* Data Analysis: Enterprise Data Binding
+
+# InfoPlus App Developers
+* [InfoPlus APIs](InfoPlusAPI)
+* Create Themes for InfoPlus TaskCenter(R)
+
+# InfoPlus System Admins
+* [InfoPlus Product Stack](ProductStack)
+* [Browser Compatibility](BrowserCompatibility)
+* [Enterprise Settings](EnterpriseSettings)
 
 # Featured resources
 * [InfoPlus APIs](InfoPlusAPI)
