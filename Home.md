@@ -12,8 +12,8 @@ This wiki is still in draft. Topics are abstracted below and under construction
 * Design a Form use InfoPath: Tricks & FAQs
 * Controls: Formula, Style and other Properties
 * Workflow Editor
-* Understand Privileges 1: Enterprise Triples
-* Understand Privileges 2: Form Data Lifecycle
+* Understand Access Privileges: Enterprise Triples
+* Understand Data Privileges: Form Data Lifecycle
 * Integration: Event & Messenger
 * Use a Code Table
 * Visual Workflow Testing
