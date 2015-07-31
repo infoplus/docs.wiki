@@ -1,4 +1,4 @@
-# Introducation
+# Introduction
 Welcome to the InfoPlus Documentation! This wiki provides documentation for:
 * Workflow Developers
 * Workflow Admins
