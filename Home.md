@@ -2,7 +2,7 @@
 Welcome to the InfoPlus Documentation! This wiki provides documentation for:
 * Workflow Developers
 * Workflow Admins
-* InfoPlus App Developers
+* InfoPlus App Developers  
 This wiki is still in draft. Topics are abstracted and under construction
 
 # Workflow Developers
