@@ -36,3 +36,5 @@ This wiki is still in draft. Topics are abstracted below and under construction
 * [Enterprise Settings](EnterpriseSettings)
 
 # Get Involved
+* Open sources: [InfoPlus .NET SDK](https://github.com/infoplus/sdk_net) 
+* Coming soon
