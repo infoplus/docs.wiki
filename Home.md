@@ -34,5 +34,4 @@ This wiki is still in draft. Topics are abstracted and under construction
 * [Browser Compatibility](BrowserCompatibility)
 * [Enterprise Settings](EnterpriseSettings)
 
-# Featured resources
-* [InfoPlus APIs](InfoPlusAPI)
+# Get Involved
