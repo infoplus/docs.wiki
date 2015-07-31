@@ -8,7 +8,7 @@ This wiki is still in draft. Topics are abstracted below and under construction
 
 # Workflow Developers
 * Get started with InfoPlus IDE(R)
-* Create a Workflow App. [ApplicationSettings]
+* Create a Workflow App. [ApplicationSettings](ApplicationSettings)
 * Design a Form use InfoPath: Tricks & FAQs
 * Controls: Formula, Style and other Properties
 * Workflow Editor
