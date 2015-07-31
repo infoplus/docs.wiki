@@ -312,7 +312,10 @@ Task API 提供工作流、任务相关的查询接口
 
 修改流程状态、数据
 
-POST /process/{id} [API 3.3]，同API 4.5。
+```ruby
+[3.3] POST "/process/{id}" @returns Response<>
+```
+* 评价一个流程。此接口与API 4.5格式相同，用于“改变”一个流程实例，详情参见API 4.5
 
 ## 4.x Admin API  
 * 文档尚待完善  
