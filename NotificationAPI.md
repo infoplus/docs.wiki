@@ -19,7 +19,15 @@
          "body":{string},               // 正文，富文本格式
          "html":{string},               // 正文，html格式
          "contentAbstract": {string},   // 正文摘要。可选，如给出，优先应用于sms渠道。
-         "users":[{string}],            // 用户账号数组，指定定制推送渠道时使用
+         "users":[
+             {
+                 "id":{guid},                   // 无意义的唯一id
+                 "name":{string},               // 实名
+                 "account":{string},            // 账号 
+                 "email":{string},              // 邮箱
+                 "phone":{string}               // 手机号
+             }
+         ],                              // 用户数组，指定定制推送渠道时使用
          "channels":[{string}]          // 定制的推送渠道，是个数组，这个数组中渠道可以协定，例如weixin或者其它
     ｝
 
