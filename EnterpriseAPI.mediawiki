@@ -33,6 +33,7 @@
     "account": {string},    // not null 
     "name": {string},       // not null 
     "email": {string},
+    "phone": {string},
     "timestamp": {long},
     "disabled": {boolean}
 }
