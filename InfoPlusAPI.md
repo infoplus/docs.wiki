@@ -296,7 +296,7 @@ Task API 提供工作流、任务相关的查询接口
 | remark    | string  | 办理任务时，填写的备注信息，是否必需在工作流中配置
 
 ```ruby
-[3.2] PUT "/process/" @returns Response<String>
+[3.2] PUT "/process" @returns Response<String>
 ```
 * 发起一个新流程实例
 * 返回值：Response.entities[0] 为第一步的URL。
