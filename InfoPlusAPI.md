@@ -229,6 +229,7 @@ Task API 提供工作流、任务相关的查询接口
     "actionTime":{long},             // 完成时间
     "actionName":{string},           // 办理时选择的步骤名称
     "expireTime":{long},             // 超时时间
+    "remark":{string},               // 办理用户填写的备注信息
     "status":{int},                  // 状态：1.待做，2.已做，3.草稿 
     "actions":[{                     // 可一键办理的步骤
          "id":{integer},             // actionId
