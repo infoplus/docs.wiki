@@ -358,27 +358,30 @@ d）3为完整的第一步Task数据结构的JSON
 [4.5] POST "/process/{id}" @returns Response<>  
 ```
 * 修改一个流程实例，通过action参数指定具体动作：
-* 参数：
+| Action名 | 含义  | 
+|----------:|:------|
+|rate       | 默认值，评价此流程实例
+|submit     | 办理此流程实例下的某待办任务，具体参见其他参数说明
+|kill       | 终止此流程实例
+|suspend    | 挂起，挂起后此流程实例所有的待办任务暂时从用户待办中移除
+|resume     | 挂起恢复
+|compensate | 补偿，作用是触发[Messenger API](#messenger-api)的Compensate事件
+|tag        | 保留
 
-                              @RequestParam(value = "action", required = false) String action,
-                              @RequestParam(value = "rating", required = false, defaultValue = "0") int rating,
-                              @RequestParam(value = "remark", required = false) String remark,
-                              // exclusively used for "submit"
-                              @RequestParam(value = "stepCode", required = false) String stepCode,
-                              @RequestParam(value = "actionCode", required = false) String actionCode,
-                              @RequestParam(value = "nextSteps", required = false) String nextSteps,
-                              @RequestParam(value = "nextUsers", required = false) String nextUsers) {
+* 参数：
 
 | Parameter | Type  |  Description   | 
 |----------:|:------|:---------------|
-|action       |string| 可选。
-|assignTo(s)     |string| 可选。第一步可执行人，仅当access_token不含用户信息时可用，否则以token颁发给的用户为准
-|secureURIExpire |long  | 可选。仅当assignTo为快捷用户时，表示返回URL的有效期(秒)。比如希望一天内有效，应给86400（24*60*60）
-|code            |string| 可选。工作流code，仅当使用非Workflow类型app时才需要给出，参见[Apps](#apps)
-|businessId      |string| 可选。额外信息的业务对象id，用于和业务系统的关联，可选
-|data            |string| 可选。初始化数据，为JSON序列化的hashmap
+|action     |string | 可选，具体含义参见上面表格 |
+|rating     |int    | 评价星等，0-5 
+|remark     |string | 评价内容、挂起理由、办理备注
+|stepCode   |string | 仅用于submit动作。指定要办理的任务所在步骤代码
+|actionCode |string | 仅用于submit动作。指定要办理的任务的动作代码
+|nextSteps  |string | 仅用于submit动作。可选。逗号分割的后续步骤代码列表
+|nextUsers  |string | 仅用于submit动作。可选。逗号分割的后续步骤执行人id  
 
-
+* 根据stepCode可定位到的待办任务必须唯一，即不支持并行结构内的某步骤存在多于一个待办任务  
+* nextSteps/nextUsers共同指定后续步骤(s)的可办理用户，必须同时给出或同时不给出  
 
 ## 5.x Triple API  
 * 文档尚待完善  
