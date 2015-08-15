@@ -40,7 +40,8 @@ InfoPlus official APIs for Workflow & InfoPlus Apps developers.
   * Resource Owner Password Credentials    
   * Client Credentials  
 * 第1，2种授权方式获得的Token称为User Token；第4种称为System Token  
-* 不同的API支持不同类型的Token，用u/s区别  
+* 不同的API支持不同类型的Token，用u/s区别   
+* 用户token在某些API中涉及到权限的情况下会限定影响范围仅对该用户  
 
 ## Apps 
 
@@ -51,6 +52,8 @@ App分为三种类型：
 | Global      | null        |  null   | 全局应用，不隶属于任何企业或工作流项目，如TaskCenter |
 | Enterprise  | tenantId    |  null   | 企业应用，隶属于特定租户，用于和企业那个各种系统集成  |
 | Workflow    | tenantId    |  code   | 工作流应用，即一个流程，典型应用如一个Messenger     |
+
+* 以Workflow/Enterprise类型App调用某些API会把数据限定在该工作流/租户之内  
 
 # InfoPlus APIs
 
@@ -340,7 +343,7 @@ d）3为完整的第一步Task数据结构的JSON
 | 4.2 | POST  | /app/{idc}             | sys_app_edit  |sys| 保留
 | 4.3 | GET   | /me/apps/{access}      | app           |u/s| 按权限获取当前用户的应用列表
 | 4.4 | GET   | /me/processes/{access} | process       |u/s| 按权限获取当前用户的实例列表
-| 4.5 | POST  | /process/{id}          | process_edit  |sys| 可对实例执行/终止/挂起/补偿等多种操作
+| 4.5 | POST  | /process/{id}          | process_edit  |sys| 可对实例执行终止挂起等多种动作
 | 4.6 | GET   | /task/{id}/candidates  | task          |sys| 获取指定任务的可办理用户列表
 | 4.7 | POST  | /task/{id}/candidates  | task_edit     |sys| 修改指定任务的可办理用户
 | 4.8 | DEL   | /task/{id}             | task_edit     |sys| 撤回指定任务
@@ -359,6 +362,7 @@ d）3为完整的第一步Task数据结构的JSON
 [4.5] POST "/process/{id}" @returns Response<>  
 ```
 * 修改一个流程实例，通过action参数指定具体动作：
+
 | Action名 | 含义  | 
 |----------:|:------|
 |rate       | 默认值，评价此流程实例
