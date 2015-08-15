@@ -288,18 +288,27 @@ Task API 提供工作流、任务相关的查询接口
 ```ruby
 [3.1] POST "/task/{id}" @returns Response<>
 ```
-* 办理一个任务。参数：
+* 办理一个任务，其中任务{id}为GUID，需从用户待办列表或发起成功后的Task结构中获得  
+* 注意：API 4.5s也包含“办理一个任务”的功能，简述区别是API 4.5s：  
+a）根据流水号和步骤代码定位待办任务，无法支持并发结构内的任务   
+b）需对"步骤"勾选"允许系统用户办理"，而API 3.1则需对"动作"勾选"支持一键办理"。因此，前者显示的是系统用户（在租户内配置，唯一）自动办理  
+* 参数：
 
 | Parameter | Type  |  Description   | 
 |----------:|:------|:---------------|
-| actionId  | long    | 动作id，可在Task数据结构的actions获得；如actions为空，表明该任务无法一键办理
+| actionId  | long    | 动作id，可在Task数据结构的actions获得；如actions为空，表明该任务无法一键办理  
 | remark    | string  | 办理任务时，填写的备注信息，是否必需在工作流中配置
 
 ```ruby
 [3.2] PUT "/process" @returns Response<String>
 ```
-* 发起一个新流程实例
-* 返回值：Response.entities[0] 为第一步的URL。
+* 发起一个新流程实例  
+* 返回值Response.entities数组中：  
+a）0为流水号  
+b）1为步骤号  
+c）2为第一步的URL  
+d）3为完整的第一步Task数据结构的JSON   
+* API发起的第一步自动进入用户待办，而界面上发起的第一步用户不保存的话视为草稿状态关闭后作废  
 * 参数（标记s的仅限于sys类型token)：
 
 | Parameter | Type  |  Description   | 
@@ -318,8 +327,58 @@ Task API 提供工作流、任务相关的查询接口
 ```
 * 评价一个流程。此接口与API 4.5格式相同，用于“改变”一个流程实例，详情参见API 4.5
 
+```ruby
+[3.4] POST "/app/{code}" @returns Response<>
+```
+* 尚不支持   
+
 ## 4.x Admin API  
-* 文档尚待完善  
+
+| Id         | Method | EndPoint   |  Scope   | Token  | Description    |
+|:-----------|:-------|:-----------|:---------|:-------|:---------------|
+| 4.1 | GET   | /app/{id|code}         | sys_app       |sys| 保留，获取app详情
+| 4.2 | POST  | /app/{id|code}         | sys_app_edit  |sys| 保留
+| 4.3 | GET   | /me/apps/{access}      | app           |u/s| 按权限获取当前用户的应用列表
+| 4.4 | GET   | /me/processes/{access} | process       |u/s| 按权限获取当前用户的实例列表
+| 4.5 | POST  | /process/{id}          | process_edit  |sys| 可对实例执行/终止/挂起/补偿等多种操作
+| 4.6 | GET   | /task/{id}/candidates  | task          |sys| 获取指定任务的可办理用户列表
+| 4.7 | POST  | /task/{id}/candidates  | task_edit     |sys| 修改指定任务的可办理用户
+| 4.8 | DEL   | /task/{id}             | task_edit     |sys| 撤回指定任务
+| 4.9 | PUT   | /task/{id}/notification| task_edit     |sys| 对指定任务的可办理用户发督办通知
+
+
+```ruby
+[4.3] GET "/me/apps/{access}" @returns Response<App>  
+[4.4] GET "/me/processes/{access}" @returns Response<Process>  
+```
+* 其中access可以为：admin或guest，分别表示"可管理的"和"可查看的"
+
+
+```ruby
+[4.5] POST "/process/{id}" @returns Response<>  
+```
+* 修改一个流程实例，通过action参数指定具体动作：
+* 参数：
+
+                              @RequestParam(value = "action", required = false) String action,
+                              @RequestParam(value = "rating", required = false, defaultValue = "0") int rating,
+                              @RequestParam(value = "remark", required = false) String remark,
+                              // exclusively used for "submit"
+                              @RequestParam(value = "stepCode", required = false) String stepCode,
+                              @RequestParam(value = "actionCode", required = false) String actionCode,
+                              @RequestParam(value = "nextSteps", required = false) String nextSteps,
+                              @RequestParam(value = "nextUsers", required = false) String nextUsers) {
+
+| Parameter | Type  |  Description   | 
+|----------:|:------|:---------------|
+|action       |string| 可选。
+|assignTo(s)     |string| 可选。第一步可执行人，仅当access_token不含用户信息时可用，否则以token颁发给的用户为准
+|secureURIExpire |long  | 可选。仅当assignTo为快捷用户时，表示返回URL的有效期(秒)。比如希望一天内有效，应给86400（24*60*60）
+|code            |string| 可选。工作流code，仅当使用非Workflow类型app时才需要给出，参见[Apps](#apps)
+|businessId      |string| 可选。额外信息的业务对象id，用于和业务系统的关联，可选
+|data            |string| 可选。初始化数据，为JSON序列化的hashmap
+
+
 
 ## 5.x Triple API  
 * 文档尚待完善  
