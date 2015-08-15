@@ -336,8 +336,8 @@ d）3为完整的第一步Task数据结构的JSON
 
 | Id         | Method | EndPoint   |  Scope   | Token  | Description    |
 |:-----------|:-------|:-----------|:---------|:-------|:---------------|
-| 4.1 | GET   | /app/{id|code}         | sys_app       |sys| 保留，获取app详情
-| 4.2 | POST  | /app/{id|code}         | sys_app_edit  |sys| 保留
+| 4.1 | GET   | /app/{idc}             | sys_app       |sys| 保留，获取app详情
+| 4.2 | POST  | /app/{idc}             | sys_app_edit  |sys| 保留
 | 4.3 | GET   | /me/apps/{access}      | app           |u/s| 按权限获取当前用户的应用列表
 | 4.4 | GET   | /me/processes/{access} | process       |u/s| 按权限获取当前用户的实例列表
 | 4.5 | POST  | /process/{id}          | process_edit  |sys| 可对实例执行/终止/挂起/补偿等多种操作
@@ -346,6 +346,7 @@ d）3为完整的第一步Task数据结构的JSON
 | 4.8 | DEL   | /task/{id}             | task_edit     |sys| 撤回指定任务
 | 4.9 | PUT   | /task/{id}/notification| task_edit     |sys| 对指定任务的可办理用户发督办通知
 
+* idc 表示id或code均可
 
 ```ruby
 [4.3] GET "/me/apps/{access}" @returns Response<App>  
