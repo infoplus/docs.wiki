@@ -7,7 +7,6 @@
 3. 排序：渲染时多个页出现的顺序将按名称排序  
 
 
-
 # 视图页命名  
 * 同一个表单内的每个视图页必须拥有不同的命名  
 * 我们借助此表单名增加规则来对多语言(Locale)和响应时(Width)进行支持，例如： 
@@ -60,7 +59,7 @@ b）来自浏览器提供的Accept-Language头
 | 默认        | 默认 |  
 | 默认,en-US  | en-US | 
 | 默认,en,en-US  | en-US |  首先按en-US, en-US不中才考虑后者
- | 默认,en,en-GB,zh-CN  | en | en-US无精确匹配，但en-US上级(en)匹配成功
+| 默认,en,en-GB,zh-CN  | en | en-US无精确匹配，但en-US上级(en)匹配成功
 | 默认,en-GB,zh-CN  | zh-CN | zh-CN之前的都无法命中
 | 默认,en-GB,zh-TW  | 默认 | 所有偏好均无法命中，使用默认
 | 默认,zh  | zh   | zh-CN上级命中
