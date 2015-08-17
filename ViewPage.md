@@ -16,7 +16,7 @@
 "Apply{360,zh-CN}"
 ```
 
-这个名称的含义是：  
+* 这个名称的含义是：  
 1. 该视图的显示名称是Apply  
 2. 至少需要360px的屏幕  
 3. 其语言是zh-CN  
@@ -49,11 +49,11 @@ b）来自浏览器提供的Accept-Language头
 "en-US;q=0.8,en;q=0.6,zh-CN;q=0.4,fr;q=0.2"
 ```
 更多细节参见：
-** RFC2616: Accept-Language <http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.4>
-** RFC5646: Language Tags <https://tools.ietf.org/html/rfc5646>
-** RFC4647: Language Tags匹配规则 <http://tools.ietf.org/html/rfc4647>
+* RFC2616: Accept-Language <http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.4>  
+* RFC5646: Language Tags <https://tools.ietf.org/html/rfc5646>  
+* RFC4647: Language Tags匹配规则 <http://tools.ietf.org/html/rfc4647>  
 
-* 对于上面给出的偏好，我们的匹配规则举例：
+* 对于上面给出的偏好，匹配规则举例：
 
 | 视图页Locale集合         | 匹配的视图页Locale | 入选理由
 |:-------------|:-----------|:-------|
@@ -68,9 +68,18 @@ b）来自浏览器提供的Accept-Language头
 | jp,zh-CN | zh-CN | zh-CN直接命中
 | jp,zh-TW | jp | 所有偏好均无法命中其无默认，随机选择一个（一般是第一个）
 
-
-
+* 注意：无法被语言匹配的到的试图页将直接被排除，不参与后续匹配
 
 # 响应时逻辑(Mobilize)
-* 
+* 用户偏好的宽度，来自浏览器的页面的宽度
+* 此宽度仅在表单第一次渲染时获得，之后浏览器窗口的resize不会被响应到
+* "默认"宽度按640计算，此数字为InfoPath新建视图后的默认宽度（实际上是629)
+* InfoPlus会统计经过语言筛选后的所有宽度，并按"小于偏好宽度且最接近的"的原则选择1个宽度
+* 仅有上一步选中的"1个宽度"的对应的视图被最终选择，即不同宽度的试图页可能拥有不同的页数，例:
+
+| 视图页集合               | 偏好宽度 | 选择结果
+|:------------------------|:--------|:-------|
+| V1{200},V1{300},V2{300} | 250  |   V1{200}
+| V1{200},V1{300},V2{300} | 300  |   V1{300},V2{300}
+
 
