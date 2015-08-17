@@ -417,7 +417,7 @@ d）3为完整的第一步Task数据结构的JSON
 两个作用： 
 1. 发送Email通知，和SMTP服务器集成  
 2. 集成其他渠道的通知
-参见： <https://github.com/infoplus/docs/wiki/NotificationAPI>
+参见： [Notification API](NotificationAPI)
 
 ## File API
 * 非结构化存储  
