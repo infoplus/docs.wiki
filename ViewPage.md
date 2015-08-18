@@ -24,16 +24,18 @@
 
 * 命名举例：
 
-| Name         | Title      | Width | Locale |
-|:-------------|:-----------|:------|:-------|
-| View         | View      | 默认    | 默认
-| [360]        | 空串      | 360  | 默认
-| View[360]    | View      | 360  | 默认
-| View[zh-CN]     | View      | 默认   | zh-CN
-| View[zh][360] | View      | 360 | zh
-| View[360,en-US] | View      | 360 | en-US
-| View[]       | View[]    | 默认   | 默认
-| View[360]en   | View[360]en | 默认   | 默认
+| Name         | Title      | Width | Locale | Explained |
+|:-------------|:-----------|:------|:-------|:----------|
+| View         | View      | 默认    | 默认  |  
+| [360]        | 空串      | 360  | 默认  |  
+| View[360]    | View      | 360  | 默认  | 
+| View[zh-CN]     | View      | 默认   | zh-CN  |  
+| View[zh][360] | View      | 360 | zh  |  
+| View[360][en-US] | View      | 360 | en-US  | 语言、宽度的顺序可以交换
+| View[zh,en;q=0.4;fr-FR][360] | View      | 默认 | zh,en,fr-FR  |  支持[Accept-Language](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.4)格式的语言范围，但q参数会被忽略
+| View[]       | View[]    | 默认   | 默认  | []内容不合法，需是数字或[Language Tag](https://tools.ietf.org/html/rfc5646)
+| View[中文]       |  View[中文]    | 默认   | 默认  | 同上
+| View[360]Ex   | View[360]Ex | 默认   | 默认  |  []必须在最后
 
 # 匹配规则
 * 对于设置了本地化/响应时的视图，并非所有的视图页都会被展示
