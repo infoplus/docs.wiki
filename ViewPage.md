@@ -32,7 +32,7 @@
 | View[zh-CN]     | View      | 默认   | zh-CN  |  
 | View[zh][360] | View      | 360 | zh  |  
 | View[360][en-US] | View      | 360 | en-US  | 语言、宽度的顺序可以交换
-| View[zh,en;q=0.4;fr-FR][360] | View      | 默认 | zh,en,fr-FR  |  支持[Accept-Language](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.4)格式的语言范围，但q参数会被忽略
+| View[zh,en;q=0.4;fr-FR] | View      | 默认 | zh,en,fr-FR  |  支持[Accept-Language](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.4)格式的语言范围，但q参数会被忽略
 | View[]       | View[]    | 默认   | 默认  | []内容不合法，需是数字或[Language Tag](https://tools.ietf.org/html/rfc5646)
 | View[中文]       |  View[中文]    | 默认   | 默认  | 同上
 | View[360]Ex   | View[360]Ex | 默认   | 默认  |  []必须在最后
