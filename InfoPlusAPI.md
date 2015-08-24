@@ -299,6 +299,7 @@ b）需对"步骤"勾选"允许系统用户办理"，而API 3.1则不需要。�
 
 | Parameter | Type  |  Description   | 
 |----------:|:------|:---------------|
+| userId(s) | string  | 可选。该任务的办理人，仅当access_token不含用户信息时可用，否则以token颁发给的用户为准
 | actionId  | integer | 动作id，对于"动作"勾选过"支持一键办理"，可在Task数据结构的actions获得
 | actionCode| string  | 动作code，作用同上，id和code两者给一个即可，id优先。在工作流编辑器中可查看action的id和code，但如果aciton被删除重画，id会发生变化
 | remark    | string  | 办理任务时，填写的备注信息，是否必需在工作流中配置
