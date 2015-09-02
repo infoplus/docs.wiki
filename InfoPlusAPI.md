@@ -87,7 +87,7 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 {
     "id": "a55a00cc-164f-11e5-b54f-deb2e04cda62"
     "name": "Jinbo Du",
-    "uri": "https://marstone.net/",
+    "uri": "http://www.marstone.net/",
     "account": "marstone",
     "enterprise":
     {
