@@ -33,7 +33,7 @@ InfoPlus official APIs for Workflow & InfoPlus Apps developers.
  * /infoplus/oauth2/authorize ：认证地址
  * /infoplus/oauth2/token ：Token地址
 * 如无特殊说明，InfoPlus的API均使用[OAuth2](http://oauth.net/2/)协议保护  
-* 调用API必须拥有一个合法的App身份（appId + secret）  
+* 调用API必须拥有一个合法的App身份（appId + secret），可在IDE中查询到  
 * OAuth2支持4种授权方式（如下），InfoPlus仅支持第1，2，4种   
   * Authorization Code   
   * Implicit   
@@ -41,7 +41,8 @@ InfoPlus official APIs for Workflow & InfoPlus Apps developers.
   * Client Credentials  
 * 第1，2种授权方式获得的Token称为User Token；第4种称为System Token  
 * 不同的API支持不同类型的Token，用u/s区别   
-* 用户token在某些API中涉及到权限的情况下会限定影响范围仅对该用户  
+* 用户token在某些API中涉及到权限的情况下会限定影响范围仅对该用户    
+  * 例如：对于发起流程的API而言，User Token只能为该用户发起流程而不能为其他人发起  
 
 ## Apps 
 
@@ -54,6 +55,7 @@ App分为三种类型：
 | Workflow    | tenantId    |  code   | 工作流应用，即一个流程，典型应用如一个Messenger     |
 
 * 以Workflow/Enterprise类型App调用某些API会把数据限定在该工作流/租户之内  
+  * 例如：对于发起流程的API而言，WorkflowApp拿到的token只能发起该流程而不能发起其他流程
 
 # InfoPlus APIs
 
@@ -63,6 +65,9 @@ InfoPlus当前API版本是v2，但部分v1的API依然支持。如无特殊说�
 * By mode  
 InfoPlus API同时提供两个语法上完全一致的版本：  
 v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流程数据是beta数据  
+其访问地址分别是（后面所有API介绍均不含此部分路径）：  
+  * /infoplus/apis/v2/
+  * /infoplus/apis/v2d/
 
 
 ## Invocation
@@ -111,7 +116,8 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 ```
 
 ## Scopes
-此处不再集中给出所有的scope列表，请参见每个API后面的说明
+* 所有sys开头的token仅用于[System Token](#glossary-oauth2)，其他的用于[User Token](#glossary-oauth2)
+* 此处不再集中给出所有的scope列表，请参见每个API后面的说明
 
 
 ## 1.x User API
