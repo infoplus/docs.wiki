@@ -116,7 +116,7 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 ```
 
 ## Scopes
-* 所有sys开头的token仅用于[System Token](#glossary-oauth2)，其他的用于[User Token](#glossary-oauth2)
+* 所有sys开头的token仅用于[System Token](#oauth2)，其他的用于[User Token](#oauth2)
 * 此处不再集中给出所有的scope列表，请参见每个API后面的说明
 
 
