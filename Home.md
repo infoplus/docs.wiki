@@ -13,8 +13,8 @@ This wiki is still in draft. Topics are abstracted below and under construction
 * Controls: Formula, Style and other Properties
 * Workflow Editor
 * Understand Access Privileges: Enterprise Triples
-* [FormData](Understand Data Privileges: Form Data Lifecycle)
-* [Messenger](Integration: Event & Messenger)
+* [Understand Data Privileges: Form Data Lifecycle](FormData)
+* [Integration: Event & Messenger](Messenger)
 * Use a Code Table
 * Visual Workflow Testing
 * Advanced Topics: Parallel, Beanshell script, Multiviews, Resources, etc
