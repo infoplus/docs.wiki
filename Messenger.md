@@ -58,7 +58,7 @@ public InfoPlusResponse onFieldChanging(InfoPlusEvent e) {
         changedObject = form; //也正确，但是低效
     }
     if (changedObject == null) return null;
-    return InfoPlusResponse(e, changedObject);
+    return new InfoPlusResponse(e, changedObject);
 }
 
 ```
