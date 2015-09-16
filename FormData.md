@@ -7,24 +7,26 @@
 
 # Life Cycle / 数据生命期
 
-1.实例发起
-2.OnInstaneStarting
+1.实例发起  
+2.OnInstaneStarting  
+3.表单渲染  
+4.OnStepRendering  
+# 
+# 修改的重复节字段请慎重，可能会带来FORM_DATA_UNAUTHORIZED异常
+## 重复字段需有写权限，如不希望用户更改，请设置该group的控件属性readOnly=true
+## 当前[视图页/ViewPage](ViewPage)中如有未出现的字段 **（尚待核实）
 
-3.表单渲染
-4.OnStepRendering
+4.界面交互  
+4.1 OnFieldChanging  
+4.2 OnFieldSuggesting  
+4.3 Formula  
 
-4.界面交互
-4.1 OnFieldChanging
-4.2 OnFieldSuggesting
-4.3 Formula
+5.OnActionClicking  
+6.OnStepDoing/Saving  
+7.持久化  
 
-5.OnActionClicking
-6.OnStepDoing/Saving
-7.持久化
-
-8.Completing
-9.Printing
+8.Completing  
+9.Printing  
 
 
 # Permission
-
