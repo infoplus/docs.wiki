@@ -412,7 +412,8 @@ d）3为完整的第一步Task数据结构的JSON
 * 文档尚待完善
 
 ## Messenger API
-* 文档尚待完善
+* Messenger API为引擎和Messneger之间传输的标准格式，期细节由SDK封装一般来说开发者无需关注  
+* 如果您使用Python、Perl、NodeJS等我们尚未支持的SDK，请阅读Write your own [SDK](InfoPlusSDK)  
 
 # Platform APIs
 
