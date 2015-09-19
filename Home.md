@@ -37,5 +37,6 @@ This wiki is still in draft. Topics are abstracted below and under construction
 
 # Get Involved
 * Open sources: [InfoPlus .NET SDK](https://github.com/infoplus/sdk_net) 
+* Write your own [SDK](InfoPlusSDK) 
 * Submit to [InfoPlus Engine Issues](https://github.com/infoplus/engine/issues) 
 * Coming soon
