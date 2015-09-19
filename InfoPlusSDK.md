@@ -8,8 +8,8 @@ Java的SDK目前仅提供jar包下载
 # Messenger API Overview
 
 
-# Message Type
-参见[Messenger]  
+# Message Type  
+参见[Messenger](Messenger)  
 
 # Request/Response
 * 尚待完善
