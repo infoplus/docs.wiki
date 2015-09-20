@@ -17,7 +17,7 @@ This wiki is still in draft. Topics are abstracted below and under construction
 * [Integration: Event & Messenger](Messenger)
 * Use a Code Table
 * Visual Workflow Testing
-* Advanced Topics: Parallel, Beanshell script, Multiviews, Resources, etc
+* [Advanced Topics](AdvancedTopics): Parallel, Beanshell script, Multiviews, Resources, etc
 
 # Workflow Admins
 * Workflow Instances management: Use InfoPlus Dashboard(R)
