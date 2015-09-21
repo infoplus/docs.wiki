@@ -6,7 +6,8 @@
 * 如果我们的SDK无法满足您使用的语言或技术，您可以继续阅读此文档自行实现  
 
 # Messenger API Overview
-
+* Transport: WebService or REST
+* Security: HTTP Digest(WS), HTTP Basic(REST), OAuth2(API)
 
 # Message Type  
 参见[Messenger](Messenger)的相关章节
