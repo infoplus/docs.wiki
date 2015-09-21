@@ -13,3 +13,55 @@
 
 # Request/Response
 * 尚待完善
+
+```csharp
+
+    public class InfoPlusEvent
+    {
+        // *who*, sometimes can also be found in Step.AssignUser
+        public InfoPlusUser User { get; set; }
+        // *when*, unix timestamp
+        public long When { get; set; }
+
+        // *what* data it is,
+        // especially, ON_FIELD_CHANGING will assign value here to indicate: 
+        //      which field changed, changed to what.
+        public IDictionary<string, object> FormData { get; set; }
+
+        // *where* the data located.
+        // public string Path { get; set; }
+        // Field Events
+        public string Field { get; set; }
+        public string FieldPath { get; set; }
+
+        // suggestion data, only valid for FIELD_CHANGING
+        public CodeSuggestion Suggestion { get; set; }
+
+        // *how* could the data be?
+        public IList<FormField> Fields { get; set; }
+
+        // which step/instance/definition/form/application
+        public FormStep Step { get; set; }
+
+        // which action & users are chosen
+        public string ActionCode { get; set; }
+        public string ActionName { get; set; }
+        public IList<FormStep> NextSteps { get; set; }
+        public FormStep EndStep { get; set; }
+
+        // result, only available for DONE/STARTED...
+        public ResponseEntity<object> Result { get; set; }
+
+        /// <summary>
+        /// Whether release/beta instance 
+        /// </summary>
+        public bool Release { get; set; }
+
+        /// <summary>
+        /// AccessTokens for resources that: defined in workflow resources, granted by user, fetched by engine GUI
+        /// only available in Events that after user interact
+        /// </summary>
+        public IDictionary<string, string> Tokens { get; set; }
+    }
+
+```
