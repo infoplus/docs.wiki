@@ -70,7 +70,7 @@ public enum EventTypes {
 
 # Request/Response
 * 尚待完善
-
+* Request: 参见 [InfoPlusEvent类](https://github.com/infoplus/sdk_net/blob/master/InfoPlus.ApplicationToolkit/Entities/InfoPlusEvent.cs)源代码  
 ```csharp
 
     public class InfoPlusEvent
@@ -119,6 +119,59 @@ public enum EventTypes {
         /// only available in Events that after user interact
         /// </summary>
         public IDictionary<string, string> Tokens { get; set; }
+    }
+
+```
+
+* Response: 参见 [InfoPlusResponse类](https://github.com/infoplus/sdk_net/blob/master/InfoPlus.ApplicationToolkit/Entities/InfoPlusResponse.cs)源代码  
+
+```csharp
+
+    public class InfoPlusResponse
+    {
+        /// <summary>
+        /// cancel the current doing if Cancel == True
+        /// </summary>
+        public bool Cancel { get; set; }
+
+        /// <summary>
+        /// when you cancel the event, give the user a prompt.
+        /// </summary>
+        public string Prompt { get; set; }
+
+        /// <summary>
+        /// for Expiration.
+        /// 0: do nothing
+        /// -1: kill
+        /// positive: seconds to extend.
+        /// </summary>
+        public long Then { get; set; }
+
+        /// <summary>
+        /// Then, after Expiration, submit an Action
+        /// </summary>
+        public long ThenAction { get; set; }
+
+        /// <summary>
+        /// Detail will contain exception infomation
+        /// </summary>
+        public string Detail { get; set; }
+
+        /// <summary>
+        /// Response form data, when: 
+        ///     WorkflowStarting as Initialization data
+        ///     FieldChanging as auto fills.
+        /// </summary>
+        public IDictionary<string, object> FormData { get; set; }
+
+        /// <summary>
+        /// Codes. Maybe a list of CodeList, which used when:
+        /// 1.ON_FIELD_SUGGESTING return only one CodeList suggested,
+        /// 2.ON_STEP_RENDERING/ED, return CodeLists should be initialized.
+        /// 3.ON_FIELD_CHANGING, as above.
+        /// </summary>
+        public IList<CodeList> Codes { get; set; }
+
     }
 
 ```
