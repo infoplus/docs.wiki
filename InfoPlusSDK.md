@@ -26,7 +26,11 @@
  * Entity to FormData
  * Field Changing: Location Changed Object from UI
  * Field Changing: Send Changing Content to UI
- 
+* Miscellaneous
+ * API Encapsulation
+ * Search by Pinyin
+ * Configuration 
+ * EndPoint Publishing/Interception
 
 # Message Type  
 ```java
