@@ -10,7 +10,40 @@
 * Security: HTTP Digest(WS), HTTP Basic(REST), OAuth2(API)
 
 # Message Type  
-参见[Messenger](Messenger)的相关章节
+```java
+
+public enum EventTypes {
+    INSTANCE_STARTING(0x01 << 0),
+    INSTANCE_STARTED(0x01 << 1),
+    INSTANCE_COMPLETING(0x01 << 2),    // 暂未使用
+    INSTANCE_COMPLETED(0x01 << 3), 
+    ACTION_DOING(0x01 << 4),
+    ACTION_DONE(0x01 << 5),
+    ACTION_SAVING(0x01 << 6),          
+    ACTION_SAVED(0x01 << 7),
+    STEP_EXPIRING(0x01 << 8),
+    STEP_EXPIRED(0x01 << 9),
+    FIELD_CHANGING(0x01 << 10),
+
+    ECHO(0x01 << 11),                   // 用于Engine测试Messenger状态
+    STUB_12(0x01 << 12),                // 保留
+
+    FIELD_SUGGESTING(0x01 << 13),       // 外部代码表
+    STEP_RENDERING(0x01 << 14),      
+    STEP_RENDERED(0x01 << 15),          // 暂未使用
+    ACTION_CLICKING(0x01 << 16),  
+    STEP_PRINTING(0x01 << 17),   
+    INSTANCE_EXPIRING(0x01 << 18),
+    INSTANCE_EXPIRED(0x01 << 19),
+
+    INSTANCE_KILLING(0x01 << 20),
+    INSTANCE_KILLED(0x01 << 21),
+
+    INSTANCE_COMPENSATION(0x01 << 22);  // 手工触发
+}
+```
+* 更多信息，请参见[Messenger](Messenger)的相关章节
+
 
 # Request/Response
 * 尚待完善
