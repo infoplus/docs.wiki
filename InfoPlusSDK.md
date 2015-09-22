@@ -9,6 +9,25 @@
 * Transport: WebService or REST
 * Security: HTTP Digest(WS), HTTP Basic(REST), OAuth2(API)
 
+# InfoPlus SDK Architecture
+
+* Message Dispatching  
+ * Dispatch by Enterprise/Workflow (e.step.domain/e.step.workflowCode)  
+ * Dispatch by EventType (event)  
+ * Dispatch by Step/Action (e.step.stepCode/e.actionCode)  
+ * Dispatch by CodeTable (e.suggestion)  
+ * Dispatch by Field (e.field/e.fieldPath)  
+* Security  
+ * Inbound: HTTP Digest (WS), HTTP Basic (REST)  
+ * Inbound: Anti-Replay  
+ * Outbound: OAuth2 for API invocation (Workflow code@domain/secret/scope)  
+* FormData-Entity Mapping
+ * FormData to Entity 
+ * Entity to FormData
+ * Field Changing: Location Changed Object from UI
+ * Field Changing: Send Changing Content to UI
+ 
+
 # Message Type  
 ```java
 
