@@ -351,7 +351,7 @@ d）3为完整的第一步Task数据结构的JSON
 | 4.2 | POST  | /app/{idc}             | sys_app_edit  |sys| 保留
 | 4.3 | GET   | /me/apps/{access}      | app           |u/s| 按权限获取当前用户的应用列表
 | 4.4 | GET   | /me/processes/{access} | process       |u/s| 按权限获取当前用户的实例列表
-| 4.5 | POST  | /process/{id}          | process_edit  |sys| 可对实例执行终止挂起等多种动作
+| 4.5 | POST  | /process/{id}          | sys_process_edit  |sys| 可对实例执行终止挂起等多种动作
 | 4.6 | GET   | /task/{id}/candidates  | task          |sys| 获取指定任务的可办理用户列表
 | 4.7 | POST  | /task/{id}/candidates  | task_edit     |sys| 修改指定任务的可办理用户
 | 4.8 | DEL   | /task/{id}             | task_edit     |sys| 撤回指定任务
