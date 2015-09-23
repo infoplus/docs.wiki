@@ -77,44 +77,45 @@
 
 ## 办理
 ### 渲染：数据从持久话到浏览器的过程
- 1.1. 持久化读入  
-* **`CheckPoint 1`**: 用户可在IDE中检查数据[方式E]
-* 引擎总会读入最新的持久化数据，而不一定是上个步骤提交的数据
- 1.2. 完善数据
-* 重新计算内部变量  
-* 计算非重复字段表单初值
-* 读入Code类型字段的附加属性
- 1.3. 触发STEP_RENDERING
-* **`CheckPoint 2`**: 用户可在Messenger端检查数据[方式D]
-* STEP_RENDERING可返回数据来影响界面呈现但不会持久化
-* 修改的重复节字段请慎重，可能会带来FORM_DATA_UNAUTHORIZED异常:  
-* 重复字段需有写权限，如不希望用户更改，请设置该group的控件属性readOnly=true  
- 1.4. 步骤字段权限处理
-* 引擎会按照步骤字段权限，过滤掉用户不可读的数据传输给前台
-* 当前[视图页/ViewPage](ViewPage)中如有画出的字段，会忽略该字段的步骤字段权限  
-* **`CheckPoint 3`**: 此时可在浏览器中检查[方式A和方式C均可]
+1. 持久化读入  
+  * **`CheckPoint 1`**: 用户可在IDE中检查数据[方式E]
+  * 引擎总会读入最新的持久化数据，而不一定是上个步骤提交的数据
+2. 完善数据
+  * 重新计算内部变量  
+  * 计算非重复字段表单初值
+  * 读入Code类型字段的附加属性
+3. 触发STEP_RENDERING
+  * **`CheckPoint 2`**: 用户可在Messenger端检查数据[方式D]
+  * STEP_RENDERING可返回数据来影响界面呈现但不会持久化
+  * 修改的重复节字段请慎重，可能会带来FORM_DATA_UNAUTHORIZED异常:  
+  * 重复字段需有写权限，如不希望用户更改，请设置该group的控件属性readOnly=true  
+4. 步骤字段权限处理
+  * 引擎会按照步骤字段权限，过滤掉用户不可读的数据传输给前台
+  * 当前[视图页/ViewPage](ViewPage)中如有画出的字段，会忽略该字段的步骤字段权限  
+  * **`CheckPoint 3`**: 此时可在浏览器中检查[方式A和方式C均可]
 
 ### 交互：数据在浏览器中和用户交互的过程
- 2.1. 渲染初始化过程
-* 此过程不会公式等改变数据的事情
-* **`CheckPoint 4`**: 如此时界面和上一个CheckPoint不符，请检查控件类型
- 2.2. FIELD_CHANGING 事件
-* FIELD_CHANGING通过触发Messenger改变表单数据
-* 按钮点击、公式级联等也会触发 FIELD_CHANGING 事件
-* **`CheckPoint 5`**: 触发前后的数据可通过[方式C]检查
-* **`CheckPoint 6`**: 可在Messenger端检查[方式D]
- 2.3. FIELD_SUGGESTING 事件
-* FIELD_SUGGESTING通过触发Messenger改变表单数据
-* **`CheckPoint 7`**: 触发前后的数据可通过[方式C]检查，注意通讯的URL有所不同
-* **`CheckPoint 8`**: 对于外部代码表，可通过[方式D]
- 2.4. 公式和CodeTable级联
-* 公式和可由用户输入等其他任何可能的对数据的改变触发
-* 默认情况下CodeTable数据或Datasource改变时，会级联清空其下级CodeTable的显示数据
-* **`CheckPoint 9`**: 可通过[方式B]随时查看表单的当前数据
+1. 渲染初始化过程
+  * 此过程不会公式等改变数据的事情
+  * **`CheckPoint 4`**: 如此时界面和上一个CheckPoint不符，请检查控件类型
+2. FIELD_CHANGING 事件
+  * FIELD_CHANGING通过触发Messenger改变表单数据  
+  * 按钮点击、公式级联等也会触发 FIELD_CHANGING 事件  
+  * **`CheckPoint 5`**: 触发前后的数据可通过[方式C]检查  
+  * **`CheckPoint 6`**: 可在Messenger端检查[方式D]  
+3. FIELD_SUGGESTING 事件
+  * FIELD_SUGGESTING通过触发Messenger改变表单数据
+  * **`CheckPoint 7`**: 触发前后的数据可通过[方式C]检查，注意通讯的URL有所不同
+  * **`CheckPoint 8`**: 对于外部代码表，可通过[方式D]
+4. 公式和CodeTable级联
+  * 公式和可由用户输入等其他任何可能的对数据的改变触发
+  * 默认情况下CodeTable数据或Datasource改变时，会级联清空其下级CodeTable的显示数据
+  * **`CheckPoint 9`**: 可通过[方式B]随时查看表单的当前数据
 
 ### 提交：数据在浏览器到持久化的过程
- 3.1. ACTION_CLICKING 动作按钮点击 
-* 存草稿和提交对于表单的生命期来说
+
+1. ACTION_CLICKING 动作按钮点击 
+  * 存草稿和提交对于表单的生命期来说
 
 
 
