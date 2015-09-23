@@ -37,13 +37,12 @@
     * _Attr后缀：Code的额外属性  
 
 ## Examination / 数据检查  
-
-* 除了直接查看表单展示外，还有如下两种方式辅助开发者调试：
-  * 前端渲染数据[方式A]：在浏览器Console中，输入transformer.render.data查看加载数据
-  * 前端渲染数据[方式B]：在浏览器Console中，输入transformer.render.save()查看当前数据
-  * 前端传输数据[方式C]：通过浏览器网络通讯功能查看
-  * 服务端传输数据[方式D]：通过查看Messenger调用入口处的JSON，转化之后的数据不一定准确
-  * 持久化数据[方式E]：在IDE，Project的Instances中，点击实例后的放大镜  
+* 除了直接肉眼查看渲染界面外，如下方式可辅助开发者调试：
+* [方式A]前端渲染数据：在浏览器Console中，输入transformer.render.data查看加载数据
+* [方式B]前端渲染数据：在浏览器Console中，输入transformer.render.save()查看当前数据
+* [方式C]前端传输数据：通过浏览器网络通讯功能查看
+* [方式D]服务端传输数据：通过查看Messenger调用入口处的JSON，转化之后的数据不一定准确
+* [方式E]持久化数据：在IDE，Project的Instances中，点击实例后的放大镜  
 
 ## Presentation / 数据表示  
 
