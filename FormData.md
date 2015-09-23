@@ -1,13 +1,13 @@
 # Overview
-* 本文旨在解释表单数据、生命期、及其权限控制
-* 表单数据的生命期按实例划分，不同实例之间没有耦合
+* 本文旨在解释表单数据生命期、及其权限控制和查错方式
+* 表单数据以实例为单位，实例间没有耦合
 
 # Introduction / 简介  
 ## Categories / 数据分类  
   * 字段数据：主表单画的字段
   * 内部变量：参见下表
 
-| Var        | Explain | 
+| Var         | Explain     | 
 |:------------|:------------|
 | _VAR_ACTION_ACCOUNT  | 当前办理用户的账号 |
 | _VAR_ACTION_REALNAME | 当前办理用户名字   |
@@ -158,6 +158,7 @@
   * 存草稿动作不会触发本节事件
   * 可以修改表单数据
   * 这也是建立、使用"自定义变量"的一个时机
+  * 脚本对数据的改变无法直接检查到。但作为调试可以在任何执行路径的脚本中加入 error.report(${“fieldName”}) 来输出表单数据的某项内容，并阻止流程继续执行。
 
 6. 触发ACTION_DONE 或 ACTION_SAVED 或 INSTANCE_COMPLETED
   * **`CheckPoint 5`**: 可在Messenger端检查数据**[方式D]**  
