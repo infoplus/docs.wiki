@@ -9,9 +9,9 @@
  6. [System API](#6x-system-api)   
  7. [Authorize API](#7x-authorize-api)   
  8. [Stats API](#8x-stats-api)   
- 9. [Push API](#push-api-long-polling)   
- 10. [Messenger API](#messenger-api)   
-3. [Platform APIs](#platform-apis)
+3. [Push API](#push-api-long-polling)   
+4. [Messenger API](#messenger-api)   
+5. [Platform APIs](#platform-apis)
  1. [Enterprise API](#enterprise-api)   
  2. [Notification API](#notification-api)   
  3. [File API](#file-api)   
@@ -408,10 +408,22 @@ d）3为完整的第一步Task数据结构的JSON
 ## 8.x Stats API  
 * 文档尚待完善  
 
-## Push API (Long polling)
+# Push API (Long polling)
+* 文档尚待完善
+# Sub  
+* GET /infoplus/message/sub  
+
+| Parameter | Type  |  Description   | 
+|----------:|:------|:---------------|
+|uid        |string | 用户id，可以是GUID或 TenantUserId@Domain
+|tid        |string | 事件类型，现在仅支持："task"（待办）
+|since      |long   | 时间戳，精确到毫秒，仅sub该时间之后的事件
+|callback   |string | 用于JSONP的回调函数
+
+# Pub
 * 文档尚待完善
 
-## Messenger API
+# Messenger API
 * Messenger API为引擎和Messneger之间传输的标准接口  
 * 其细节一般由SDK封装一般来说开发者无需关注，SDK在[此](https://github.com/infoplus/sdk_net)开源  
 * 如果您使用Python、Perl、NodeJS等我们尚未支持的SDK，请阅读Write your own [SDK](InfoPlusSDK)  
