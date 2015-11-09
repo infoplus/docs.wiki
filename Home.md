@@ -27,6 +27,7 @@ This wiki is still in draft. Topics are abstracted below and under construction
 * Data Analysis: Enterprise Data Binding
 
 # InfoPlus App Developers
+* [InfoPlus SSO](InfoPlusSSO)
 * [InfoPlus APIs](InfoPlusAPI)
 * Create Themes for InfoPlus TaskCenter(R)
 
