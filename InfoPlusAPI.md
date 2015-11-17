@@ -217,7 +217,7 @@ Task API 提供工作流、任务相关的查询接口
     "update":{long}             // 流程最后操作时间(本用户)
     "app":{app},                // 所属应用
     "status":{string},          // 流程状态：doing、done、killed
-    "rate":{int},               // 评价星级，1-5
+    "rating":{int},             // 评价星级，1-5
     "review":{string},          // 评价内容
     "pendingTasks":{string},    // 当前的待办
     "tasks":[{infoplus.task}]   // 任务列表，仅当GET /process/{id} 时有效
