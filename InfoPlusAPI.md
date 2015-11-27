@@ -356,6 +356,7 @@ d）3为完整的第一步Task数据结构的JSON
 | 4.7 | POST  | /task/{id}/candidates  | task_edit     |sys| 修改指定任务的可办理用户
 | 4.8 | DEL   | /task/{id}             | task_edit     |sys| 撤回指定任务
 | 4.9 | PUT   | /task/{id}/notification| task_edit     |sys| 对指定任务的可办理用户发督办通知
+| 4.10| GET   | /apps/recommended      | sys_app       |sys| 获取推荐应用列表，Global类型的App需指定domain  
 
 * idc 表示id或code均可
 
