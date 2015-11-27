@@ -26,6 +26,8 @@
 
 ## FieldChanging
 
+Java messenger
+
 ```java
 public InfoPlusResponse onFieldChanging(InfoPlusEvent e) {
     SampleForm form = e.toBean(SampleForm.class);
@@ -62,3 +64,72 @@ public InfoPlusResponse onFieldChanging(InfoPlusEvent e) {
 }
 
 ```
+C# messenger
+```c#
+
+public class FieldChangeDemoMessenger : AbstractMessenger
+    {
+        public override InfoPlusResponse OnFieldChanging(InfoPlusEvent e)
+        {
+            FieldChangeDemo rootObject = InfoPlusEntity.Convert<FieldChangeDemo>(e);
+            InfoPlusResponse response = new InfoPlusResponse();
+
+            switch (e.Field)
+            {
+                case "fieldNoRepeat1":
+                    //改变本行
+                    FieldChangeDemo demo = e.LocateChangedObject<FieldChangeDemo>(rootObject);
+                    demo.NoRepeat2 = "fieldNoRepeat changed->" + demo.NoRepeat1;
+                    //追加重复行
+                    if (demo.RepeatGroup == null)
+                    {
+                        demo.RepeatGroup = new List<FieldChangeDemoRepeatGroup>();    
+                    }
+                    FieldChangeDemoRepeatGroup newRow  = new FieldChangeDemoRepeatGroup();
+                    newRow.Repeat1 = "new repeat1";
+                    newRow.Repeat2 = "new repeat2";
+                    demo.RepeatGroup.Add(newRow);
+                    response.FormData = e.ConvertChanged(demo);
+                    break;
+                case "fieldRepeat1":
+                    //改变本行
+                    FieldChangeDemoRepeatGroup repeatGroup = e.LocateChangedObject<FieldChangeDemoRepeatGroup>(rootObject);
+                    repeatGroup.Repeat2 = "fieldRepeat1 changed->" + repeatGroup.Repeat1;
+                    response.FormData = e.ConvertChanged(repeatGroup);
+                    //改变上级字段
+                    FieldChangeDemo changedOjbect = e.LocateChangedObject<FieldChangeDemo>(rootObject);
+                    changedOjbect.NoRepeat2 = "fieldRepeat1 changed";
+                    response.FormData = e.ConvertChanged(changedOjbect);
+                    
+                    break;
+                case "fieldInnerRepeat1":
+                    //改变本行
+                    FieldChangeDemoRepeatGroupInnerRepeatGroup innerRepeatRow =
+                        e.LocateChangedObject<FieldChangeDemoRepeatGroupInnerRepeatGroup>(rootObject);
+                    innerRepeatRow.InnerRepeat2 = "fieldInnerRepeat1 changed->" + innerRepeatRow.InnerRepeat1;
+                    response.FormData = e.ConvertChanged(innerRepeatRow);
+                    //改变上级字段
+                    FieldChangeDemoRepeatGroupInnerRepeatGroup innerRepeatRow =
+                        e.LocateChangedObject<FieldChangeDemoRepeatGroupInnerRepeatGroup>(rootObject);
+                    FieldChangeDemoRepeatGroup parentGroup = e.LocateChangedObject<FieldChangeDemoRepeatGroup>(rootObject);
+                    parentGroup.Repeat2 = "fieldInnerRepeat1 changed->" + innerRepeatRow.InnerRepeat1;
+                    response.FormData = e.ConvertChanged(parentGroup);
+                    //改变其他行字段
+                    FieldChangeDemoRepeatGroupInnerRepeatGroup innerRepeatRow =
+                       e.LocateChangedObject<FieldChangeDemoRepeatGroupInnerRepeatGroup>(rootObject);
+                    FieldChangeDemoRepeatGroup parentGroup = e.LocateChangedObject<FieldChangeDemoRepeatGroup>(rootObject);
+                    FieldChangeDemoRepeatGroupInnerRepeatGroup firstRow = parentGroup.InnerRepeatGroup[0];
+                    firstRow.InnerRepeat2 = "fieldInnerRepeat1 changed->" + innerRepeatRow.InnerRepeat1;
+                    response.FormData = e.ConvertChanged(parentGroup);
+                    //改变根对象
+                    FieldChangeDemoRepeatGroupInnerRepeatGroup innerRepeatRow =
+                       e.LocateChangedObject<FieldChangeDemoRepeatGroupInnerRepeatGroup>(rootObject);
+                    FieldChangeDemo demoRoot = e.LocateChangedObject<FieldChangeDemo>(rootObject);
+                    demoRoot.NoRepeat2 = "fieldNoRepeat changed->" + innerRepeatRow.InnerRepeat1;
+                    response.FormData = e.ConvertChanged(demoRoot);
+                    break;
+            }
+
+            return response;
+        }
+    }
