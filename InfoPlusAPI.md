@@ -203,6 +203,7 @@ Task API 提供工作流、任务相关的查询接口
     "rating":{integer},        // 评价汇总
     "rated":{integer},         // 评价次数
     "visible":{boolean},       // 是否可见
+    "ready":{boolean},         // 是否可发起
     "system":{string}          // 所属系统。工作流应用的此字段为空；用于区分管理企业内其他系统提供的“可办“
 }
 ```
