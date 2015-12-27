@@ -222,6 +222,11 @@ Task API 提供工作流、任务相关的查询接口
     "review":{string},          // 评价内容
     "pendingTasks":{string},    // 当前的待办
     "tasks":[{infoplus.task}]   // 任务列表，仅当GET /process/{id} 时有效
+    "milestones":[{             // 里程碑列表，仅当GET /process/{id} 时有效
+        "name": {string},       // 里程碑描述
+        "percent": {int},       // 里程碑百分比，0-100
+        "status": {string}      // 里程碑状态：[todo|doing|done]
+    }]
 }
 ```
 * Task：需要用户办理的任务。不存在并发的Process最多只有一个当前任务；并发后可有多个。
