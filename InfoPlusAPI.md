@@ -149,10 +149,12 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
     "enterprise":
     {
         "id":{guid},
-        "name":{string},
-        "domain":{string},
+        "name":{string},           // 所属单位名称
+        "domain":{string},         // 所属单位域名，用于唯一表示改企业
         "style":{string},
-        "logo":{uri}
+        "logo":{uri},              // 所属单位图标
+        "banner":{uri},            // 所属单位banner
+        "copyright":{string}       // 所属单位版权信息
     }
 }
 ```
