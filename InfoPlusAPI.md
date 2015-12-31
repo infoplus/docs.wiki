@@ -219,7 +219,7 @@ Task API 提供工作流、任务相关的查询接口
     "entry":{string},           // 流程流水号
     "update":{long}             // 流程最后操作时间(本用户)
     "app":{app},                // 所属应用
-    "status":{string},          // 流程状态：doing、paused、done、killed
+    "status":{string},          // 流程状态：doing、suspended、done、killed
     "rating":{int},             // 评价星级，1-5
     "review":{string},          // 评价内容
     "pendingTasks":{string},    // 当前的待办
