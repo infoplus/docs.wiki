@@ -7,10 +7,10 @@ POST /docx?template={url}&data={json}&fields={json}
 ```
 
 # Parameters:
-* data: key-value(string-object) map
-** 其中key即为下面的fields的name
-** 具体说明可参考 [FormData](FormData) 的"数据表示"=>"传输数据"
-* fields: 给出所有涉及到的字段列表，定义如下：
+* data: key-value(string-object) map    
+** 其中key即为下面的fields的name    
+** 具体说明可参考 [FormData](FormData) 的"数据表示"=>"传输数据"    
+* fields: 给出所有涉及到的字段列表，定义如下：    
 ```javascript
 [{
     "name":{string},      // 字段的name
