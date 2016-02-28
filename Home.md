@@ -10,7 +10,7 @@ This wiki is still in draft. Topics are abstracted below and under construction
 * Get started with InfoPlus IDE(R)
 * Create a Workflow App. [ApplicationSettings](ApplicationSettings)
 * Design a Form use InfoPath: Tricks & FAQs
-* Controls: Formula, Style and other Properties
+* [Controls](Controls): Formula, Style and other Properties
 * Workflow Editor
 * Understand Access Privileges: Enterprise Triples
 * [Understand Data Privileges: Form Data Lifecycle](FormData)
