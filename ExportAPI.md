@@ -1,4 +1,4 @@
-Export API.
+根据Word模版（docx格式），填充表单数据并导出为docx或pdf文件。
 
 # Format:
 
