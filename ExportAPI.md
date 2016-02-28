@@ -13,7 +13,7 @@ POST /docx?template={url}&data={json}&fields={json}
 * fields: 给出所有涉及到的字段列表，定义如下：
 ```javascript
 [{
-    "name":{string},      // 字段的name，同fields的key
+    "name":{string},      // 字段的name
     "type":{string},      // 可选值请参见 [Controls](Controls)中定义的所有数据类型
     "groupName":{string}, // 格式形如："Resume//groupStudy"，表示一层重复节
 }]
