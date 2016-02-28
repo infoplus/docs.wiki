@@ -7,14 +7,16 @@ POST /docx?template={url}&data={json}&fields={json}
 ```
 
 # Parameters:
-* data: key-value(string-object) map，具体说明参见 [FormData](FormData) 的"数据表示"=>"传输数据"
-* fields: key-value(string-field) map，key为该field的name，value是{field}对象，定义如下：
+* data: key-value(string-object) map
+** 其中key即为下面的fields的name
+** 具体说明可参考 [FormData](FormData) 的"数据表示"=>"传输数据"
+* fields: 给出所有涉及到的字段列表，定义如下：
 ```javascript
-{
+[{
     "name":{string},      // 字段的name，同fields的key
     "type":{string},      // 可选值请参见 [Controls](Controls)中定义的所有数据类型
     "groupName":{string}, // 格式形如："Resume//groupStudy"，表示一层重复节
-}
+}]
 ```
 * template: {uri}
 
