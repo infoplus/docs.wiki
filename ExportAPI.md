@@ -7,9 +7,16 @@ POST /docx?template={url}&data={json}&fields={json}
 ```
 
 # Parameters:
-1. data: key-value(string-object) map
-2. fields: id, type, group
-3. template: {string}
+1. data: key-value(string-object) map，具体说明参见 [FormData](FormData) 的"数据表示"=>"传输数据"
+2. fields: key-value(string-field) map，key为该field的name，value是{field}对象，定义如下：
+```javascript
+{
+    "name":{string},      // 字段的name，同fields的key
+    "type":{string},      // 可选值请参见 [Controls](Controls)中定义的所有数据类型
+    "groupName":{string}, // 格式形如："Resume//groupStudy"，表示一层重复节
+}
+```
+3. template: {uri}
 
 # 返回值因Response的状态码而异:
 * 200：返回导出后的文件下载（文件的二进制流）
