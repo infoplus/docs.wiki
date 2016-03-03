@@ -33,7 +33,7 @@ POST /docx?template={url}&data={json}&fields={json}
 ## 格式1：${fieldXXX} 或 ${XXX}
 * ExportAPI会将此替换为表单数据(data)中的对应字段的值
 
-## 格式2：${groupXXX}
+## 格式2：${groupXXX} 或 书签 "groupXXX"
 * 必须是某个表格的某行的第一个单元格，表明此表格为重复表/节
 * 重复的列区域：表格的所有列
 * 重复的行区域：是此标签所在的行到此表格的最后一行  
