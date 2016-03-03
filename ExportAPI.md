@@ -28,10 +28,16 @@ POST /docx?template={url}&data={json}&fields={json}
 
 # Word template design
 
-* 可在Word文件中，插入如下格式的文本：
-* ${fieldXXX} 或 ${XXX}
+在Word模版文件中，通过插入如特定格式的文本来相应功能。    
+
+* 格式1：${fieldXXX} 或 ${XXX}
 ** ExportAPI会将此替换为表单数据(data)中的对应字段的值
-* ${groupXXX}
+
+* 格式2：${groupXXX}
 ** 必须是某个表格的某行的第一个单元格，表明此表格为重复表/节
 ** 重复的列区域：表格的所有列
 ** 重复的行区域：是此标签所在的行到此表格的最后一行  
+
+* 格式3：==${fieldXXX}==
+** 表明此处是一个可选节的开始，到下一个同样标记结束，必须成对出现
+** fieldXXX的值必须为boolean，默认为true，表明此可选节是否可见
