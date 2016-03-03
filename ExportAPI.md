@@ -38,6 +38,7 @@ POST /docx?template={url}&data={json}&fields={json}
 * 重复的列区域：表格的所有列
 * 重复的行区域：是此标签所在的行到此表格的最后一行  
 
-## 格式3：==${fieldXXX}==
+## 格式3：==${variable}==
 * 表明此处是一个可选节的开始，到下一个同样标记结束，必须成对出现  
-* fieldXXX的值必须为boolean，默认为true，表明此可选节是否可见  
+* variable可以是可以是任何data中可以查询到的变量，包括表单变量
+* variable的值必须为boolean，默认为true，表明此可选节是否可见  
