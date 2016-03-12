@@ -230,7 +230,14 @@ Task API 提供工作流、任务相关的查询接口
         "percent": {int},       // 里程碑百分比，0-100
         "status": {string}      // 里程碑状态：[todo|doing|done]
     },
-    "milestones":[{milestone}]  // 进度条信息，仅当GET /process/{id} 时有效
+    "milestones":[{milestone}], // 进度条信息，仅当GET /process/{id} 时有效
+    "activities":[{
+        "user": {profile},      // 动态相关的用户 
+        "description": {string},// 动态的内容
+        "level": {string},      // 级别：[VERBOSE|INFO|WARNING|ERROR]
+        "timestamp": {long},    // 时间戳
+        "tags": {string}        // 动态的类型：[INSTANCE_ADMIN|INSTANCE_KILL|INSTANCE_WITHDRAW]
+    }]
 }
 ```
 * Task：需要用户办理的任务。不存在并发的Process最多只有一个当前任务；并发后可有多个。
