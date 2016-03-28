@@ -437,21 +437,22 @@ d）3为完整的第一步Task数据结构的JSON
 [8.1] GET "/stats/apps" @returns Response<App>  
 ```
 * App主要字段: { processCount, creationDate, release, tags }  
-* 前台可呈现的统计结果建议：
-a) 按tag分类的应用（即流程）数饼图
-b) 按tag分类的实例数饼图
-c) 本月（周）同比的新增应用数变化指标或曲线
-d) 按照release区分是已发布的还是未上线（或已下线的）
+* 前台可呈现的统计结果建议：  
+a) 按tag分类的应用（即流程）数饼图  
+b) 按tag分类的实例数饼图  
+c) 本月（周）同比的新增应用数变化指标或曲线  
+d) 按照release区分是已发布的还是未上线（或已下线的）  
 
 ```ruby
 /* 按时间区间的实例状态统计 */
 [8.2] GET "/stats/app/{id}/processes/status" @returns Response<Status, Integer>  
 ```
-* 参数  
+* 参数   
+
 | Parameter | Type  |  Description   |  
 |----------:|:------|:---------------| 
 |start     |long | 时间区间：开始时间Unix时间戳 |
-|finish     |long    | 时间区间：结束时间Unix时间戳 |
+|finish     |long    | 时间区间：结束时间Unix时间戳 
 
 * 实例的状态有4种，进行/挂起/终止/结束
 * 在给出的时间范围（start, finish）内对所有“发起时间”在这个范围内的实例
@@ -461,7 +462,7 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 {
     "running":10, 
     "suspend":1, 
-    "killed':2, 
+    "killed":2, 
     "completed":15 
 }
 ```
@@ -471,9 +472,10 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 [8.3] GET "/stats/app/{id}/processes/recent" @returns Response<Timestamp, RecentCounters>  
 ```
 * 参数  
+
 | Parameter | Type  |  Description   |  
-|----------:|:------|:---------------| 
-|cycle     |string | 统计周期，[hour|day|week|month|year] |
+|----------:|:------|:---------------|  
+|cycle     |string | 统计周期，[hour|day|week|month|year] 
 
 * cycle取不同值时默认对应的周期数是：hour/24, day/7, week/52, month/3, year/5  
 
