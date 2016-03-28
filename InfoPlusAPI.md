@@ -424,8 +424,75 @@ d）3为完整的第一步Task数据结构的JSON
 * 文档尚待完善  
 
 ## 8.x Stats API  
-* 文档尚待完善  
 
+| Id         | Method | EndPoint   |  Scope   | Token  | Description    |
+|:-----------|:-------|:-----------|:---------|:-------|:---------------|
+| 8.1 | GET   | /stats/apps              | stats       |user| 
+| 8.2 | GET   | /stats/app/{id}/processes/status            | stats  |user|
+| 8.3 | GET   | /stats/app/{id}/processes/recent       | stats           |user| 
+| 8.4 | GET   | /stats/app/{id}/tasks/todo | stats       |user|
+
+
+```ruby
+[8.1] GET "/stats/apps" @returns Response<App>  
+```
+* App主要字段: { processCount, creationDate, release, tags }  
+* 前台可呈现的统计结果建议：
+a) 按tag分类的应用（即流程）数饼图
+b) 按tag分类的实例数饼图
+c) 本月（周）同比的新增应用数变化指标或曲线
+d) 按照release区分是已发布的还是未上线（或已下线的）
+
+```ruby
+/* 按时间区间的实例状态统计 */
+[8.2] GET "/stats/app/{id}/processes/status" @returns Response<Status, Integer>  
+```
+* 参数  
+| Parameter | Type  |  Description   |  
+|----------:|:------|:---------------| 
+|start     |long | 时间区间：开始时间Unix时间戳 |
+|finish     |long    | 时间区间：结束时间Unix时间戳 |
+
+* 实例的状态有4种，进行/挂起/终止/结束
+* 在给出的时间范围（start, finish）内对所有“发起时间”在这个范围内的实例
+* 返回示例：
+
+```javascript
+{
+    "running":10, 
+    "suspend":1, 
+    "killed':2, 
+    "completed":15 
+}
+```
+
+```ruby
+/* 按时间轴的实例行为统计 */
+[8.3] GET "/stats/app/{id}/processes/recent" @returns Response<Timestamp, RecentCounters>  
+```
+* 参数  
+| Parameter | Type  |  Description   |  
+|----------:|:------|:---------------| 
+|cycle     |string | 统计周期，[hour|day|week|month|year] |
+
+* cycle取不同值时默认对应的周期数是：hour/24, day/7, week/52, month/3, year/5  
+
+* RecentCounters定义：  
+```javascript
+{
+    "started":{integer},        // 该时间段内发起的实例数
+    "completed":{integer},      // 办理完成的
+    "killed":{integer}          // 终止的
+}
+```
+
+```ruby
+/* 按任务的等待时间统计 */
+[8.4] GET "/stats/app/{id}/tasks/todo" @returns Response<Timestamp, Integer>  
+```
+* 参数同8.3, cycle
+
+* 
 # Push API (Long polling)
 * 文档尚待完善
 # Sub  
