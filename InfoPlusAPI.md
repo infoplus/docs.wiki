@@ -425,12 +425,14 @@ d）3为完整的第一步Task数据结构的JSON
 
 ## 8.x Stats API  
 
+* 注意：统计API部分，所有的API结果均有2分钟的缓存，并非反应实时状态  
+
 | Id         | Method | EndPoint   |  Scope   | Token  | Description    |
 |:-----------|:-------|:-----------|:---------|:-------|:---------------|
-| 8.1 | GET   | /stats/apps              | stats       |user| 
-| 8.2 | GET   | /stats/app/{id}/processes/status            | stats  |user|
-| 8.3 | GET   | /stats/app/{id}/processes/recent       | stats           |user| 
-| 8.4 | GET   | /stats/app/{id}/tasks/todo | stats       |user|
+| 8.1 | GET   | /stats/apps              | stats       |user| 按应用、分类的统计
+| 8.2 | GET   | /stats/app/{id}/processes/status            | stats  |user| 按时间区间的实例状态统计
+| 8.3 | GET   | /stats/app/{id}/processes/recent       | stats           |user| 按时间轴的实例行为统计
+| 8.4 | GET   | /stats/app/{id}/tasks/todo | stats       |user| 按任务的等待时间统计
 
 
 ```ruby
