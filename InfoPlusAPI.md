@@ -346,7 +346,7 @@ d）3为完整的第一步Task数据结构的JSON
 |secureURIExpire |long  | 可选。仅当assignTo为快捷用户时，表示返回URL的有效期(秒)。比如希望一天内有效，应给86400（24*60*60）
 |code            |string| 可选。工作流code，仅当使用非Workflow类型app时才需要给出，参见[Apps](#apps)
 |businessId      |string| 可选。额外信息的业务对象id，用于和业务系统的关联，可选
-|data            |string| 可选。初始化数据，为JSON序列化的hashmap
+|data            |string| 可选。初始化数据，为JSON序列化的hashmap，具体可参考[FormData]
 
 修改流程状态、数据
 
