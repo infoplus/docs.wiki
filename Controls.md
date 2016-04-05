@@ -1,6 +1,13 @@
 # 目录
 1. [数据类型](#数据类型)
 2. [控件类型](#控件类型)
+
+	2.1 [控件支持的数据类型](#控件支持的数据类型) 
+	
+	2.2 [控件通用属性](#控件通用属性)
+	
+	2.3 [控件列表](#控件列表)
+	
     * [Edit](#edit)
     * [RichText](#richtext)
     * [Remark](#remark)
@@ -98,8 +105,8 @@ File       | 文件(JSON格式) |
 ### 控件通用属性
 所有控件所支持的通用属性如下
 
- 属性名称 			|  描述   		| 备注 |
- --      			| --      		| --  |
+ 属性名称 			|  描述   		| 备注  |
+ -----------		| ---------- 	| ---- |
  FieldName 			| 字段名称 		| 字段名称需要以field开头，驼峰格式 |
  GroupName			| 组名称   		| 重复节表的组名称需要以group开头，驼峰格式 |
  FieldType			| 数据类型 		| 必须选择控件支持的数据类型 |
@@ -109,11 +116,27 @@ File       | 文件(JSON格式) |
  InitialValue		| 初值			| 字段的初值（不包括重复节表中的控件） |
  InitialR+			| 初值是否只读	| true|false |
  InitialCond		| 赋初值条件		| Blank 当字段为空值时候赋初值 Always 总是赋初值 |
- Parent				| 字段的联动父亲	| |
+ Parent				| 字段的联动父亲	| 选择另一个字段作为当前字段的父亲 |
  ValidateNotNull	| 验证非空		| true|false |
- ValidatePrompt		| 验证不通过出的提示 | |
+ ValidatePrompt		| 验证不通过出的提示 |  |
  ValidateRegEx		| 验证正则		|  |
   
+#### PlaceHolder
+　　PlaceHolder可提供控件预期输入内容的提示内容，在Edit,RichText,Remark都是这个用途，placeholder是一个html5的属性，在[浏览器支持列表(engine)](BrowserCompatibility)中ie8,ie9不支持，其余都支持。<br>
+　　PlaceHolder还在[Button](#button)，[LinkButton](#linkbutton)，[Check](#check)这三个控件中有特殊的用途，可以作为button的click触发前或者checkbox的click触发前的提示信息，如果这三种控件在placeholder属性里填写了内容，那么点击时会弹出一个确认对话框，此时如果选择“是”，那么才认为点击有效，如果选择了否，那么就认为没有点击过。
+　　
+#### 初值
+　　InitialValue,InitialR+,InitialCond三个属性用于设置字段初值。首先InitialValue只能设置非重复字段的初值，这个初值可以使用[内置变量](../FormData/#categories / 数据分类)。InitialR+属性确定了这个初值在前端是否可以修改，如果为true，那么前端这个字段是只读的。InitialCond有两种选择，Blank或Always，前者表示当该字段为空值时候就用InitialValue中的内容作为初值，如果不为空值，那么久不做替换；后者表示无论该字段原先值是什么内容，都用InitialValue中的内容替换作为初值。
+
+#### 验证
+　　ValidateNotNull,ValidatePrompt,ValidateRegEx三个属性用于设置字段的验证。ValidateNotNull设置成true，那么在提交时候前端会验证非空。另外前端可以用正则表达式的方式验证输入是否符合要求，正则表达式填在ValidateRegEx中，在验证不通过时候，前端会出填在ValidatePrompt里的提示信息。存盘时候不会验证非空，只验证正则，提交时候则两种都验证。<br>
+　　int,double类型的edit以及日期控件都内置了正则表达式验证，也就是说这2个控件不必再填写ValidateRegEx和ValidatePrompt了。　
+ 
+### 控件列表
+
+#### Edit
+
+#### RichText
  
  
  
@@ -144,5 +167,11 @@ File       | 文件(JSON格式) |
 
 
 ### 动态公式、样式、动作
+　　表单字段的内容（值），外观（样式），是否可见，是否只读等等都可以根据同表单上其它字段值的变化而进行变化，这些我们称之为表单的动态设置，这些动态设置是跟着view而设置的，因为在不同的view上同一个字段可以有不同的公式、样式等，当然也可能在一个view上是动态设置的，另一个view上不是动态的。<br>
+![动态设置](../../docs/images/dynamic.jpg)　　
+
+* ####动态公式
+* ####动态样式
+* ####动态动作
 
 ### 验证
