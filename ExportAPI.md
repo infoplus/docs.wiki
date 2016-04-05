@@ -3,10 +3,11 @@
 # Format:
 
 ```ruby
-POST /docx?template={url}&data={json}&fields={json}
+POST /{format}?template={url}&data={json}&fields={json}
 ```
 
 # Parameters:
+## format: docx或pdf   
 ## data: key-value(string-object) map    
 * 其中key即为下面的fields的name    
 * 具体说明可参考 [FormData](FormData) 的"数据表示"=>"传输数据"    
@@ -18,7 +19,7 @@ POST /docx?template={url}&data={json}&fields={json}
     "groupName":{string}, // 格式形如："Resume//groupStudy"，表示一层重复节
 }]
 ```
-* template: {uri}
+## template: {uri}，表单模版的地址，要求可被ExportAPI访问到。  
 
 # 返回值因Response的状态码而异:
 * 200：返回导出后的文件下载（文件的二进制流）
