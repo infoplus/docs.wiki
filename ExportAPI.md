@@ -12,7 +12,8 @@ POST /{format}?template={url}&data={json}&fields={json}
 
 ## data: key-value(string-object) map    
 * 其中key即为下面的fields的name    
-* 具体说明可参考 [FormData](FormData) 的"数据表示"=>"传输数据"    
+* 具体说明可参考 [FormData](FormData) 的"数据表示"=>"传输数据"   
+* 图片请使用url或InfoPlus的File格式（JSON），如：{ "name":"avatar.png", "uri":"http://example.com/a.png" }
 
 ## fields:  
 * 给出所有涉及到的字段列表，定义如下：     
