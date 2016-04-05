@@ -168,7 +168,7 @@ File       | 文件(JSON格式) |
 
 ### 动态公式、样式、动作
 　　表单字段的内容（值），外观（样式），是否可见，是否只读等等都可以根据同表单上其它字段值的变化而进行变化，这些我们称之为表单的动态设置，这些动态设置是跟着view而设置的，因为在不同的view上同一个字段可以有不同的公式、样式等，当然也可能在一个view上是动态设置的，另一个view上不是动态的。<br>
-![动态设置](../../docs/images/dynamic.jpg)　　
+![动态设置](https://raw.githubusercontent.com/infoplus/docs/gh-pages/images/dynamic.jpg)　　
 
 * ####动态公式
 * ####动态样式
