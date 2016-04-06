@@ -171,7 +171,7 @@ File       | 文件(JSON格式) |
 ![动态设置](https://raw.githubusercontent.com/infoplus/docs/gh-pages/images/dynamic.jpg)　　
 <br>
 　　上图就是字段的动态设置面板，其中value就是动态公式，style、rowStyle是动态样式，visible、rowVisible、readOnly、dataSource是动态动作。<br>
-　　可以看到图中每一种动态设置有2个格子可以填写，其中第二个格子是一个逻辑表达式，只有当该逻辑表达式为true时候才执行相应的动态内容，第一个格子内容根据不同的动态设置而异：对于value来说，这个格子填写的就是值表达式；对于style、rowStyle这里填写的是css样式；对于visible、rowVisible、readOnly这里填写的是一个逻辑表达式，对于dataSource，这里填写的是一个代表着数据源的表达式。这些下面会详细说明，目前您只需要知道，第二个填写的参数代表着这个动态内容是否需要执行 （计算出来true执行，false不执行），第一个格子填写的是执行相应动态的参数。
+　　可以看到图中每一种动态设置有2个格子可以填写，其中第二个格子是一个逻辑表达式，代表着执行条件，只有该条件计算为true时候才执行相应的动态内容，第一个格子内容根据不同的动态设置而异：对于value来说，这个格子填写的就是值表达式；对于style、rowStyle这里填写的是css样式；对于visible、rowVisible、readOnly这里填写的是一个逻辑表达式，对于dataSource，这里填写的是一个代表着数据源的表达式。这些下面会详细说明，目前您只需要知道，第二个填写的参数代表着这个动态内容是否需要执行 （计算出来true执行，false不执行），第一个格子填写的是执行相应动态的参数。
 #### 表达式
 　　除了style、rowStyle设置的第一个格子内容直接填写css外，其余动态设置填写的都是表达式，该表达式的语法和js非常类似，但只是js表达式语法的一个子集。该语法子集支持以下特性：　　
 
@@ -183,7 +183,7 @@ File       | 文件(JSON格式) |
 * 支持的内置函数包括如下(有待扩展)
 
 
-1 sum(value) 对value数组进行求和<br>
+	1 sum(value) 对value数组进行求和<br>
 2 avg(value) 对value数组进行求平均<br>
 3 count(value) 对value数组求数量<br>
 4 toFixed(number,fix) 对number的第fix位进行四舍五入<br>
@@ -195,20 +195,22 @@ File       | 文件(JSON格式) |
 10 数学函数parseInt parseFloat abs acos asin atan atan2 ceil cos exp floor log max min pow random round sin sqrt tan 其中parseInt和parseFloat和javascript中原生的两个解析int float类型的函数作用相同，其余函数和Math类里的同名方法作用相同，详细请参考javascript文档。<br>
 
 
-* 动态公式
-<br>
+
+#### 动态公式
 　　表单界面常有某个字段需要根据另一个字段变化而变化值的需求，动态公式就用来满足这个需求。<br>
-　　* 条件公式支持联动，例如fieldA的变动引起fieldB的变动，而fieldB的变动又引起fieldC的变动，则在表单上改变A时会同时引起B和C的变动<br>
-　　* 条件公式的联动可以有环路，例如设置A->B B->C C->A(箭头代表前者引起后者的变动),则改变B会引起C的变化，C的变化引起A的变化，但A的变化不会改变B，即不会循环变动<br>
-　　* 对于Code、User、Organize数据类型的字段(fieldA)<br>
-　　1 如果别的字段(fieldB)想根据该字段的值变化，则需要设置fieldB的公式为$fieldA.value<br>
-　　2 如果fieldB想根据fieldA的显示的值变化，则需要设置fieldB的公式为$fieldA.displayValue<br>
-　　3 如果fieldB也同样为Code、User、Organize并且想跟随fieldA变动，则设置fieldB公式为$fieldA<br>
-　　4 如果fieldA具有属性attrC，fieldB想根据该属性变化，则设置fieldB公式为$fieldA.attrC<br>
-　　5 如果fieldB也同样为Code、User、Organize且想根据fieldA的属性（例如teacher）变化，那么引起其变化的属性值必须有相应的_name字段支持，即必须fieldA同时具有属性teacher,teacher_name,设置fieldB公式为fieldA.teacher，则fieldB的显示值和实际值都根据fieldA的teacher变化，如果fieldA只有teacher属性，但是没有teacher_name属性，那么在上例中fieldB只会改变其值，但是显示值会为空<br>
-　　* 对于重复节表里的字段支持显示当前行号,用变量$INDEX即可（注意该行号以0为起始）
+
+* 条件公式支持联动，例如fieldA的变动引起fieldB的变动，而fieldB的变动又引起fieldC的变动，则在表单上改变A时会同时引起B和C的变动<br>
+* 条件公式的联动可以有环路，例如设置A->B B->C C->A(箭头代表前者引起后者的变动),则改变B会引起C的变化，C的变化引起A的变化，但A的变化不会改变B，即不会循环变动<br>
+* 对于Code、User、Organize数据类型的字段(fieldA)<br>
+	1 如果别的字段(fieldB)想根据该字段的值变化，则需要设置fieldB的公式为$fieldA.value<br>
+2 如果fieldB想根据fieldA的显示的值变化，则需要设置fieldB的公式为$fieldA.displayValue<br>
+3 如果fieldB也同样为Code、User、Organize并且想跟随fieldA变动，则设置fieldB公式为$fieldA<br>
+4 如果fieldA具有属性attrC，fieldB想根据该属性变化，则设置fieldB公式为$fieldA.attrC<br>
+5 如果fieldB也同样为Code、User、Organize且想根据fieldA的属性（例如teacher）变化，那么引起其变化的属性值必须有相应的_name字段支持，即必须fieldA同时具有属性teacher,teacher_name,设置fieldB公式为fieldA.teacher，则fieldB的显示值和实际值都根据fieldA的teacher变化，如果fieldA只有teacher属性，但是没有teacher_name属性，那么在上例中fieldB只会改变其值，但是显示值会为空<br>
+* 对于重复节表里的字段支持显示当前行号,用变量$INDEX即可（注意该行号以0为起始）
 　　
-#### 动态公式例子
+
+#### 动态公式实例
 例A: 表单上有个字段（fieldA）是布尔类型，用动态公式可以将其显示为字符“是”或者"否"<br>
 　　这里需要两个公式 <br>
 　　公式1: 第一个参数填写‘是’ (注意有单引号，表示字符串常量) 条件这里填写$fieldA==true<br>
@@ -220,9 +222,29 @@ File       | 文件(JSON格式) |
 例D: 表单上有一个重复表，在重复表的第一个栏位(fieldRowNumber)显示当前是第几行<br>　　
 　　fieldRowNumber设置公式为$INDEX+1，条件留空。
 　　 
-* 动态样式
+#### 动态样式
 　　表单界面有时会需要根据一个字段值的内容而决定某些字段或者重复节表的行的一些显示样式，动态样式可以满足这个需求。<br>
-　　动态样式目前分三种style、rowStyle、itemStyle。其中style、rowStyle用于普通控件，rowStyle和itemStyle用于重复节表。
-* 动态动作
+　　动态样式目前分三种style、rowStyle、itemStyle。其中style、rowStyle用于普通控件，rowStyle和itemStyle用于重复节表。<br>
+　　1. style 设置普通控件或者重复节表的样式<br>
+　　2. rowStyle 设置普通控件或者重复节表所在tr或者所在重复行的样式,具体设置哪个(tr或row)由控件向上查询，先遇到那种就设置哪个<br>
+　　3. itemStyle 设置重复节表每一个重复行的样式<br>
+
+* 动态样式设置时，第一个参数按照css的写法直接填写样式，例如color:red，这不是一个字符串表达式，不需要外面包上单引号
+* 如果希望去除某个样式可以把值写成null或者空，例如color:null或者color:都可以将前景色的css去除
+* 在itemStyle的条件里可以使用$INDEX来表示重复节表该行的行号
+
+#### 动态样式实例
+例A: 表单上有个字段($fieldScore)是int类型，表示分数，现要求如果大于60分用绿色字，如果小于60分用红色字，如果正好60分，既不用红色也不用绿色，表单里原来画什么颜色就用什么颜色<br>
+　　这里需要设置三条style<br>
+　　style1:第一个参数填写color:green，条件填写$fieldScore>60<br>
+　　style2:第一个参数填写color:red，条件填写$fieldScore<60<br>
+　　style3:第一个参数填写color:,条件填写$fieldScore==60<br>
+例B: 表单上有个重复表(groupRepeatTable)，现在需要不同的行用间隔的背景色显示，单数行用白色背景，双数行用灰色背景<br>
+　　需要在groupRepeatTable上设置2条itemStyle<br>
+　　itemStyle1:background:,条件填写$INDEX%2==0<br>
+　　itemStyle1:background:#cccccc,条件填写$INDEX%2==1<br> 　　
+　　注意条件值中的$INDEX是从0开始的<br>
+
+#### 动态动作
 
 ### fieldChange
