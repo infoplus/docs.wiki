@@ -148,7 +148,15 @@ File       | 文件(JSON格式) |
 ### 控件列表
 
 #### Edit
+名称：文本框<br>
+用途：输入单行的字符串<br>
+推荐使用infopath控件：文本框<br>
+支持的数据类型： string,integer,double<br>
+支持的属性
 
+ * MaxLength 设置文本框最大输入长度
+  
+   
 #### RichText
  
  
