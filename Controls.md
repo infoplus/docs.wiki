@@ -133,6 +133,7 @@ File       | 文件(JSON格式) |
  ValidateNotNull	| 验证非空		| true|false |
  ValidatePrompt		| 验证不通过出的提示 |  |
  ValidateRegEx		| 验证正则		|  |
+ EventType    		| 支持的事件类型	| 目前就只有一个fieldChange事件，如果需要该字段支持fieldChange，需要在这个属性中设置 |
   
 #### PlaceHolder
 　　PlaceHolder可提供控件预期输入内容的提示内容，在Edit,RichText,Remark都是这个用途，placeholder是一个html5的属性，在[浏览器支持列表(engine)](BrowserCompatibility)中ie8,ie9不支持，其余都支持。<br>
@@ -155,6 +156,7 @@ File       | 文件(JSON格式) |
 支持的属性
 
  * MaxLength 设置文本框最大输入长度
+ * PlaceHolder 输入提示文字
   
    
 #### RichText
