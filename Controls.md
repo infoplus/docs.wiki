@@ -29,9 +29,22 @@
     * [RepeatSection](#repeatsection)
     * [RepeatTable](#repeattable)
 
-3. [控件属性](#属性)
-4. [动态公式、样式、动作](#动态公式、样式、动作)
-5. [fieldChange](#fieldchange)
+
+3. [动态公式、样式、动作](#动态公式、样式、动作)
+
+	3.1 [表达式](#表达式)
+	
+	3.2 [动态公式](#动态公式)
+	
+	3.3 [动态公式实例](#动态公式实例)
+
+	3.4 [动态样式](#动态样式)
+	
+	3.5 [动态样式实例](#动态样式实例)
+	
+	3.6 [动态动作](#动态动作)
+		
+4. [fieldChange](#fieldchange)
 
 
 ## 数据类型
@@ -219,12 +232,12 @@ File       | 文件(JSON格式) |
 　　fieldSum公式内容为toFixed(sum($fieldScore),2),条件这里留空即可，表示总是执行这个公式。<br>
 例C: 表单上有个字段（fieldUser）是Code类型（外部代码表），根据该字段的age属性值在fieldAge字段(int类型label)显示用户年龄<br>
 　　fieldAge设置公式为$fieldUser.age，条件留空。当然这样的设定有个先决条件，外部代码表返回的内容需要包含age属性<br>
-例D: 表单上有一个重复表，在重复表的第一个栏位(fieldRowNumber)显示当前是第几行<br>　　
+例D: 表单上有一个重复表，在重复表的第一个栏位(fieldRowNumber)显示当前是第几行<br>
 　　fieldRowNumber设置公式为$INDEX+1，条件留空。
 　　 
 #### 动态样式
 　　表单界面有时会需要根据一个字段值的内容而决定某些字段或者重复节表的行的一些显示样式，动态样式可以满足这个需求。<br>
-　　动态样式目前分三种style、rowStyle、itemStyle。其中style、rowStyle用于普通控件，rowStyle和itemStyle用于重复节表。<br>
+　　动态样式目前分三种style、rowStyle、itemStyle。其中style、rowStyle用于普通控件，style、rowStyle和itemStyle用于重复节表。<br>
 　　1. style 设置普通控件或者重复节表的样式<br>
 　　2. rowStyle 设置普通控件或者重复节表所在tr或者所在重复行的样式,具体设置哪个(tr或row)由控件向上查询，先遇到那种就设置哪个<br>
 　　3. itemStyle 设置重复节表每一个重复行的样式<br>
@@ -242,9 +255,17 @@ File       | 文件(JSON格式) |
 例B: 表单上有个重复表(groupRepeatTable)，现在需要不同的行用间隔的背景色显示，单数行用白色背景，双数行用灰色背景<br>
 　　需要在groupRepeatTable上设置2条itemStyle<br>
 　　itemStyle1:background:,条件填写$INDEX%2==0<br>
-　　itemStyle1:background:#cccccc,条件填写$INDEX%2==1<br> 　　
+　　itemStyle1:background:#cccccc,条件填写$INDEX%2==1<br>
 　　注意条件值中的$INDEX是从0开始的<br>
 
 #### 动态动作
+　　表单界面有时会根据某个字段的变化而执行一系列的变化，也许是值的变化，也许是样式的变化，也许是别的变化，或许是这些变化的一个结合体，我们将这些变化统称为动作。以下将当前已经存在的动作分别介绍，这个动作列表以后还会增加，这将取决于需求。<br>
+
+* visible,rowVisible,itemVisible<br>
+　　之所以要将这三个一起说是因为这三者和style,rowStyle,itemStyle非常相近，visible用于设置普通控件或者重复节表控件是否可见，rowVisible用于设置普通控件或者重复节表控件所在tr或者所在重复行是否可见，itemVisible用于设置重复节表每一行是否可见。这三个动作的参数都是一个布尔值，true可见，false不可见。visible与在style里设置display是等价的，例如现在有个字段（fieldA）想根据另一个字段(fieldB，int类型)的值是否大于0决定显示与否，那么可以设置fieldA的visible：第一个参数格子填$fieldB>0，条件格子留空即可；相对应的可以通过设置2条style来达到相同的目的：style1:参数填写display:none，条件填写$fieldB<=0;style2参数填写display:,条件填写$fieldB>0。
+* readOnly<br>
+　　设置普通控件或者重复节表控件是否只读，重复节表只读时候不能新增，不显示操作菜单。这个动作的参数也是一个布尔类型，true只读，false不只读
+* dataSource<br>
+　　dataSource可以为CheckList,OptionList,Select设置数据源。前两者可以直接设置一个字符串代表选项，不同的选项之间用,或者回车(\n)间隔，例如可以填写'A\nB\nC'，这样就会产生3个checkbox或者3个radio，值分别是A、B、C。对于Select，可以用其它字段的属性值来设置数据源，例如有个用户字段（fieldUser），该字段有属性departments,里面会带有该用户所有隶属的部门，那么可以用其作为下拉框的数据源，在dataSource里填写$fieldUser.departments即可。　　 　　
 
 ### fieldChange
