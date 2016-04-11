@@ -1,6 +1,64 @@
 # Overview
 * InfoPlus Messenger System: Event-Driven Integration
 
+# Response  
+
+```javascript  
+{
+    // true表示取消当前事件，等同于抛出异常，告知前台无需继续，用于服务端验证
+    cancel : {boolean},
+
+    // 仅当cancel时有效，作为告知前台的提示信息
+    prompt: {string},
+
+    // 同上，但作为"更新信息"显示
+    detail: {string},
+
+    // 表单数据，具体格式可参见[FormData]词条，可用于：
+    // 1.STARTING：给出初始化数据
+    // 2.CHANGING：自动在界面上填充相关字段
+    // 3.RENDERING：临时改变显示内容，不持久化
+    // 4.CLICKING：如果后续为判断节点，可改变流程走向，不持久化
+    // 5.DOING/SAVING：改变持久化的表单数据
+    formData: {string:object},
+
+    // 返回的代码表数据，这用于：
+    // 1.FIELD_SUGGESTING：仅第一个有效，当前感知的内容
+    // 2.STEP_RENDERING：初始化表单需要的外部代码表，主要用于select显示
+    // 3.FIELD_CHANGING：同上
+    codes: [{
+        name: {string},
+        total: {int},
+        items: [
+            codeId: {string},
+            codeName: {string},
+            description: {string},
+            parentId: {string},
+            itemIndex: {int},            // 代码表项的排序号，升序
+            attributes: {string:string}  // 额外的属性，可用于公式样式等
+        ]
+    }],
+
+    // 返回一个定时器，仅作用于STEP或INSTANCE的EXPIRING事件
+    // 注意：如果timer为空，则使用工作流配置的默认选项，否则以timer为准
+    timer: {
+        // 时间间隔，有3种情况：
+        // 0：不作处理，忽略此事
+        // -1：终止当前流程
+        // 正整数：
+        interval: {integer},  
+
+        // 自动（立即）执行的action的code，注意：
+        // 仅当STEP_EXPIRING有效
+        // interval为-1时将忽略action，直接终止
+        // 使用系统用户办理，此步骤必须配置为"系统用户可办"
+        // 如办理不成功依然可以设置interval
+        action: {string}
+    }
+}
+```
+
+
 # Events
 
 | EventType | When | 典型用例
