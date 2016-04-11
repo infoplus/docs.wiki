@@ -46,6 +46,9 @@
 		
 4. [fieldChange](#fieldchange)
 
+5. [infopath](#infopath)
+
+
 
 ## 数据类型
 目前支持的数据类型： string anyURI XHTML integer double boolean date datetime User Organize Code File
@@ -153,26 +156,59 @@ File       | 文件(JSON格式) |
 用途：输入单行的字符串<br>
 推荐使用infopath控件：文本框<br>
 支持的数据类型： string,integer,double<br>
-支持的属性
+支持的属性:
 
  * MaxLength 设置文本框最大输入长度
  * PlaceHolder 输入提示文字
   
    
 #### RichText
- 
- 
- 
+名称：大文本框<br>
+用途：输入多行的字符串<br>
+推荐使用infopath控件：大文本框<br>
+支持的数据类型： string，XHTML(XHTML需要富文本编辑器支持，目前还没有，当前只能支持string，在设置字段数据类型时候请注意，对于大文本框，请选择string作为数据类型)<br>
+支持的属性:
 
-#### Edit
-
-#### RichText
-
+ * MaxLength 设置文本框最大输入长度
+ * PlaceHolder 输入提示文字
+ 
 #### Remark
+名称：备注<br>
+用途：输入多行字符串，且没有足够的位置显示一个大文本框。鼠标移上去后会有缩略内容显示，点击后可以进行编辑修改<br>
+推荐使用infopath控件：文本框<br>
+支持的数据类型： string<br>
+支持的属性:
+
+ * MaxLength 设置文本框最大输入长度
+ * PlaceHolder 输入提示文字
+
+备注：<br>
+1. 在infopath里画完文本框后，将其高度宽度都设置成16px，在浏览器里实际渲染的大小就是16*16
 
 #### Date
+名称：日期框<br>
+用途：输入日期<br>
+推荐使用infopath控件：日期框<br>
+支持的数据类型： date<br>
+备注：<br>
+1. 日期控件自带正则验证
+
 #### Check
+名称：复选框<br>
+用途：复选<br>
+推荐使用infopath控件：复选框<br>
+支持的数据类型： boolean<br>
+ 
 #### CheckList
+名称：复选框<br>
+用途：可以从一个代码表构造出一堆复选框，或者输入DataSource属性来构造复选框<br>
+推荐使用infopath控件：文本框，文本框的宽度确定了这一串复选框的占据的最大宽度<br>
+支持的数据类型：string，复选框勾选后的值为每个选中的复选框的值以逗号连接，比如三个复选框值分别为A、B、C,勾选了A和C后其值为A,C<br>
+备注:<br>
+1. 从代码表构造复选框时，请为CheckList选择CodeTable<br>
+2. 从DataSource属性构造复选框时候，DataSource属性是以单引号括起来的一个字串，每个选项以逗号或者回车(\n)分隔,例如要构造选项分别为A、B、C的复选框，DataSource属性需要设置成'A\nB\nC'或者'A,B,C'<br>
+3. 可以用设置动态datasource的方式构造复选框，在字段的[动态属性面板](#dynamicProperties)中设置dataSource为'A\nB\nC'或者'A,B,C'即可
+
 #### Option
 #### OptionList
 #### Select
@@ -191,10 +227,16 @@ File       | 文件(JSON格式) |
 
 ### 动态公式、样式、动作
 　　表单字段的内容（值），外观（样式），是否可见，是否只读等等都可以根据同表单上其它字段值的变化而进行变化，这些我们称之为表单的动态设置，这些动态设置是跟着view而设置的，因为在不同的view上同一个字段可以有不同的公式、样式等，当然也可能在一个view上是动态设置的，另一个view上不是动态的。<br>
-![动态设置](https://raw.githubusercontent.com/infoplus/docs/gh-pages/images/dynamic.jpg)　　
+<a name="dynamicProperties"><img src="https://raw.githubusercontent.com/infoplus/docs/gh-pages/images/dynamic.jpg"/></a>　　
 <br>
 　　上图就是字段的动态设置面板，其中value就是动态公式，style、rowStyle是动态样式，visible、rowVisible、readOnly、dataSource是动态动作。<br>
 　　可以看到图中每一种动态设置有2个格子可以填写，其中第二个格子是一个逻辑表达式，代表着执行条件，只有该条件计算为true时候才执行相应的动态内容，第一个格子内容根据不同的动态设置而异：对于value来说，这个格子填写的就是值表达式；对于style、rowStyle这里填写的是css样式；对于visible、rowVisible、readOnly这里填写的是一个逻辑表达式，对于dataSource，这里填写的是一个代表着数据源的表达式。这些下面会详细说明，目前您只需要知道，第二个填写的参数代表着这个动态内容是否需要执行 （计算出来true执行，false不执行），第一个格子填写的是执行相应动态的参数。
+　　
+#### 触发时机
+　　动态的触发由表单上字段内容的变化而引起，只要这个动态公式、样式或者动作所涉及到的控件的值发生变化，那么这个动态就会被触发。一般而言，控件值的变化由用户在填表界面上的操作引起，另外以下三种时机，动态也会被触发：<br>
+　　1 表单初始化时候动态样式和动作都会触发，但是公式不会触发(字段的初始值总是从后端数据库中获取，前端对其不影响)<br>
+　　2 重复节表新增一行时，会将该行上所有控件执行所有的动态公式、样式、动作；且该重复节表会执行itemStyle,itemVisible<br>
+　　3 fieldChange返回数据后，如果返回的数据有变化，那么触发动态。但对于动态公式来说，如果公式的计算值和fieldChange返回的值有冲突，那么以fieldChange返回的值为准。
 #### 表达式
 　　除了style、rowStyle设置的第一个格子内容直接填写css外，其余动态设置填写的都是表达式，该表达式的语法和js非常类似，但只是js表达式语法的一个子集。该语法子集支持以下特性：　　
 
