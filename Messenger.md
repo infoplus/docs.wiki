@@ -1,62 +1,6 @@
 # Overview
 * InfoPlus Messenger System: Event-Driven Integration
 
-# Response  
-
-```javascript  
-{
-    // true表示取消当前事件，等同于抛出异常，告知前台无需继续，用于服务端验证
-    cancel : {boolean},
-
-    // 仅当cancel时有效，作为告知前台的提示信息
-    prompt: {string},
-
-    // 同上，但作为"更新信息"显示
-    detail: {string},
-
-    // 表单数据，具体格式可参见[FormData]词条，可用于：
-    // 1.STARTING：给出初始化数据
-    // 2.CHANGING：自动在界面上填充相关字段
-    // 3.RENDERING：临时改变显示内容，不持久化
-    // 4.CLICKING：如果后续为判断节点，可改变流程走向，不持久化
-    // 5.DOING/SAVING：改变持久化的表单数据
-    formData: {string:object},
-
-    // 返回的代码表数据，这用于：
-    // 1.FIELD_SUGGESTING：仅第一个有效，当前感知的内容
-    // 2.STEP_RENDERING：初始化表单需要的外部代码表，主要用于select显示
-    // 3.FIELD_CHANGING：同上
-    codes: [{
-        name: {string},
-        total: {int},
-        items: [
-            codeId: {string},
-            codeName: {string},
-            description: {string},
-            parentId: {string},
-            itemIndex: {int},            // 代码表项的排序号，升序
-            attributes: {string:string}  // 额外的属性，可用于公式样式等
-        ]
-    }],
-
-    // 返回一个定时器，仅作用于STEP或INSTANCE的EXPIRING事件
-    // 注意：如果timer为空，则使用工作流配置的默认选项，否则以timer为准
-    timer: {
-        // 时间间隔，有3种情况：
-        // 0：不作处理，忽略此事
-        // -1：终止当前流程
-        // 正整数：
-        interval: {integer},  
-
-        // 自动（立即）执行的action的code，注意：
-        // 仅当STEP_EXPIRING有效
-        // interval为-1时将忽略action，直接终止
-        // 使用系统用户办理，此步骤必须配置为"系统用户可办"
-        // 如办理不成功依然可以设置interval
-        action: {string}
-    }
-}
-```
 
 
 # Events
@@ -125,71 +69,130 @@ public InfoPlusResponse onFieldChanging(InfoPlusEvent e) {
 
 ```
 ### C# messenger
-```c#
 
-public class FieldChangeDemoMessenger : AbstractMessenger
+```c#   
+public class FieldChangeDemoMessenger : AbstractMessenger 
+{
+    public override InfoPlusResponse OnFieldChanging(InfoPlusEvent e)
     {
-        public override InfoPlusResponse OnFieldChanging(InfoPlusEvent e)
+        FieldChangeDemo rootObject = InfoPlusEntity.Convert<FieldChangeDemo>(e);
+        InfoPlusResponse response = new InfoPlusResponse();
+    
+        switch (e.Field)
         {
-            FieldChangeDemo rootObject = InfoPlusEntity.Convert<FieldChangeDemo>(e);
-            InfoPlusResponse response = new InfoPlusResponse();
-
-            switch (e.Field)
-            {
-                case "fieldNoRepeat1":
-                    //改变本行
-                    FieldChangeDemo demo = e.LocateChangedObject<FieldChangeDemo>(rootObject);
-                    demo.NoRepeat2 = "fieldNoRepeat changed->" + demo.NoRepeat1;
-                    //追加重复行
-                    if (demo.RepeatGroup == null)
-                    {
-                        demo.RepeatGroup = new List<FieldChangeDemoRepeatGroup>();    
-                    }
-                    FieldChangeDemoRepeatGroup newRow  = new FieldChangeDemoRepeatGroup();
-                    newRow.Repeat1 = "new repeat1";
-                    newRow.Repeat2 = "new repeat2";
-                    demo.RepeatGroup.Add(newRow);
-                    response.FormData = e.ConvertChanged(demo);
-                    break;
-                case "fieldRepeat1":
-                    //改变本行
-                    FieldChangeDemoRepeatGroup repeatGroup = e.LocateChangedObject<FieldChangeDemoRepeatGroup>(rootObject);
-                    repeatGroup.Repeat2 = "fieldRepeat1 changed->" + repeatGroup.Repeat1;
-                    response.FormData = e.ConvertChanged(repeatGroup);
-                    //改变上级字段
-                    FieldChangeDemo changedOjbect = e.LocateChangedObject<FieldChangeDemo>(rootObject);
-                    changedOjbect.NoRepeat2 = "fieldRepeat1 changed";
-                    response.FormData = e.ConvertChanged(changedOjbect);
-                    
-                    break;
-                case "fieldInnerRepeat1":
-                    //改变本行
-                    FieldChangeDemoRepeatGroupInnerRepeatGroup innerRepeatRow =
+            case "fieldNoRepeat1":
+                //改变本行
+                FieldChangeDemo demo = e.LocateChangedObject<FieldChangeDemo>(rootObject);
+                demo.NoRepeat2 = "fieldNoRepeat changed->" + demo.NoRepeat1;
+                //追加重复行
+                if (demo.RepeatGroup == null)
+                {
+                    demo.RepeatGroup = new List<FieldChangeDemoRepeatGroup>();
+                }
+                FieldChangeDemoRepeatGroup newRow  = new FieldChangeDemoRepeatGroup();
+                newRow.Repeat1 = "new repeat1";
+                newRow.Repeat2 = "new repeat2";
+                demo.RepeatGroup.Add(newRow);
+                response.FormData = e.ConvertChanged(demo);
+                break;
+            case "fieldRepeat1":
+                //改变本行
+                FieldChangeDemoRepeatGroup repeatGroup = e.LocateChangedObject<FieldChangeDemoRepeatGroup>(rootObject);
+                repeatGroup.Repeat2 = "fieldRepeat1 changed->" + repeatGroup.Repeat1;
+                response.FormData = e.ConvertChanged(repeatGroup);
+                //改变上级字段
+                FieldChangeDemo changedOjbect = e.LocateChangedObject<FieldChangeDemo>(rootObject);
+                changedOjbect.NoRepeat2 = "fieldRepeat1 changed";
+                response.FormData = e.ConvertChanged(changedOjbect);
+    
+                break;
+            case "fieldInnerRepeat1":
+                //改变本行
+                FieldChangeDemoRepeatGroupInnerRepeatGroup innerRepeatRow =
                         e.LocateChangedObject<FieldChangeDemoRepeatGroupInnerRepeatGroup>(rootObject);
-                    innerRepeatRow.InnerRepeat2 = "fieldInnerRepeat1 changed->" + innerRepeatRow.InnerRepeat1;
-                    response.FormData = e.ConvertChanged(innerRepeatRow);
-                    //改变上级字段
-                    FieldChangeDemoRepeatGroupInnerRepeatGroup innerRepeatRow =
+                innerRepeatRow.InnerRepeat2 = "fieldInnerRepeat1 changed->" + innerRepeatRow.InnerRepeat1;
+                response.FormData = e.ConvertChanged(innerRepeatRow);
+                //改变上级字段
+                FieldChangeDemoRepeatGroupInnerRepeatGroup innerRepeatRow =
                         e.LocateChangedObject<FieldChangeDemoRepeatGroupInnerRepeatGroup>(rootObject);
-                    FieldChangeDemoRepeatGroup parentGroup = e.LocateChangedObject<FieldChangeDemoRepeatGroup>(rootObject);
-                    parentGroup.Repeat2 = "fieldInnerRepeat1 changed->" + innerRepeatRow.InnerRepeat1;
-                    response.FormData = e.ConvertChanged(parentGroup);
-                    //改变其他行字段
-                    FieldChangeDemoRepeatGroupInnerRepeatGroup innerRepeatRow =
-                       e.LocateChangedObject<FieldChangeDemoRepeatGroupInnerRepeatGroup>(rootObject);
-                    FieldChangeDemoRepeatGroup parentGroup = e.LocateChangedObject<FieldChangeDemoRepeatGroup>(rootObject);
-                    FieldChangeDemoRepeatGroupInnerRepeatGroup firstRow = parentGroup.InnerRepeatGroup[0];
-                    firstRow.InnerRepeat2 = "fieldInnerRepeat1 changed->" + innerRepeatRow.InnerRepeat1;
-                    response.FormData = e.ConvertChanged(parentGroup);
-                    //改变根对象
-                    FieldChangeDemoRepeatGroupInnerRepeatGroup innerRepeatRow =
-                       e.LocateChangedObject<FieldChangeDemoRepeatGroupInnerRepeatGroup>(rootObject);
-                    FieldChangeDemo demoRoot = e.LocateChangedObject<FieldChangeDemo>(rootObject);
-                    demoRoot.NoRepeat2 = "fieldNoRepeat changed->" + innerRepeatRow.InnerRepeat1;
-                    response.FormData = e.ConvertChanged(demoRoot);
-                    break;
-            }
-
-            return response;
+                FieldChangeDemoRepeatGroup parentGroup = e.LocateChangedObject<FieldChangeDemoRepeatGroup>(rootObject);
+                parentGroup.Repeat2 = "fieldInnerRepeat1 changed->" + innerRepeatRow.InnerRepeat1;
+                response.FormData = e.ConvertChanged(parentGroup);
+                //改变其他行字段
+                FieldChangeDemoRepeatGroupInnerRepeatGroup innerRepeatRow =
+                        e.LocateChangedObject<FieldChangeDemoRepeatGroupInnerRepeatGroup>(rootObject);
+                FieldChangeDemoRepeatGroup parentGroup = e.LocateChangedObject<FieldChangeDemoRepeatGroup>(rootObject);
+                FieldChangeDemoRepeatGroupInnerRepeatGroup firstRow = parentGroup.InnerRepeatGroup[0];
+                firstRow.InnerRepeat2 = "fieldInnerRepeat1 changed->" + innerRepeatRow.InnerRepeat1;
+                response.FormData = e.ConvertChanged(parentGroup);
+                //改变根对象
+                FieldChangeDemoRepeatGroupInnerRepeatGroup innerRepeatRow =
+                        e.LocateChangedObject<FieldChangeDemoRepeatGroupInnerRepeatGroup>(rootObject);
+                FieldChangeDemo demoRoot = e.LocateChangedObject<FieldChangeDemo>(rootObject);
+                demoRoot.NoRepeat2 = "fieldNoRepeat changed->" + innerRepeatRow.InnerRepeat1;
+                response.FormData = e.ConvertChanged(demoRoot);
+                break;
         }
+    
+        return response;
     }
+}
+
+```    
+
+# Response  
+
+```javascript  
+{
+    // true表示取消当前事件，等同于抛出异常，告知前台无需继续，用于服务端验证
+    cancel : {boolean},
+
+    // 仅当cancel时有效，作为告知前台的提示信息
+    prompt: {string},
+
+    // 同上，但作为"更新信息"显示
+    detail: {string},
+
+    // 表单数据，具体格式可参见[FormData]词条，可用于：
+    // 1.STARTING：给出初始化数据
+    // 2.CHANGING：自动在界面上填充相关字段
+    // 3.RENDERING：临时改变显示内容，不持久化
+    // 4.CLICKING：如果后续为判断节点，可改变流程走向，不持久化
+    // 5.DOING/SAVING：改变持久化的表单数据
+    formData: {string:object},
+
+    // 返回的代码表数据，这用于：
+    // 1.FIELD_SUGGESTING：仅第一个有效，当前感知的内容
+    // 2.STEP_RENDERING：初始化表单需要的外部代码表，主要用于select显示
+    // 3.FIELD_CHANGING：同上
+    codes: [{
+        name: {string},
+        total: {int},
+        items: [
+            codeId: {string},
+            codeName: {string},
+            description: {string},
+            parentId: {string},
+            itemIndex: {int},            // 代码表项的排序号，升序
+            attributes: {string:string}  // 额外的属性，可用于公式样式等
+        ]
+    }],
+
+    // 返回一个定时器，仅作用于STEP或INSTANCE的EXPIRING事件
+    // 注意：如果timer为空，则使用工作流配置的默认选项，否则以timer为准
+    timer: {
+        // 时间间隔，有3种情况：
+        // 0：不作处理，忽略此事
+        // -1：终止当前流程
+        // 正整数：
+        interval: {integer},  
+
+        // 自动（立即）执行的action的code，注意：
+        // 仅当STEP_EXPIRING有效
+        // interval为-1时将忽略action，直接终止
+        // 使用系统用户办理，此步骤必须配置为"系统用户可办"
+        // 如办理不成功依然可以设置interval
+        action: {string}
+    }
+}
+```
