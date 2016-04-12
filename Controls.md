@@ -128,7 +128,7 @@ File       | 文件(JSON格式) |
  FieldType			| 数据类型 		| 必须选择控件支持的数据类型 |
  Description		| 字段描述 		| 用于在ide里查看所有字段描述,相当于文档,便于流程的维护 |
  CodeTable			| 对应的代码表	|  |
- PlaceHolder		| 文本框提示或确认提示	| [Edit](#edit) [RichText](#richtext) [Remark](#remark)显示文本输入提示，[Button](#button)[LinkButton](#linkbutton) [Check](#check)用于作为点击后弹出确认对话框中的文字|
+ PlaceHolder		| 文本框提示或确认提示	| [Edit](#edit) [RichText](#richtext) [Remark](#remark)显示文本输入提示，[Button](#button)[LinkButton](#linkbutton) [Check](#check)用于作为点击后弹出确认对话框中的文字，[File](#file)用于显示上传提示文字|
  InitialValue		| 初值			| 字段的初值（不包括重复节表中的控件） |
  InitialR+			| 初值是否只读	| true|false |
  InitialCond		| 赋初值条件		| Blank 当字段为空值时候赋初值 Always 总是赋初值 |
@@ -210,19 +210,121 @@ File       | 文件(JSON格式) |
 3. 可以用设置动态datasource的方式构造复选框，在字段的[动态属性面板](#dynamicProperties)中设置dataSource为'A\nB\nC'或者'A,B,C'即可
 
 #### Option
+名称：单选按钮<br>
+用途：单选<br>
+推荐使用infopath控件：选项按钮<br>
+支持的数据类型： string,boolean 其中数据类型为boolean为特殊情况，用于重复表中表示是否选择了该行<br>
+备注:<br>
+1. 选项按钮后面显示的字符要自行在infopath中输入<br>
+2. 选中后的值在选项按钮的属性中设置<br>
+3. 如果在重复表中有一个选项按钮，且数据类型为布尔，这样的选项按钮有特殊的使用场景，其可以表示是否选中了该行，当某行选中时候别的行的选项按钮自动取消选中。
+
 #### OptionList
+名称：单选按钮<br>
+用途：可以从一个代码表构造出一堆单选按钮，或者输入动态动作dataSource来构造选项<br>
+推荐使用infopath控件：文本框，文本框的宽度确定了这一串单选按钮占据的最大宽度<br>；
+支持的数据类型：Code<br>
+备注：<br>
+1. 从代码表构造单选按钮时，请为OptionList选择CodeTable<br>
+2. 用dataSource构造时候，请填写要从哪个字段的哪个属性构造，例如$fieldUser.departments
 #### Select
+名称：下拉框<br>
+用途：可以从一个代码表构造，或者输入动态动作dataSource来构造一个下拉框<br>
+推荐使用infopath控件：下拉框<br>
+支持的数据类型：Code<br>
+备注：<br>
+1. 从代码表构造下拉框时，请为其选择CodeTable<br>
+2. 用dataSource构造时候，请填写要从哪个字段的哪个属性构造，例如$fieldUser.departments
 #### Suggester
+名称：提示输入框<br>
+用途：可以智能感知用户输入，随着用户输入缩小提示范围,用于感知的输入可以是拼音缩写，多个感知条件之间用空格或者逗号分隔<br>
+推荐使用infopath控件：文本框<br>
+支持的数据类型：Code,User,Organize<br>
+支持的属性:
+
+* AllowExt 是否允许外部输入，如果为true，那么可以输入一个不在感知结果之中的值 
+* IndepDeptOnly 是否只显示顶级部门（仅对Organize数据类型有效，true|false）
+* UserFilters 用户限定条件(仅对User数据类型有效) 格式dept1[:post1],dept2[:post2]，用部门和岗位来限定用户，其中post可以为*,*代表所有岗，如果不限定岗位，表示所有正式岗(formal==true)
+* UserPosts 已废弃，请使用UserFilters
+
 #### Label
+名称：标签<br>
+用途：用于显示，不能编辑内容<br>
+推荐使用infopath控件：文本框<br>
+支持的数据类型：string,anyURI,XHTML,integer,double,boolean,date,datetime,Code,User,Organize<br>
 #### Hidden
+名称：隐藏字段<br>
+用途：用于只记录字段值，但是在界面中不显示<br>
+推荐使用infopath控件：文本框<br>
+支持的数据类型：string,anyURI,integer,double,boolean,date,Code,User,Organize<br>
+
 #### Anchor
+名称：链接<br>
+用途：显示一个超链接<br>
+推荐使用infopath控件：文本框<br>
+支持的数据类型：string,anyURI,Code<br>
+支持的属性:
+ 
+ * DisplayText 链接上的显示文字<br>
+ * WindowMode 设置链接打开方式，共1，2，3，4，5，6 六种
+
+备注：<br>
+1. 链接的url填写在字段初值里(InitialValue),链接上显示的文字填在DisplayText里<br>
+2. 链接打开的六种方式：1 本窗口模式 2 本窗口非模式 3 新窗口对话框 4 新窗口模式 5 新窗口非模式 6 本窗口打开 
+
 #### File
+名称：文件上传控件<br>
+用途：上传文件<br>
+推荐使用infopath控件：文本框<br>
+支持的数据类型：string,File ({id:id,name:name,size:size,uri:uri}) 如果是string类型，那么其值是File对象的JSON格式<br>
+支持的属性:
+
+* PlaceHolder 上传提示文字
+* FileTypes 上传文件后缀限制，比如pdf或者xls,如果允许多种后缀的文件上传，那么文件名之间用逗号分隔，比如doc,docx
+* MaxLength 上传文件最大字节数限制
+
 #### Image
+名称：图片显示控件<br>
+用途：显示图片<br>
+推荐使用infopath控件：文本框<br>
+支持的数据类型：string,anyURI,File<br>
+备注：<br>
+1. 可以在初值里填写图片的url<br>
+2. 用文本框的长和宽控制图片尺寸
 #### Help
+名称：帮助<br>
+用途：在表单上显示一个问号图标，用于显示提示帮助信息<br>
+推荐使用infopath控件：文本框<br>
+支持的数据类型：string
 #### Button
+名称：按钮
+用途：显示一个按钮，点击时触发后台fieldChange事件
+推荐使用infopath控件：文本框<br>
+支持的数据类型：string<br>
+支持的属性:
+
+* DisplayText 按钮显示文字
+备注：<br>
+1. 按钮显示的文字可以用初值或者DisplayText来设置，DisplayText优先
 #### LinkButton
+名称：链接按钮
+用途：显示一个链接，但是其功能和按钮完全一致，点击时触发后台fieldChange事件
+推荐使用infopath控件：文本框<br>
+支持的数据类型：string<br>
+支持的属性:
+
+* DisplayText 按钮显示文字
+备注：<br>
+1. 按钮显示的文字可以用初值或者DisplayText来设置，DisplayText优先
+
+
 #### RepeatSection
 #### RepeatTable
+重复节表支持的属性
+
+ * MinOccur 最小行数 如果这个属性设置不为0，且有新增权限，那么在初始化时候新增最小行数条初始数据
+ * MaxOccur 最大行数 如果有最大行数限制，那么在按新增按钮时候会做控制
+ 
 
 
 ### 动态公式、样式、动作
@@ -318,6 +420,6 @@ File       | 文件(JSON格式) |
 * readOnly<br>
 　　设置普通控件或者重复节表控件是否只读，重复节表只读时候不能新增，不显示操作菜单。这个动作的参数也是一个布尔类型，true只读，false不只读
 * dataSource<br>
-　　dataSource可以为CheckList,OptionList,Select设置数据源。前两者可以直接设置一个字符串代表选项，不同的选项之间用,或者回车(\n)间隔，例如可以填写'A\nB\nC'，这样就会产生3个checkbox或者3个radio，值分别是A、B、C。对于Select，可以用其它字段的属性值来设置数据源，例如有个用户字段（fieldUser），该字段有属性departments,里面会带有该用户所有隶属的部门，那么可以用其作为下拉框的数据源，在dataSource里填写$fieldUser.departments即可。　　 　　
+　　dataSource可以为CheckList,OptionList,Select设置数据源。对于CheckList可以直接设置一个字符串代表选项，不同的选项之间用,或者回车(\n)间隔，例如可以填写'A\nB\nC'，这样就会产生3个checkbox，值分别是A、B、C。对于Select或OptionList，可以用其它字段的属性值来设置数据源，例如有个用户字段（fieldUser），该字段有属性departments,里面会带有该用户所有隶属的部门，那么可以用其作为下拉框的数据源，在dataSource里填写$fieldUser.departments即可。　　 　　
 
 ### fieldChange
