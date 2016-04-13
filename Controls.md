@@ -32,17 +32,21 @@
 
 3. [动态公式、样式、动作](#动态公式、样式、动作)
 
-	3.1 [表达式](#表达式)
+	3.1 [影响范围](#影响范围)
 	
-	3.2 [动态公式](#动态公式)
-	
-	3.3 [动态公式实例](#动态公式实例)
+	3.2 [触发时机](#触发时机)
 
-	3.4 [动态样式](#动态样式)
+	3.3 [表达式](#表达式)
 	
-	3.5 [动态样式实例](#动态样式实例)
+	3.4 [动态公式](#动态公式)
 	
-	3.6 [动态动作](#动态动作)
+	3.5 [动态公式实例](#动态公式实例)
+
+	3.6 [动态样式](#动态样式)
+	
+	3.7 [动态样式实例](#动态样式实例)
+	
+	3.8 [动态动作](#动态动作)
 		
 4. [fieldChange](#fieldchange)
 
@@ -247,6 +251,9 @@ File       | 文件(JSON格式) |
 * UserFilters 用户限定条件(仅对User数据类型有效) 格式dept1[:post1],dept2[:post2]，用部门和岗位来限定用户，其中post可以为*,*代表所有岗，如果不限定岗位，表示所有正式岗(formal==true)
 * UserPosts 已废弃，请使用UserFilters
 
+备注：<br>
+1. 通过设置parent属性，可以让Suggester支持联动
+
 #### Label
 名称：标签<br>
 用途：用于显示，不能编辑内容<br>
@@ -333,7 +340,9 @@ File       | 文件(JSON格式) |
 <br>
 　　上图就是字段的动态设置面板，其中value就是动态公式，style、rowStyle是动态样式，visible、rowVisible、readOnly、dataSource是动态动作。<br>
 　　可以看到图中每一种动态设置有2个格子可以填写，其中第二个格子是一个逻辑表达式，代表着执行条件，只有该条件计算为true时候才执行相应的动态内容，第一个格子内容根据不同的动态设置而异：对于value来说，这个格子填写的就是值表达式；对于style、rowStyle这里填写的是css样式；对于visible、rowVisible、readOnly这里填写的是一个逻辑表达式，对于dataSource，这里填写的是一个代表着数据源的表达式。这些下面会详细说明，目前您只需要知道，第二个填写的参数代表着这个动态内容是否需要执行 （计算出来true执行，false不执行），第一个格子填写的是执行相应动态的参数。
-　　
+　
+#### 影响范围
+　　表单上某个字段变化时候，它能影响到的其它字段一定在其直系祖先、兄弟、直系子孙里。例如一个重复节中某行的一个字段发生了变化，它仅能影响相同行内的其它字段（兄弟），或者同行中的更明细的重复节表字段（直系子孙），或者该重复节外的字段（直系祖先）；但是这行中的某字段变化不能影响其它行的其它字段（这些字段即不是其祖先，也不是其子孙，也不是其兄弟）。　　
 #### 触发时机
 　　动态的触发由表单上字段内容的变化而引起，只要这个动态公式、样式或者动作所涉及到的控件的值发生变化，那么这个动态就会被触发。一般而言，控件值的变化由用户在填表界面上的操作引起，另外以下三种时机，动态也会被触发：<br>
 　　1 表单初始化时候动态样式和动作都会触发，但是公式不会触发(字段的初始值总是从后端数据库中获取，前端对其不影响)<br>
@@ -347,19 +356,17 @@ File       | 文件(JSON格式) |
 * 支持的比较运算符 > >= < <= == !=
 * 支持的常量包括 字符串(以单引号括起来)，数字(由0-9.组成)，布尔值(true和false)
 * 支持变量的属性，数组值以及变量中的函数值，其中数组下标可以用表达式计算，例如a={c:1,d:[1,2,3],e:function(){return true;}} 则$a.c==1 ， $a.d[$c]==2 ， $a.e()返回true
-* 支持的内置函数包括如下(有待扩展)
-
-
+* 支持的内置函数包括如下(有待扩展)<br>
 	1 sum(value) 对value数组进行求和<br>
-2 avg(value) 对value数组进行求平均<br>
-3 count(value) 对value数组求数量<br>
-4 toFixed(number,fix) 对number的第fix位进行四舍五入<br>
-5 getBirthday(id) 根据身份证号取生日<br>
-6 dateSpan(dateFrom, dateTo) 计算dateFrom和dateTo之间的天数<br>
-7 concat(value, gapString, property) 拼接value，以gapString为间隔，如果value不是string而是一个对象，那么可以用property指定拼接对象的某个属性<br>
-8 length(value) 计算value的长度(字符串长度或者数组长度)<br>
-9 chineseAmount(value) 小写金额转化为中文大写金额<br>
-10 数学函数parseInt parseFloat abs acos asin atan atan2 ceil cos exp floor log max min pow random round sin sqrt tan 其中parseInt和parseFloat和javascript中原生的两个解析int float类型的函数作用相同，其余函数和Math类里的同名方法作用相同，详细请参考javascript文档。<br>
+	2 avg(value) 对value数组进行求平均<br>
+	3 count(value) 对value数组求数量<br>
+	4 toFixed(number,fix) 对number的第fix位进行四舍五入<br>
+	5 getBirthday(id) 根据身份证号取生日<br>
+	6 dateSpan(dateFrom, dateTo) 计算dateFrom和dateTo之间的天数<br>
+	7 concat(value, gapString, property) 拼接value，以gapString为间隔，如果value不是string而是一个对象，那么可以用property指定拼接对象的某个属性<br>
+	8 length(value) 计算value的长度(字符串长度或者数组长度)<br>
+	9 chineseAmount(value) 小写金额转化为中文大写金额<br>
+	10 数学函数parseInt parseFloat abs acos asin atan atan2 ceil cos exp floor log max min pow random round sin sqrt tan 其中parseInt和parseFloat和javascript中原生的两个解析int float类型的函数作用相同，其余函数和Math类里的同名方法作用相同，详细请参考javascript文档。<br>
 
 
 
@@ -416,14 +423,34 @@ File       | 文件(JSON格式) |
 　　表单界面有时会根据某个字段的变化而执行一系列的变化，也许是值的变化，也许是样式的变化，也许是别的变化，或许是这些变化的一个结合体，我们将这些变化统称为动作。以下将当前已经存在的动作分别介绍，这个动作列表以后还会增加，这将取决于需求。<br>
 
 * visible,rowVisible,itemVisible<br>
-　　之所以要将这三个一起说是因为这三者和style,rowStyle,itemStyle非常相近，visible用于设置普通控件或者重复节表控件是否可见，rowVisible用于设置普通控件或者重复节表控件所在tr或者所在重复行是否可见，itemVisible用于设置重复节表每一行是否可见。这三个动作的参数都是一个布尔值，true可见，false不可见。visible与在style里设置display是等价的，例如现在有个字段（fieldA）想根据另一个字段(fieldB，int类型)的值是否大于0决定显示与否，那么可以设置fieldA的visible：第一个参数格子填$fieldB>0，条件格子留空即可；相对应的可以通过设置2条style来达到相同的目的：style1:参数填写display:none，条件填写$fieldB<=0;style2参数填写display:,条件填写$fieldB>0。
+　　之所以要将这三个一起说是因为这三者和style,rowStyle,itemStyle非常相近，visible用于设置普通控件或者重复节表控件是否可见，rowVisible用于设置普通控件或者重复节表控件所在tr或者所在重复行是否可见，itemVisible用于设置重复节表每一行是否可见。这三个动作的参数都是一个布尔值，true可见，false不可见。visible与在style里设置display是等价的，例如现在有个字段（fieldA）想根据另一个字段(fieldB，int类型)的值是否大于0决定显示与否，那么可以设置fieldA的visible：第一个参数格子填$fieldB>0，条件格子留空即可；相对应的可以通过设置2条style来达到相同的目的：style1:参数填写display:none，条件填写$fieldB<=0;style2参数填写display:,条件填写$fieldB>0。<br>
+　　使用rowVisible来控制表单部分内容显示或者不显示的时候，请尽量不要使用带rowSpan或者colSpan的Table,如果有rowSpan或者colSpan，可以考虑里面再嵌套一层只有一行内容的table。
 * readOnly<br>
 　　设置普通控件或者重复节表控件是否只读，重复节表只读时候不能新增，不显示操作菜单。这个动作的参数也是一个布尔类型，true只读，false不只读
 * dataSource<br>
 　　dataSource可以为CheckList,OptionList,Select设置数据源。对于CheckList可以直接设置一个字符串代表选项，不同的选项之间用,或者回车(\n)间隔，例如可以填写'A\nB\nC'，这样就会产生3个checkbox，值分别是A、B、C。对于Select或OptionList，可以用其它字段的属性值来设置数据源，例如有个用户字段（fieldUser），该字段有属性departments,里面会带有该用户所有隶属的部门，那么可以用其作为下拉框的数据源，在dataSource里填写$fieldUser.departments即可。　　 　　
 
 ### fieldChange
-　　fieldChange事件和动态公式非常类似，共同点是它们都是表单上的某字段的改变引起了别的一些字段值的变化，区别在于fieldChange事件改变表单值由后端Messenger完成，动态公式改变值在前端完成，对于用户而言最直观的感受就是动态公式改变值速度更快，fieldChange由于要到后端去取数据所以会比较慢一点，但是fieldChange改变表单值更灵活，具体用法参见[文档](Messenger#fieldchanging)
+　　fieldChange事件和动态公式非常类似，共同点是它们都是表单上的某字段的改变引起了别的一些字段值的变化，区别在于fieldChange事件改变表单值由后端Messenger完成，动态公式改变值在前端完成，对于用户而言最直观的感受就是动态公式改变值速度更快，fieldChange由于要到后端去取数据所以会比较慢一点，但是fieldChange改变表单值更灵活（影响范围不局限于兄弟或者直系祖先、直系子孙，可以认为某字段的变化可以影响全表单任何字段），具体用法参见[文档](Messenger#fieldchanging)
+　　
+### infopath
+　　目前表单设计器采用微软的infopath<br>
+
+* 命名规则 字段命名必须以字母开头，且可由字母和数字组成，字段名称以field开头，驼峰格式；重复节表名称以group开头，驼峰格式
+* view命名规则见[详细文档](ViewPage) 
+* 表单设计注意事项<br>
+	1 repeatTable 表头必须有且只能有一行<br>
+	2 repeatTable 每行上的弹出菜单有时和重复表的右端稍离开一些，可以稍调整一下repeatTable的宽度<br>
+	3 repeatTable的新增按钮没有和重复表的左端对齐，可以将重复表放到一个表格中<br>
+	4 表格 行高的调整需要调表格padding，否则firefox,chrome行高度不会增高<br>
+	5 表格不要有太多行，可以拆成多个表格，分开画<br>
+	6 如果希望表格行是左或者右对齐的，请选择对齐方式，否则ie下都会居中，虽然infopath里看上去是左对齐的<br>
+	7 文字不要直接从word复制过来，可以先复制到notepad，再copy<br>
+	8 重复节的高度设为自动(清空高度)<br>
+	9 文件控件请设置宽度为固定像素值，百分比宽度不支持<br>
+	10	view的名字决定了view显示的次序，对于打印，每个view前自动分<br>
+	11 如果需要在repeatSection中支持分页(即每个section前自动分页)，该repeatSection必须是view的顶级元素，即必须删除infoplus自动创建的最外层table，然后直接插入repeatSection　
+　
 　　
 　　
 　　
