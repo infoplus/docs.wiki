@@ -410,9 +410,9 @@ File       | 文件(JSON格式) |
 #### 动态样式实例
 例A: 表单上有个字段($fieldScore)是int类型，表示分数，现要求如果大于60分用绿色字，如果小于60分用红色字，如果正好60分，既不用红色也不用绿色，表单里原来画什么颜色就用什么颜色<br>
 　　这里需要设置三条style<br>
-　　style1:第一个参数填写color:green，条件填写$fieldScore>60<br>
-　　style2:第一个参数填写color:red，条件填写$fieldScore<60<br>
-　　style3:第一个参数填写color:,条件填写$fieldScore==60<br>
+　　style1:第一个参数填写color:green，条件填写$fieldScore&gt;60 <br>
+　　style2:第一个参数填写color:red，条件填写$fieldScore&lt;60 <br>
+　　style3:第一个参数填写color:,条件填写$fieldScore==60 <br>
 例B: 表单上有个重复表(groupRepeatTable)，现在需要不同的行用间隔的背景色显示，单数行用白色背景，双数行用灰色背景<br>
 　　需要在groupRepeatTable上设置2条itemStyle<br>
 　　itemStyle1:background:,条件填写$INDEX%2==0<br>
@@ -448,7 +448,7 @@ File       | 文件(JSON格式) |
 	7 文字不要直接从word复制过来，可以先复制到notepad，再copy<br>
 	8 重复节的高度设为自动(清空高度)<br>
 	9 文件控件请设置宽度为固定像素值，百分比宽度不支持<br>
-	10	view的名字决定了view显示的次序，对于打印，每个view前自动分<br>
+	10 view的名字决定了view显示的次序，对于打印，每个view前自动分<br>
 	11 如果需要在repeatSection中支持分页(即每个section前自动分页)，该repeatSection必须是view的顶级元素，即必须删除infoplus自动创建的最外层table，然后直接插入repeatSection　
 　
 　　
