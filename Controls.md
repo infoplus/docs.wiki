@@ -30,7 +30,7 @@
     * [RepeatTable](#repeattable)
 
 
-3. [动态公式、样式、动作](#动态公式、样式、动作)
+3. [动态设置](#动态设置)
 
 	3.1 [影响范围](#影响范围)
 	
@@ -38,15 +38,19 @@
 
 	3.3 [表达式](#表达式)
 	
-	3.4 [动态公式](#动态公式)
+	3.4 [公式](#公式)
 	
-	3.5 [动态公式实例](#动态公式实例)
+	3.5 [公式实例](#公式实例)
 
-	3.6 [动态样式](#动态样式)
+	3.6 [样式](#样式)
 	
-	3.7 [动态样式实例](#动态样式实例)
+	3.7 [样式实例](#样式实例)
 	
-	3.8 [动态动作](#动态动作)
+	3.8 [visible](#visible)
+	
+	3.9 [readonly](#readonly)
+	
+	3.10 [datasource](#datasource)
 		
 4. [fieldChange](#fieldchange)
 
@@ -337,11 +341,11 @@ File       | 文件(JSON格式) |
  
 
 
-### 动态公式、样式、动作
+### 动态设置
 　　表单字段的内容（值），外观（样式），是否可见，是否只读等等都可以根据同表单上其它字段值的变化而进行变化，这些我们称之为表单的动态设置，这些动态设置是跟着view而设置的，因为在不同的view上同一个字段可以有不同的公式、样式等，当然也可能在一个view上是动态设置的，另一个view上不是动态的。<br>
 <a name="dynamicProperties"><img src="https://raw.githubusercontent.com/infoplus/docs/gh-pages/images/dynamic.jpg"/></a>　　
 <br>
-　　上图就是字段的动态设置面板，其中value就是动态公式，style、rowStyle是动态样式，visible、rowVisible、readOnly、dataSource是动态动作。<br>
+　　上图就是字段的动态设置面板，其中value就是公式，style、rowStyle是样式，visible、rowVisible是是否可见的设置，readOnly设置是否只读，dataSource设置控件数据源。<br>
 　　可以看到图中每一种动态设置有2个格子可以填写，其中第二个格子是一个逻辑表达式，代表着执行条件，只有该条件计算为true时候才执行相应的动态内容，第一个格子内容根据不同的动态设置而异：对于value来说，这个格子填写的就是值表达式；对于style、rowStyle这里填写的是css样式；对于visible、rowVisible、readOnly这里填写的是一个逻辑表达式，对于dataSource，这里填写的是一个代表着数据源的表达式。这些下面会详细说明，目前您只需要知道，第二个填写的参数代表着这个动态内容是否需要执行 （计算出来true执行，false不执行），第一个格子填写的是执行相应动态的参数。
 　
 #### 影响范围
@@ -373,8 +377,8 @@ File       | 文件(JSON格式) |
 
 
 
-#### 动态公式
-　　表单界面常有某个字段需要根据另一个字段变化而变化值的需求，动态公式就用来满足这个需求。<br>
+#### 公式
+　　表单界面常有某个字段需要根据另一个字段变化而变化值的需求，公式就用来满足这个需求，将表达式填写在value上就能设置公式。<br>
 
 * 条件公式支持联动，例如fieldA的变动引起fieldB的变动，而fieldB的变动又引起fieldC的变动，则在表单上改变A时会同时引起B和C的变动<br>
 * 条件公式的联动可以有环路，例如设置A->B B->C C->A(箭头代表前者引起后者的变动),则改变B会引起C的变化，C的变化引起A的变化，但A的变化不会改变B，即不会循环变动<br>
@@ -387,8 +391,8 @@ File       | 文件(JSON格式) |
 * 对于重复节表里的字段支持显示当前行号,用变量$INDEX即可（注意该行号以0为起始）
 　　
 
-#### 动态公式实例
-例A: 表单上有个字段（fieldA）是布尔类型，用动态公式可以将其显示为字符“是”或者"否"<br>
+#### 公式实例
+例A: 表单上有个字段（fieldA）是布尔类型，用公式可以将其显示为字符“是”或者"否"<br>
 　　这里需要两个公式 <br>
 　　公式1: 第一个参数填写‘是’ (注意有单引号，表示字符串常量) 条件这里填写$fieldA==true<br>
 　　公式2: 第一个参数填写‘否’ (注意有单引号，表示字符串常量) 条件这里填写$fieldA==false<br>
@@ -399,18 +403,18 @@ File       | 文件(JSON格式) |
 例D: 表单上有一个重复表，在重复表的第一个栏位(fieldRowNumber)显示当前是第几行<br>
 　　fieldRowNumber设置公式为$INDEX+1，条件留空。
 　　 
-#### 动态样式
-　　表单界面有时会需要根据一个字段值的内容而决定某些字段或者重复节表的行的一些显示样式，动态样式可以满足这个需求。<br>
-　　动态样式目前分三种style、rowStyle、itemStyle。其中style、rowStyle用于普通控件，style、rowStyle和itemStyle用于重复节表。<br>
+#### 样式
+　　表单界面有时会需要根据一个字段值的内容而决定某些字段或者重复节表的行的一些显示样式，在style属性上设置样式可以满足这个需求。<br>
+　　样式目前分三种style、rowStyle、itemStyle。其中style、rowStyle用于普通控件，style、rowStyle和itemStyle用于重复节表。<br>
 　　1. style 设置普通控件或者重复节表的样式<br>
 　　2. rowStyle 设置普通控件或者重复节表所在tr或者所在重复行的样式,具体设置哪个(tr或row)由控件向上查询，先遇到那种就设置哪个<br>
 　　3. itemStyle 设置重复节表每一个重复行的样式<br>
 
-* 动态样式设置时，第一个参数按照css的写法直接填写样式，例如color:red，这不是一个字符串表达式，不需要外面包上单引号
+* 样式设置时，第一个参数按照css的写法直接填写样式，例如color:red，这不是一个字符串表达式，不需要外面包上单引号
 * 如果希望去除某个样式可以把值写成null或者空，例如color:null或者color:都可以将前景色的css去除
 * 在itemStyle的条件里可以使用$INDEX来表示重复节表该行的行号
 
-#### 动态样式实例
+#### 样式实例
 例A: 表单上有个字段($fieldScore)是int类型，表示分数，现要求如果大于60分用绿色字，如果小于60分用红色字，如果正好60分，既不用红色也不用绿色，表单里原来画什么颜色就用什么颜色<br>
 　　这里需要设置三条style<br>
 　　style1:第一个参数填写color:green，条件填写$fieldScore&gt;60 <br>
@@ -422,15 +426,12 @@ File       | 文件(JSON格式) |
 　　itemStyle1:background:#cccccc,条件填写$INDEX%2==1<br>
 　　注意条件值中的$INDEX是从0开始的<br>
 
-#### 动态动作
-　　表单界面有时会根据某个字段的变化而执行一系列的变化，也许是值的变化，也许是样式的变化，也许是别的变化，或许是这些变化的一个结合体，我们将这些变化统称为动作。以下将当前已经存在的动作分别介绍，这个动作列表以后还会增加，这将取决于需求。<br>
-
-* visible,rowVisible,itemVisible<br>
-　　之所以要将这三个一起说是因为这三者和style,rowStyle,itemStyle非常相近，visible用于设置普通控件或者重复节表控件是否可见，rowVisible用于设置普通控件或者重复节表控件所在tr或者所在重复行是否可见，itemVisible用于设置重复节表每一行是否可见。这三个动作的参数都是一个布尔值，true可见，false不可见。visible与在style里设置display是等价的，例如现在有个字段（fieldA）想根据另一个字段(fieldB，int类型)的值是否大于0决定显示与否，那么可以设置fieldA的visible：第一个参数格子填$fieldB>0，条件格子留空即可；相对应的可以通过设置2条style来达到相同的目的：style1:参数填写display:none，条件填写$fieldB<=0;style2参数填写display:,条件填写$fieldB>0。<br>
+#### visible
+　　visible设置普通控件或者重复节表控件是否可见，目前有三个属性style,rowStyle,itemStyle可以用于设置可见性，其中visible用于设置普通控件或者重复节表控件是否可见，rowVisible用于设置普通控件或者重复节表控件所在tr或者所在重复行是否可见，itemVisible用于设置重复节表每一行是否可见。这三个设置的参数都是一个布尔值，true可见，false不可见。visible与在style里设置display是等价的，例如现在有个字段（fieldA）想根据另一个字段(fieldB，int类型)的值是否大于0决定显示与否，那么可以设置fieldA的visible：第一个参数格子填$fieldB>0，条件格子留空即可；相对应的可以通过设置2条style来达到相同的目的：style1:参数填写display:none，条件填写$fieldB<=0;style2参数填写display:,条件填写$fieldB>0。<br>
 　　使用rowVisible来控制表单部分内容显示或者不显示的时候，请尽量不要使用带rowSpan或者colSpan的Table,如果有rowSpan或者colSpan，可以考虑里面再嵌套一层只有一行内容的table。
-* readOnly<br>
-　　设置普通控件或者重复节表控件是否只读，重复节表只读时候不能新增，不显示操作菜单。这个动作的参数也是一个布尔类型，true只读，false不只读
-* dataSource<br>
+#### readOnly
+　　设置普通控件或者重复节表控件是否只读，重复节表只读时候不能新增，不显示操作菜单。这个动作的参数也是一个布尔类型，true只读，false不只读。
+#### dataSource
 　　dataSource可以为CheckList,OptionList,Select设置数据源。对于CheckList可以直接设置一个字符串代表选项，不同的选项之间用,或者回车(\n)间隔，例如可以填写'A\nB\nC'，这样就会产生3个checkbox，值分别是A、B、C。对于Select或OptionList，可以用其它字段的属性值来设置数据源，例如有个用户字段（fieldUser），该字段有属性departments,里面会带有该用户所有隶属的部门，那么可以用其作为下拉框的数据源，在dataSource里填写$fieldUser.departments即可。　　 　　
 
 ### fieldChange
