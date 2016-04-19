@@ -94,6 +94,8 @@ File       | 文件(JSON格式) |
 | [File](#file)   		| 文件      	| 文件上传 |
 | [Image](#image) 		| 图片显示   | 显示图片 |
 | [Help](#help)  			| 帮助      	| 显示一个帮助图标，点上去出帮助提示 |
+| [Button](#button) 		| 按钮   | 显示一个按钮，点击后会触发后台fieldChange |
+| [LinkButton](#linkbutton) 			| 链接按钮      	| 显示一个链接，点击后会触发后台fieldChange |
   
 另有2个重复控件: RepeatSection（重复节） RepeatTable（重复表），这两个控件可以是其它控件的容器，重复节和重复表的内容都由多行组成，可以进行行的增、删、上下移功能
 
@@ -226,7 +228,7 @@ File       | 文件(JSON格式) |
 #### OptionList
 名称：单选按钮<br>
 用途：可以从一个代码表构造出一堆单选按钮，或者输入动态动作dataSource来构造选项<br>
-推荐使用infopath控件：文本框，文本框的宽度确定了这一串单选按钮占据的最大宽度<br>；
+推荐使用infopath控件：文本框，文本框的宽度确定了这一串单选按钮占据的最大宽度<br>
 支持的数据类型：Code<br>
 备注：<br>
 1. 从代码表构造单选按钮时，请为OptionList选择CodeTable<br>
@@ -304,8 +306,8 @@ File       | 文件(JSON格式) |
 推荐使用infopath控件：文本框<br>
 支持的数据类型：string
 #### Button
-名称：按钮
-用途：显示一个按钮，点击时触发后台fieldChange事件
+名称：按钮<br>
+用途：显示一个按钮，点击时触发后台fieldChange事件<br>
 推荐使用infopath控件：文本框<br>
 支持的数据类型：string<br>
 支持的属性:
@@ -313,9 +315,10 @@ File       | 文件(JSON格式) |
 * DisplayText 按钮显示文字
 备注：<br>
 1. 按钮显示的文字可以用初值或者DisplayText来设置，DisplayText优先
+
 #### LinkButton
-名称：链接按钮
-用途：显示一个链接，但是其功能和按钮完全一致，点击时触发后台fieldChange事件
+名称：链接按钮<br>
+用途：显示一个链接，但是其功能和按钮完全一致，点击时触发后台fieldChange事件<br>
 推荐使用infopath控件：文本框<br>
 支持的数据类型：string<br>
 支持的属性:
