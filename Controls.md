@@ -439,17 +439,18 @@ File       | 文件(JSON格式) |
 * 命名规则 字段命名必须以字母开头，且可由字母和数字组成，字段名称以field开头，驼峰格式；重复节表名称以group开头，驼峰格式
 * view命名规则见[详细文档](ViewPage) 
 * 表单设计注意事项<br>
-	1 repeatTable 表头必须有且只能有一行<br>
-	2 repeatTable 每行上的弹出菜单有时和重复表的右端稍离开一些，可以稍调整一下repeatTable的宽度<br>
-	3 repeatTable的新增按钮没有和重复表的左端对齐，可以将重复表放到一个表格中<br>
-	4 表格 行高的调整需要调表格padding，否则firefox,chrome行高度不会增高<br>
-	5 表格不要有太多行，可以拆成多个表格，分开画<br>
-	6 如果希望表格行是左或者右对齐的，请选择对齐方式，否则ie下都会居中，虽然infopath里看上去是左对齐的<br>
-	7 文字不要直接从word复制过来，可以先复制到notepad，再copy<br>
-	8 重复节的高度设为自动(清空高度)<br>
-	9 文件控件请设置宽度为固定像素值，百分比宽度不支持<br>
-	10 view的名字决定了view显示的次序，对于打印，每个view前自动分<br>
-	11 如果需要在repeatSection中支持分页(即每个section前自动分页)，该repeatSection必须是view的顶级元素，即必须删除infoplus自动创建的最外层table，然后直接插入repeatSection　
+	1 设置字体大小的时候请不要使用下拉框中的字体大小:8，10，12，14，18，24，36。可以设置13，15等等相近的大小，避免不同浏览器中出现的字体大小有所差异。
+	2 repeatTable 表头必须有且只能有一行<br>
+	3 repeatTable 每行上的弹出菜单有时和重复表的右端稍离开一些，可以稍调整一下repeatTable的宽度<br>
+	4 repeatTable的新增按钮没有和重复表的左端对齐，可以将重复表放到一个表格中<br>
+	5 表格 行高的调整需要调表格padding，否则firefox,chrome行高度不会增高<br>
+	6 表格不要有太多行，可以拆成多个表格，分开画<br>
+	7 如果希望表格行是左或者右对齐的，请选择对齐方式，否则ie下都会居中，虽然infopath里看上去是左对齐的<br>
+	8 文字不要直接从word复制过来，可以先复制到notepad，再copy，否则可能复制过来不必要的样式<br>
+	9 重复节的高度设为自动(清空高度)<br>
+	10 文件控件请设置宽度为固定像素值，百分比宽度不支持<br>
+	11 view的名字决定了view显示的次序，对于打印，每个view前自动分页<br>
+	12 如果需要在repeatSection中支持分页(即每个section前自动分页)，该repeatSection必须是view的顶级元素，即必须删除infoplus自动创建的最外层table，然后直接插入repeatSection　
 　
 　　
 　　
