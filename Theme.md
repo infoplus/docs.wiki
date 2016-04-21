@@ -13,15 +13,29 @@
 ```javascript
 
 {
+    "name": {string},         // 主题名称
+    "description": {string},  // 主题描述
+    "authors: [ {string} ],   // 作者列表    
     "screens": [{
-        // 屏的名字，可枚举。目前支持下面5种：desktop/mobile/android/ios/wechat
+        // 屏的名字，可枚举，必填
+        // 目前支持下面5种：desktop/mobile/android/ios/wechat
         // 其中并且后面3个会fallback到mobile，mobile会fallback到desktop
-        screen: {string},     
-        js
-
+        screen: {string},
+        // 所需脚本
+        scripts: [{
+            // 匹配路径，正则表达式，如不给出默认匹配所有
+            "matches": [ {regexp} ],
+            // 必填。css文件列表
+            "css": [ {string} ],
+            // 压缩后的css文件，如不给出使用"css"参数
+            "css_min": [ {string} ],
+            // 必填。js文件列表
+            "js": [ {string} ],
+            // 压缩后的js文件，如不给出使用"js"参数
+            "js_min": [ {string} ]
+        }]
     }] 
 }
 
 ```
-
 
