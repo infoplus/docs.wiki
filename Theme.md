@@ -1,4 +1,4 @@
-# InfoPlus Theme Developer Mannual
+# Overview
 * InfoPlus支持对渲染界面的深度定制化开发，即开发主题
 * 每个[租户/企业](EnterpriseSettings)只能使用一种主题
 * 主题可以简单的认为是一个包含了一些js/css/images的文件夹
@@ -39,4 +39,8 @@
 }
 
 ```
+
+# Controls
+* 主题支持的控件类型、及其对应的接口定义和数据格式，等待完善  
+
 
