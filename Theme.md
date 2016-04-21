@@ -20,9 +20,10 @@
         // 屏的名字，可枚举，必填
         // 目前支持下面5种：desktop/mobile/android/ios/wechat
         // 其中并且后面3个会fallback到mobile，mobile会fallback到desktop
-        screen: {string},
-        // 所需脚本
-        scripts: [{
+        "screen": {string},
+
+        // 所需文件列表
+        "sources": [{
             // 匹配路径，正则表达式，如不给出默认匹配所有
             "matches": [ {regexp} ],
             // 必填。css文件列表
