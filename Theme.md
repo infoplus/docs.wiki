@@ -15,7 +15,7 @@
 {
     "name": {string},         // 主题名称
     "description": {string},  // 主题描述
-    "authors: [ {string} ],   // 作者列表    
+    "authors": [ {string} ],   // 作者列表    
     "screens": [{
         // 屏的名字，可枚举，必填
         // 目前支持下面5种：desktop/mobile/android/ios/wechat
