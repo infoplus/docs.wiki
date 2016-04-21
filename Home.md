@@ -30,7 +30,7 @@ This wiki is still in draft. Topics are abstracted below and under construction
 # InfoPlus App Developers
 * [InfoPlus SSO](InfoPlusSSO)
 * [InfoPlus APIs](InfoPlusAPI)
-* Create Themes for InfoPlus TaskCenter(R)
+* Create [Themes](Theme) for InfoPlus Engine
 
 # InfoPlus System Admins
 * [InfoPlus Product Stack](ProductStack)
