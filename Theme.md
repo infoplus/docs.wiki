@@ -29,10 +29,16 @@
             // 加载的顺序由匹配中的顺序严格保障
             "matches": [ {regexp} ],
             // 必填。css文件列表
+            // 关于文件名的规则：支持3种格式：
+            // 1. 如："js/render/Header.js"，表示相对于 /static/themes/{screen}/ 的地址
+            // 2. 如："/static/js/Example.js", 相对于infoplus引擎根目录的地址
+            // 3. 如："https://cdnjs.cloudflarecom/ajax/libs/modernizr/2.8.3/modernizr.js"，绝对路径
             "css": [ {string} ],
             // 压缩后的css文件，如不给出使用"css"参数
             "css_min": [ {string} ],
             // 必填。js文件列表
+            // 注意有些内置的js请不要加载，这主要包括：
+            //     jquery-1.7.1, jquery-ui-1.8.17
             "js": [ {string} ],
             // 压缩后的js文件，如不给出使用"js"参数
             "js_min": [ {string} ]
@@ -44,4 +50,3 @@
 
 # Controls
 * 主题支持的控件类型、及其对应的接口定义和数据格式，等待完善  
-
