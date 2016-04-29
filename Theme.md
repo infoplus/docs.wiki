@@ -49,4 +49,22 @@
 ```
 
 # Controls
-* 主题支持的控件类型、及其对应的接口定义和数据格式，等待完善  
+* preview\Introduce<br>
+　　描述：预览发起页面流程介绍<br>
+　　构造参数:无<br>
+　　接口：<br>
+　　1. render() 渲染介绍页面，返回介绍页面的dom<br>
+* preview\Start<br>
+　　描述：预览发起页面发起流程按钮<br>
+　　构造参数: onClick 传递点击时候回调函数<br>
+　　接口：<br>
+　　1. render() 渲染按钮，返回按钮的dom<br>
+　　2. setVisible(visible)	设置是否可见<br>
+　　3. isVisible() 返回是否可见<br>
+　　4. hide() 隐藏<br>
+　　5. show() 显示<br>
+* preview\Layout<br>
+　　描述：预览发起页面布局<br>
+　　构造参数: 无<br>
+　　接口：<br>
+　　1. render() 渲染预览页面，返回页面dom<br> 
