@@ -364,9 +364,9 @@ File       | 文件(JSON格式) |
 * 支持的常量包括 字符串(以单引号括起来)，数字(由0-9.组成)，布尔值(true和false)
 * 支持变量的属性，数组值以及变量中的函数值，其中数组下标可以用表达式计算，例如a={c:1,d:[1,2,3],e:function(){return true;}} 则$a.c==1 ， $a.d[$c]==2 ， $a.e()返回true
 * 支持的内置函数包括如下(有待扩展)<br>
-	1 sum(value) 对value数组进行求和<br>
-	2 avg(value) 对value数组进行求平均<br>
-	3 count(value) 对value数组求数量<br>
+	1 sum(value,condition) 对value数组进行求和,condition是和value长度一致的一个数组，可以不填，如果填了就统计condition为true的value之和<br>
+	2 avg(value,condition) 对value数组进行求平均,condition处理如同sum<br>
+	3 count(value,condition) 对value数组求数量,condition处理如同sum<br>
 	4 toFixed(number,fix) 对number的第fix位进行四舍五入<br>
 	5 getBirthday(id) 根据身份证号取生日<br>
 	6 dateSpan(dateFrom, dateTo) 计算dateFrom和dateTo之间的天数<br>
