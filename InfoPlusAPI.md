@@ -308,7 +308,7 @@ Task API 提供工作流、任务相关的查询接口
 |:-----------|:-------|:-----------|:---------|:-------|:---------------|
 | 3.1u(4.8s) | POST   | /task/{id}    | submit       |u/s| 办理一个任务
 | 3.2        | PUT    | /process      | start        |u/s| 发起一个新流程
-| 3.3u(4.5s) | POST   | /process/{id} | process_edit |u/s| 评价一个流程
+| 3.3u(4.5s) | POST   | /process/{id} | process_edit |u/s| 评价(等)一个流程
 | 3.4        | POST   | /app/{code}   | app_edit     |u/s| 推荐一个应用
 
 ```ruby
@@ -353,7 +353,9 @@ d）3为完整的第一步Task数据结构的JSON
 ```ruby
 [3.3] POST "/process/{id}" @returns Response<>
 ```
-* 评价一个流程。此接口与API 4.5格式相同，用于“改变”一个流程实例，详情参见API 4.5
+
+* 此接口与API 4.5格式相同，用于“改变”一个流程实例，详情参见API 4.5  
+* 用于评价、终止一个流程等，支持4.5除办理外的所有动作  
 
 ```ruby
 [3.4] POST "/app/{code}" @returns Response<>
