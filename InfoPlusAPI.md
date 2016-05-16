@@ -406,6 +406,7 @@ d）3为完整的第一步Task数据结构的JSON
 |action     |string | 可选，具体含义参见上面表格 |
 |rating     |int    | 评价星等，0-5 
 |remark     |string | 评价内容、挂起理由、办理备注
+|userId     |string | 仅当[token类型为User](#oauth2)时给出作为操作人，并需保障该用户有权限
 |stepCode   |string | 仅用于submit动作。指定要办理的任务所在步骤代码
 |actionCode |string | 仅用于submit动作。指定要办理的任务的动作代码
 |nextSteps  |string | 仅用于submit动作。可选。逗号分割的后续步骤代码列表
