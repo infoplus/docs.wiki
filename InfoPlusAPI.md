@@ -262,7 +262,10 @@ Task API 提供工作流、任务相关的查询接口
          "name":{string},            // 显示名
          "code":{string},            // action code
          "remarkRequired":{boolean}, // 是否备注必填
-    }]
+    }],
+    "permission": {
+        "print":{boolean}            // 该步骤是否支持打印
+    }
 }
 ```
 
