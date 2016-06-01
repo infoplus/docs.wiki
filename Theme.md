@@ -68,3 +68,60 @@
 　　构造参数: 无<br>
 　　接口：<br>
 　　1. render() 渲染预览页面，返回页面dom<br> 
+* render\Dialog<br>
+　　描述：弹出式对话框<br>
+　　构造参数: options<br>
+```javascript
+     options 
+     {
+           container:{$(dom)}                  //对话框的容器
+           title:{string}                      //标题
+           titleColor:{string}                 //标题颜色
+           content:{string}                    //内容，可以是html
+           footerFlex{boolean}                 //底部按钮是否是flex布局，如果不是的话靠右布局
+           maxWidth:{number}                   //对话框最大宽度
+           autoWidth:{boolean}                 //是否设置自动宽度
+           onShow:{function}                   //对话框显示完毕后回调
+           onClose:{function}                  //对话框关闭时候回调
+           overflow:{string}                   //设置overflow
+           lowZindex:{boolean}                 //是否用较低的zindex
+           buttons: [                          //按钮对象，显示次序为从右向左
+               {
+                   name:{string},              //按钮名称
+                   defaultButton:{boolean},    //是否高亮显示
+                   callback:{function},        //回调
+                   preventDefault:{boolean},   //回调是否可能阻止对话框的关闭
+                   callOnClose:{boolean}       //是否在对话框隐藏时候调用该按钮的回调
+               }
+           ]
+       ｝
+```
+
+　　接口：<br>
+　　1.show() 显示对话框<br>
+　　2.close() 关闭对话框<br> 
+* render\Page<br>
+　　描述：移动提交页<br>
+　　构造参数: options<br>
+```javascript
+    options 格式
+    ｛
+           title:{string}                      //标题
+           content:{string}                    //内容，可以是html
+           onShow:{function}                   //对话框显示完毕后回调
+           onClose:{function}                  //对话框关闭时候回调
+           isDoAction{boolean}                 //是否是按了提交按钮而显示的page
+           buttons: [                          //按钮对象，显示次序为从右向左
+               {
+                   name:{string},              //按钮名称
+                   defaultButton:{boolean},    //是否高亮显示
+                   callback:{function},        //回调
+                   preventDefault:{boolean},   //回调是否可能阻止对话框的关闭
+                   callOnClose:{boolean}       //是否在对话框隐藏时候调用该按钮的回调
+               }
+           ]
+     ｝
+ ```    
+接口：<br>
+　　1.show() 显示<br>
+　　2.close() 关闭<br> 
