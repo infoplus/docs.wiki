@@ -16,6 +16,8 @@
 | _VAR_ACTION_INDEP_ORGANIZE  | 当前办理用户的独立部门，多个不保障顺序           |
 | _VAR_ACTION_INDEP_ORGANIZES | 当前办理用户独立部门列表，可作Datasource |
 | _VAR_ACTION_USERCODES | 当前办理用户的学工号列表 |
+| _VAR_EXECUTE_ORGANIZES | 当前办理用户在该步骤有权限的岗位对应的部门列表，可作Datasource |
+| _VAR_EXECUTE_INDEP_ORGANIZES | 同上，但是是其独立部门列表 |
 | _VAR_POSITIONS | 当前办理用户的身份，符合[UserFilter](UserFilter)格式 |
 | _VAR_OWNER_ACCOUNT | 实例所有者的账号 |
 | _VAR_OWNER_REALNAME | 实例所有者的姓名 |
@@ -191,3 +193,4 @@
 
 ## Withdraw / 撤回
 * 尚待完善  
+* 撤回时保持数据不变，尚未支持事件修改。
