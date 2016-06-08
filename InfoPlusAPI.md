@@ -177,7 +177,7 @@ Task API 提供工作流、任务相关的查询接口
 | 2.1    | GET    | /me/apps                | app     |u/s | 获取用户可办应用
 | 2.2    | GET    | (reserved, @see 4.3)    |         |    | 保留
 | 2.3    | GET    | /me/tasks/todo          | task    |u/s | 获取用户待办
-| 2.4    | GET    | /me/processes/doing     | process |u/s | 获取用户再办
+| 2.4    | GET    | /me/processes/doing     | process |u/s | 获取用户在办
 | 2.5    | GET    | /me/processes/done      | process |u/s | 获取用户已办
 | 2.6    | GET    | /me/processes/completed | process |u/s | 获取用户doing+done
 | 2.7    | GET    | /me/processes/unrated   | process |u/s | 获取用户待评价
@@ -287,7 +287,7 @@ Task API 提供工作流、任务相关的查询接口
 [2.6] GET "/me/processes/completed" @returns Response<Process>  
 [2.7] GET "/me/processes/unrated" @returns Response<Process>  
 ```
-* 获取当前用户再办（用户已经参与过，但流程为结束）、已办（用户已经参与过的已结束的流程）实例
+* 获取当前用户在办（用户已经参与过，但流程为结束）、已办（用户已经参与过的已结束的流程）实例
 * 排序不可指定，均按最后一次办理时间逆序  
 * 已完成(completed) = doing + done，但排序时，doing优先 
 * 待评级，返回由用户发起的、已经结束当尚未评价的Process
@@ -299,6 +299,12 @@ Task API 提供工作流、任务相关的查询接口
 | limit	  | integer | 返回数，不给此参数则返回条目数由系统来决定。
 | app	  | string  | 应用的code，只看该应用processes
 | keyword | string  | 搜索关键字，搜索范围包括：标题（name）和标签（tags）
+
+* 搜索逻辑详述  
+  * 注意这是目前的逻辑，将来搜索优化之后可能会有所不同  
+  * keyword的分词逻辑是"空格或逗号分隔"  
+  * 多个查询条件的关于是"或"  
+  * 查询范围包括标题、标签、所有者的账号和姓名、流水号  
 
 ```ruby
 [2.8] GET "/process/{id}" @returns Response<Process>
