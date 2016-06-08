@@ -30,4 +30,5 @@ InfoPlus的应用有三种：
 * Tags：同工作流应用。
 * Scopes：同工作流应用。
 * Recommendation：同工作流应用。
-* Visible：用于下线一个企业应用，不区分Beta版和正式版
+* Visible/VisibleBeta：用于上/下线一个企业应用，区分Beta版和正式版
+* System：所属的业务系统，仅用于匹配相应的Task Integration API。
