@@ -129,8 +129,8 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 | 1.3(5.9s)| GET    | /me/positions | triple       |user| 获取用户岗位
 
 * 注意：形如1.1(s)格式的Id表示此API可同时支持user和sys两种token，但事实上有两点不同：  
-** /me/profile仅支持user类型的token，相应的sys版的接口需要换成 /user/{userId}/profile  
-** sys版本的scope需要前缀sys_，本例中应该申请 sys_profile   
+  * /me/profile仅支持user类型的token，相应的sys版的接口需要换成 /user/{userId}/profile  
+  * sys版本的scope需要前缀sys_，本例中应该申请 sys_profile   
 
 ```ruby
 [1.1] GET "/me/profile" @returns Response<Profile>  
