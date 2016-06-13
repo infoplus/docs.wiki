@@ -219,6 +219,7 @@ Task API 提供工作流、任务相关的查询接口
     "entry":{string},           // 流程流水号
     "update":{long}             // 流程最后操作时间(本用户)
     "app":{app},                // 所属应用
+    "owner":{profile},          // 流程所有者，用于区分是我的事宜还是别人的事宜
     "status":{string},          // 流程状态：doing、suspended、done、killed
     "version":{long},           // 所属工作流的创建时间戳，2016/03/02新增
     "rating":{int},             // 评价星级，1-5
