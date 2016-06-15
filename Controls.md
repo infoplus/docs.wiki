@@ -384,7 +384,7 @@ File       | 文件(JSON格式) |
 * 条件公式的联动可以有环路，例如设置A->B B->C C->A(箭头代表前者引起后者的变动),则改变B会引起C的变化，C的变化引起A的变化，但A的变化不会改变B，即不会循环变动<br>
 * 对于Code、User、Organize数据类型的字段(fieldA)<br>
 	1 如果别的字段(fieldB)想根据该字段的值变化，则需要设置fieldB的公式为$fieldA.value<br>
-2 如果fieldB想根据fieldA的显示的值变化，则需要设置fieldB的公式为$fieldA.displayValue<br>
+2 如果fieldB想根据fieldA的显示的值变化，则需要设置fieldB的公式为$fieldA.displayValue或者$fieldA.name<br>
 3 如果fieldB也同样为Code、User、Organize并且想跟随fieldA变动，则设置fieldB公式为$fieldA<br>
 4 如果fieldA具有属性attrC，fieldB想根据该属性变化，则设置fieldB公式为$fieldA.attrC<br>
 5 如果fieldB也同样为Code、User、Organize且想根据fieldA的属性（例如teacher）变化，那么引起其变化的属性值必须有相应的_name字段支持，即必须fieldA同时具有属性teacher,teacher_name,设置fieldB公式为fieldA.teacher，则fieldB的显示值和实际值都根据fieldA的teacher变化，如果fieldA只有teacher属性，但是没有teacher_name属性，那么在上例中fieldB只会改变其值，但是显示值会为空<br>
