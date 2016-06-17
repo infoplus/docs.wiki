@@ -206,7 +206,8 @@ Task API 提供工作流、任务相关的查询接口
     "rated":{integer},         // 评价次数
     "visible":{boolean},       // 是否可见
     "ready":{boolean},         // 是否可发起
-    "system":{string}          // 所属系统。工作流应用的此字段为空；用于区分管理企业内其他系统提供的“可办“
+    "system":{string},         // 所属系统。工作流应用的此字段为空；用于区分管理企业内其他系统提供的“可办“
+    "currentVersion":{version} // 当前版本的详细配置，仅 API 4.1 含有此信息。
 }
 ```
 * Process：工作流应用的实例。一个App可以被发起多个Process
@@ -376,7 +377,7 @@ d）3为完整的第一步Task数据结构的JSON
 
 | Id         | Method | EndPoint   |  Scope   | Token  | Description    |
 |:-----------|:-------|:-----------|:---------|:-------|:---------------|
-| 4.1 | GET   | /app/{idc}             | sys_app       |sys| 保留，获取app详情
+| 4.1 | GET   | /app/{idc}             | sys_app       |sys| 获取app版本级配置详情
 | 4.2 | POST  | /app/{idc}             | sys_app_edit  |sys| 保留
 | 4.3 | GET   | /me/apps/{access}      | app           |u/s| 按权限获取当前用户的应用列表
 | 4.4 | GET   | /me/processes/{access} | process       |u/s| 按权限获取当前用户的实例列表
@@ -388,6 +389,21 @@ d）3为完整的第一步Task数据结构的JSON
 | 4.10| GET   | /apps/recommended      | sys_app       |sys| 获取推荐应用列表，Global类型的App需指定domain  
 
 * idc 表示id或code均可
+
+```ruby
+[4.1] GET "/me/app/{idc}" @returns Response<App>   
+```
+* Version对象：表示一个工作流版本的所有配置，定义如下：
+```javascript
+{
+    "id":{string},
+    "name":{string},
+    "current":{boolean},    // 是否当前版本
+    "schema":{schema},      // 数据表、字段定义
+    "graph":{graph},        // 流程图节点、边的定义
+    "events":[{event}]      // 回调事件
+}
+```
 
 ```ruby
 [4.3] GET "/me/apps/{access}" @returns Response<App>  
