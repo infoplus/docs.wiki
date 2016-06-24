@@ -6,8 +6,8 @@
  3. [Task Execution API](#3x-task-execution-api) 
  4. [Admin API](#4x-admin-api)   
  5. [Triple API](#5x-triple-api)   
- 6. [System API](#6x-system-api)   
- 7. [Authorize API](#7x-authorize-api)   
+ 6. [Triple Grant API](#6x-triple-grant-api)   
+ 7. [Access Grant API](#7x-access-grant-api)   
  8. [Stats API](#8x-stats-api)   
 3. [InfoPlus Push API](#push-api-long-polling)   
 4. [InfoPlus Messenger API](#messenger-api)   
@@ -446,11 +446,36 @@ d）3为完整的第一步Task数据结构的JSON
 ## 5.x Triple API  
 * 文档尚待完善  
 
-## 6.x System API  
+## 6.x Triple Grant API  
+* Position: 院系和部门的交点，支持通配符
+  * 格式: {dept}:{posts}  
+  * 例如：CS:Students, CS:*, *:Faculty  
+* 获取用户Position信息；指定Position，并对其下的用户进行增删改   
 * 文档尚待完善  
 
-## 7.x Authorize API  
+| Id         | Method | EndPoint   |  Scope   | Token  | Description    |
+|:-----------|:-------|:-----------|:---------|:-------|:---------------|
+| 6.1(1.5)  | GET   | /user/{id}/positions           | sys_triple      | sys   | 
+| 6.2s      | GET   | /position/{dept}:{post}/users  | sys_triple      | sys   | 
+| 6.3s      | PUT   | /position/{dept}:{post}/users  | sys_triple_edit | sys   | 
+| 6.4s      | DEL   | /position/{dept}:{post}/users  | sys_triple_edit | sys   | 
+
+
+## 7.x Access Grant API  
 * 文档尚待完善  
+* 访问引擎的ACL（访问控制列表）  
+
+| Id         | Method | EndPoint   |  Scope   | Token  | Description    |
+|:-----------|:-------|:-----------|:---------|:-------|:---------------|
+| 7.1(1.6)  | GET   | /user/{id}/accesses            | sys_access | sys   |
+| 7.2       | GET   | /access/{scope}/{object}/users | sys_access | user  |
+| 7.3       | PUT   | /access/{scope}/{object}/users | access_edit | user  |
+| 7.4       | DEL   | /access/{scope}/{object}/users | access_edit | user  |
+
+* scope: 可选值: [position|engine|enterprise|workflow|instance|code]
+  * 注：目前仅支持position  
+* object: 因scope而异，当scope为position时，object为[Position格式|Position]，参考上节定义。  
+
 
 ## 8.x Stats API  
 
