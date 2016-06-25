@@ -25,7 +25,10 @@ InfoPlus official APIs for Workflow & InfoPlus Apps developers.
 * Process：流程的一个实例（instance），有唯一的流水号  
 * Task：一个具体的任务，可被一个或多个用户办理，一个task仅能被办理一次  
 * Enterprise: 一个企业（或租户），参见 <https://en.wikipedia.org/wiki/Multitenancy>
-* Triple (User, Dept, Post): 企业架构三要素（用户、院系、岗位）的三元组；Triple作为权限信息，标记用户在企业中的位置（Position:[Dept:Post]）  
+* Triple (User, Dept, Post): 企业架构三要素（用户、院系、岗位）的三元组
+ * Triple作为权限信息，标记用户在企业中的位置（Position）  
+ * Position表示三元组中，院系和部门的交点，支持通配符表示一行或一列  
+ * Position的格式为: {dept}:{post}，例如：CS:Students, CS:*, *:Faculty   
 
 ## OAuth2
 
@@ -66,8 +69,8 @@ InfoPlus当前API版本是v2，但部分v1的API依然支持。如无特殊说�
 InfoPlus API同时提供两个语法上完全一致的版本：  
 v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流程数据是beta数据  
 其访问地址分别是（后面所有API介绍均不含此部分路径）：  
-  * /infoplus/apis/v2/
-  * /infoplus/apis/v2d/
+ * /infoplus/apis/v2/
+ * /infoplus/apis/v2d/
 
 
 ## Invocation
@@ -98,9 +101,9 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 ```
 
 * 一些通用说明：
-  * 所有对象id使用GUID, 但一些外部数据结构可能拥有自己主键类型  
-  * 所有对象的通用属性，除id外还有name、uri、tags、description，但均可为空  
-  * 所有时间类型使用long型，即[Unix时间戳](https://en.wikipedia.org/wiki/Unix_time)：到UTC 1970年1月1日的秒数  
+ * 所有对象id使用GUID, 但一些外部数据结构可能拥有自己主键类型  
+ * 所有对象的通用属性，除id外还有name、uri、tags、description，但均可为空  
+ * 所有时间类型使用long型，即[Unix时间戳](https://en.wikipedia.org/wiki/Unix_time)：到UTC 1970年1月1日的秒数  
 
 * Response&lt;T&gt;
 所有接口
@@ -129,8 +132,8 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 | 1.3(5.9s)| GET    | /me/positions | triple       |user| 获取用户岗位
 
 * 注意：形如1.1(s)格式的Id表示此API可同时支持user和sys两种token，但事实上有两点不同：  
-  * /me/profile仅支持user类型的token，相应的sys版的接口需要换成 /user/{userId}/profile  
-  * sys版本的scope需要前缀sys_，本例中应该申请 sys_profile   
+ * /me/profile仅支持user类型的token，相应的sys版的接口需要换成 /user/{userId}/profile  
+ * sys版本的scope需要前缀sys_，本例中应该申请 sys_profile   
 
 ```ruby
 [1.1] GET "/me/profile" @returns Response<Profile>  
@@ -447,18 +450,15 @@ d）3为完整的第一步Task数据结构的JSON
 * 文档尚待完善  
 
 ## 6.x Triple Grant API  
-* Position: 院系和部门的交点，支持通配符
-  * 格式: {dept}:{posts}  
-  * 例如：CS:Students, CS:*, *:Faculty  
-* 获取用户Position信息；指定Position，并对其下的用户进行增删改   
+* 获取用户[Position](#general)信息；指定Position，并对其下的用户进行增删改   
 * 文档尚待完善  
 
 | Id         | Method | EndPoint   |  Scope   | Token  | Description    |
 |:-----------|:-------|:-----------|:---------|:-------|:---------------|
 | 6.1(1.5)  | GET   | /user/{id}/positions           | sys_triple      | sys   | 
-| 6.2s      | GET   | /position/{dept}:{post}/users  | sys_triple      | sys   | 
-| 6.3s      | PUT   | /position/{dept}:{post}/users  | sys_triple_edit | sys   | 
-| 6.4s      | DEL   | /position/{dept}:{post}/users  | sys_triple_edit | sys   | 
+| 6.2s      | GET   | /position/{position}/users  | sys_triple      | sys   | 
+| 6.3s      | PUT   | /position/{position}/users  | sys_triple_edit | sys   | 
+| 6.4s      | DEL   | /position/{position}/users  | sys_triple_edit | sys   | 
 
 
 ## 7.x Access Grant API  
@@ -474,7 +474,7 @@ d）3为完整的第一步Task数据结构的JSON
 
 * scope: 可选值: [position|engine|enterprise|workflow|instance|code]
   * 注：目前仅支持position  
-* object: 因scope而异，当scope为position时，object为[Position格式|Position]，参考上节定义。  
+* object: 因scope而异，当scope为position时，object为[Position格式](#general)。  
 
 
 ## 8.x Stats API  
