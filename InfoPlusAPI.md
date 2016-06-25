@@ -1,5 +1,8 @@
 # Table of Contents
 1. [Glossary](#glossary)
+ 1. [General](#general)
+ 2. [OAuth2](#oauth2)
+ 3. [Apps](#apps)
 2. [InfoPlus APIs](#infoplus-apis)
  1. [User API](#1x-user-api)  
  2. [Task API](#2x-task-api)  
@@ -16,6 +19,7 @@
  2. [Notification API](#notification-api)   
  3. [File API](#file-api)   
  4. [Task Integration API](#task-integration-api)   
+ 4. [Export API](#export-api)   
 
 # Glossary
 InfoPlus official APIs for Workflow & InfoPlus Apps developers.
@@ -551,9 +555,9 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 * 参数同8.3, cycle
 
 * 
-# Push API (Long polling)
+# InfoPlus Push API (Long polling)
 * 文档尚待完善
-# Sub  
+## Sub  
 * GET /infoplus/message/sub  
 
 | Parameter | Type  |  Description   | 
@@ -563,10 +567,10 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 |since      |long   | 时间戳，精确到毫秒，仅sub该时间之后的事件
 |callback   |string | 用于JSONP的回调函数
 
-# Pub
+## Pub
 * 文档尚待完善
 
-# Messenger API
+# InfoPlus Messenger API
 * Messenger API为引擎和Messneger之间传输的标准接口  
 * 其细节一般由SDK封装一般来说开发者无需关注，SDK在[此](https://github.com/infoplus/sdk_net)开源  
 * 如果您使用Python、Perl、NodeJS等我们尚未支持的SDK，请阅读Write your own [SDK](InfoPlusSDK)  
@@ -589,5 +593,10 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 * 文档尚待完善  
 
 ## Task Integration API
-集成企业内其他系统的任务，统一呈现于任务中心
-* 文档尚待完善  
+* 集成企业内其他系统的任务，统一呈现于任务中心  
+* 文档尚待完善   
+
+
+## Export API
+* 用于导出Word/Excel/PDF等。
+* 参见[Export API](ExportAPI)
