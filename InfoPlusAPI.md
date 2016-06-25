@@ -465,6 +465,24 @@ d）3为完整的第一步Task数据结构的JSON
 | 6.4s      | DEL   | /position/{position}/users  | sys_triple_edit | sys   | 
 
 
+* Position：表示部门、岗位矩阵上的某些点、行或列，参见[Position](#general)。 
+  
+```javascript
+{
+    "dept":{                      // 部门(dept)对象
+        "code":{string},          // 部门代码，可能为通配符(*)
+        "name":{string},          // 部门名称
+        "parent":{string},        // 父部门代码，可以为空
+        "independent":{boolean}   // 是否独立部门，详见
+    },
+    "post":{                      // 岗位(post)对象
+        "code":{string},          // 岗位代码，可能为通配符(*)
+        "name":{string},          // 岗位名称
+        "formal":{boolean}        // 是否是身份岗
+    }
+}
+```
+
 ## 7.x Access Grant API  
 * 文档尚待完善  
 * 访问引擎的ACL（访问控制列表）  
@@ -476,10 +494,20 @@ d）3为完整的第一步Task数据结构的JSON
 | 7.3       | PUT   | /access/{scope}/{object}/users | access_edit | user  |
 | 7.4       | DEL   | /access/{scope}/{object}/users | access_edit | user  |
 
-* scope: 可选值: [position|engine|enterprise|workflow|instance|code]
-  * 注：目前仅支持position  
-* object: 因scope而异，当scope为position时，object为[Position格式](#general)。  
+* Access：表示对某种对象的访问权限    
+```javascript
+{
+    "scope":{guid},             // 对象类型，参见后续解释
+    "permission":{string},      // 权限字，可选：[RWX]
+    "object":{string},          // 权限对象，具体含义因scope而异
+    "position": {position}      // 仅当scope为position时，object的详情
+}
+```
 
+* scope: 可选值: [position|engine|enterprise|workflow|instance|code]
+  * 注：API 7.2/7.3/7.4 目前仅支持position  
+* object: 因scope而异，当scope为position时，object为[Position格式](#general)。  
+* permission: R（读）、W（写）、X（特殊），具体解释因scope而异  
 
 ## 8.x Stats API  
 
