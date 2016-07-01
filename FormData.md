@@ -24,6 +24,7 @@
 | _VAR_OWNER_ORGANIZES | 实例所有者部门列表 |
 | _VAR_OWNER_USERCODES | 实例所有者学工号列表 |
 | _VAR_PARTICIPANTS | 实例的参与人列表 |
+| _VAR_ENTRY_NUMBER | 当前流程实例的流水号 |
 | _VAR_STEP_CODE | 当前步骤代码 |
 | _VAR_ADDR | 当前用户IP地址 |
 | _VAR_NOW | 当前时间 |
