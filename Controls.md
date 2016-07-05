@@ -57,7 +57,7 @@
 
 5. [代码表联动](#代码表联动)
 
-6. [masterDetail](#masterDetail)
+6. [masterDetail](#masterdetail)
 
 7. [infopath](#infopath)
 
