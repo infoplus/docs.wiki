@@ -57,7 +57,9 @@
 
 5. [代码表联动](#代码表联动)
 
-6. [infopath](#infopath)
+6. [MasterDetail](#MasterDetail)
+
+7. [infopath](#infopath)
 
 
 
@@ -453,6 +455,11 @@ File       | 文件(JSON格式) |
 　　fieldChange事件和动态公式非常类似，共同点是它们都是表单上的某字段的改变引起了别的一些字段值的变化，区别在于fieldChange事件改变表单值由后端Messenger完成，动态公式改变值在前端完成，对于用户而言最直观的感受就是动态公式改变值速度更快，fieldChange由于要到后端去取数据所以会比较慢一点，但是fieldChange改变表单值更灵活（影响范围不局限于兄弟或者直系祖先、直系子孙，可以认为某字段的变化可以影响全表单任何字段），具体用法参见[文档](Messenger#fieldchanging)
 　
 ### 代码表联动
+
+### MasterDetail
+　　如果重复表字段比较多，一行显示不下，可以采用重复表的行上面只放必要字段，其余字段放在详细页上供编辑。在infopath中设置MasterDetail可以通过放置一个重复节和一个重复表来实现，这两个重复节表对应相同的group字段，重复节表中的控件对应相同的field字段。在表单渲染时候会自动隐藏重复节，只在需要显示详细页面的时候才会弹出窗口来显示。在采用了MasterDetail方式后，重复行上的控件会自动转换成为标签显示，即不提供在master行上编辑，编辑只在详细页中进行。
+　　支持自动转换的控件包括：文本、大文本、日期、单选框(Option,OptionList)、复选框(CheckList)、下拉框、Suggester(2)
+　　不会自动转换的控件包括：备注、单选框、隐藏字段、文件、帮助、按钮(Button,LinkButton)、Anchor
 　
 ### infopath
 　　目前表单设计器采用微软的infopath<br>
