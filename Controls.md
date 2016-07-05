@@ -455,7 +455,13 @@ File       | 文件(JSON格式) |
 　　fieldChange事件和动态公式非常类似，共同点是它们都是表单上的某字段的改变引起了别的一些字段值的变化，区别在于fieldChange事件改变表单值由后端Messenger完成，动态公式改变值在前端完成，对于用户而言最直观的感受就是动态公式改变值速度更快，fieldChange由于要到后端去取数据所以会比较慢一点，但是fieldChange改变表单值更灵活（影响范围不局限于兄弟或者直系祖先、直系子孙，可以认为某字段的变化可以影响全表单任何字段），具体用法参见[文档](Messenger#fieldchanging)
 　
 ### 代码表联动
-　　支持代码表数据类型的控件可以支持联动，一般联动的儿子控件是Suggester、Select、OptionList，联动的父亲控件可以是任意支持代码表的控件。利用代码表中的parent字段，可以直接在两个代码表之间联动，只需要设置儿子字段的parent属性为父亲字段即可。另一种联动是儿子控件根据父亲字段的某个属性联动，此时有两种设置方法：1 设置儿子字段的parent属性为父亲字段；设置儿子字段的DataSource属性为父亲某属性名称 2 设置儿子控件在某个视图下的动态dataSource为$fieldParent.attribute。属性作为联动的dataSource，这个属性中的多个值用回车分割，对于显示值需要另外设置一个属性名称为attribute_Names的属性，其内容为所有显示值用回车分割。
+　　支持代码表数据类型的控件可以支持联动，一般联动的儿子控件是Suggester、Select、OptionList，联动的父亲控件可以是任意支持代码表的控件。利用代码表中的parent字段，可以直接在两个代码表之间联动，只需要设置儿子字段的parent属性为父亲字段即可。另一种联动是儿子控件根据父亲字段的某个属性联动，此时有两种设置方法：<br>
+1 设置儿子字段的parent属性为父亲字段；设置儿子字段的DataSource属性为父亲某属性名称<br>
+2 设置儿子控件在某个视图下的动态dataSource为$fieldParent.attribute。<br>
+　　属性作为联动的dataSource，这个属性中的多个值用回车分割，对于显示值需要另外设置一个属性名称为attribute_Names的属性，其内容为所有显示值用回车分割。<br>
+例子A：
+
+例子B：
 
 
 ### masterDetail
