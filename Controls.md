@@ -459,10 +459,13 @@ File       | 文件(JSON格式) |
 1 设置儿子字段的parent属性为父亲字段；设置儿子字段的DataSource属性为父亲某属性名称<br>
 2 设置儿子控件在某个视图下的动态dataSource为$fieldParent.attribute。<br>
 　　属性作为联动的dataSource，这个属性中的多个值用回车分割，对于显示值需要另外设置一个属性名称为attribute_Names的属性，其内容为所有显示值用回车分割。<br>
-例子A：
-
-例子B：
-
+例子A：<br>
+　　代码表CodeParent,包含以下项{id:"f1",name:"name1"},{id:"f2",name:"name2"}<br>
+　　代码表CodeChild,包含以下项{id:"f1c1",name:"f1c1",parent:"f1"},{id:"f1c2",name:"f1c2",parent:"f1"},{id:"f2c1",name:"f2c1",parent:"f2"}<br>
+　　控件A字段fieldA的CodeTable设置为CodeParent,控件B字段fieldB的CodeTable设置为CodeChild，其parent属性设置为fieldA,这样就能实现A和B的父子联动<br>
+例子B：<br>
+　　代码表如同例子A,CodeParent中的id为f1的CodeItem含有属性child:"F1C1\nF1C2",child_Names:"父亲1儿子1\n父亲1儿子2"。<br>
+　　控件A字段fieldA的CodeTable设置为CodeParent,控件B字段fieldB不用设置CodeTable，设置其parent属性设置为fieldA,datasource属性设置为child，就能实现A和B的父子联动<br>
 
 ### masterDetail
 　　如果重复表字段比较多，一行显示不下，可以采用重复表的行上面只放必要字段，其余字段放在详细页上供编辑。在infopath中设置MasterDetail可以通过放置一个重复节和一个重复表来实现，这两个重复节表对应相同的group字段，重复节表中的控件对应相同的field字段。在表单渲染时候会自动隐藏重复节，只在需要显示详细页面的时候才会弹出窗口来显示。在采用了MasterDetail方式后，重复行上的控件会部分会自动转换成为标签显示，即不提供在master行上编辑，编辑只在详细页中进行。点击这些标签会弹出详细页。<br>
