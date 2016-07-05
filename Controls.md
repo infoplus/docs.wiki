@@ -18,6 +18,7 @@
     * [OptionList](#optionlist)
     * [Select](#select)
     * [Suggester](#suggester)
+    * [Suggester2](#suggester2)
     * [Label](#label)
     * [Hidden](#hidden)
     * [Anchor](#anchor)
@@ -52,9 +53,11 @@
 	
 	3.10 [datasource](#datasource)
 		
-4. [fieldChange](#fieldchange)
+4. [fieldChange](#fieldchange) 
 
-5. [infopath](#infopath)
+5. [代码表联动](#代码表联动)
+
+6. [infopath](#infopath)
 
 
 
@@ -245,6 +248,8 @@ File       | 文件(JSON格式) |
 备注：<br>
 1. 从代码表构造下拉框时，请为其选择CodeTable<br>
 2. 用dataSource构造时候，请填写要从哪个字段的哪个属性构造，例如$fieldUser.departments
+3. 通过设置parent属性，可以让其支持联动
+
 #### Suggester
 名称：提示输入框<br>
 用途：可以智能感知用户输入，随着用户输入缩小提示范围,用于感知的输入可以是拼音缩写，多个感知条件之间用空格或者逗号分隔<br>
@@ -259,6 +264,16 @@ File       | 文件(JSON格式) |
 
 备注：<br>
 1. 通过设置parent属性，可以让Suggester支持联动
+
+#### Suggester2
+名称：提示输入框<br>
+用途：Suggester的替代控件，和Suggester比较用户体验更好，但不支持外部输入<br>
+推荐使用infopath控件：文本框<br>
+支持的数据类型：Code,User,Organize<br>
+支持的属性:<br>
+除了AllowExt不支持，其它同Suggester
+备注：<br>
+1. 通过设置parent属性，可以让Suggester2支持联动
 
 #### Label
 名称：标签<br>
@@ -436,7 +451,9 @@ File       | 文件(JSON格式) |
 
 ### fieldChange
 　　fieldChange事件和动态公式非常类似，共同点是它们都是表单上的某字段的改变引起了别的一些字段值的变化，区别在于fieldChange事件改变表单值由后端Messenger完成，动态公式改变值在前端完成，对于用户而言最直观的感受就是动态公式改变值速度更快，fieldChange由于要到后端去取数据所以会比较慢一点，但是fieldChange改变表单值更灵活（影响范围不局限于兄弟或者直系祖先、直系子孙，可以认为某字段的变化可以影响全表单任何字段），具体用法参见[文档](Messenger#fieldchanging)
-　　
+　
+### 代码表联动
+　
 ### infopath
 　　目前表单设计器采用微软的infopath<br>
 
