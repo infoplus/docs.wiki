@@ -1,5 +1,5 @@
 # Overview
-* InfoPlus支持对渲染界面的深度定制化开发，即开发主题
+* InfoPlus支持对渲染界面的深度定制化二次开发，即开发主题
 * 每个[租户/企业](EnterpriseSettings)只能使用一种主题
 * 主题可以简单的认为是一个包含了一些js/css/images的文件夹
 * 主题根目录下必须至少有一个manifest.json的配置文件
