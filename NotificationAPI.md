@@ -19,23 +19,23 @@
          "body":{string},               // 正文，富文本格式
          "html":{string},               // 正文，html格式
          "contentAbstract": {string},   // 正文摘要。可选，如给出，优先应用于sms渠道。
-         "users":[
-             {
-                 "id":{guid},                   // 无意义的唯一id
-                 "name":{string},               // 实名
-                 "account":{string},            // 账号 
-                 "email":{string},              // 邮箱
-                 "phone":{string}               // 手机号
-             }
-         ],                              // 用户数组，指定定制推送渠道时使用
+         "users":[{
+             "id":{guid},                   // 无意义的唯一id
+             "name":{string},               // 实名
+             "account":{string},            // 账号 
+             "email":{string},              // 邮箱
+             "phone":{string},              // 手机号
+             "enterprise: {enterprise}      // 用户所属租户信息
+         }],                            // 用户数组，指定定制推送渠道时使用
          "channels":[{string}]          // 定制的推送渠道，是个数组，这个数组中渠道可以协定，例如weixin或者其它
     ｝
 
 说明
 
 1. 目前通知的内容仅存在于content字段，其余几个字段body,html,abstract预留备用。    
-2. users是用户账号数组，可以用于一条消息发送给多个用户，目前基本是一个消息发送给一个用户，但不排除将来扩展。    
-3. channels是推送方式数组，例如“channels”:["weixin","weibo","qq"] 。    
+2. users是用户账号数组，可以用于一条消息发送给多个用户，目前基本是一个消息发送给一个用户，但不排除将来扩展。 
+3. user的数据格式，和[InfoPlusAPI的Profile结构](InfoPlusAPI#1x-user-api)兼容  
+4. channels是推送方式数组，例如“channels”:["weixin","weibo","qq"] 。    
 
 
 # Data struct
