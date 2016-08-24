@@ -394,6 +394,7 @@ d）3为完整的第一步Task数据结构的JSON
 | 4.8 | DEL   | /task/{id}             | task_edit     |sys| 撤回指定任务
 | 4.9 | PUT   | /task/{id}/notification| task_edit     |sys| 对指定任务的可办理用户发督办通知
 | 4.10| GET   | /apps/recommended      | sys_app       |sys| 获取推荐应用列表，Global类型的App需指定domain  
+| 4.11| GET   | /app/{idc}/ratings     | sys_app       |sys| 获取应用下所有带评价的实例 
 
 * idc 表示id或code均可
 
@@ -449,6 +450,9 @@ d）3为完整的第一步Task数据结构的JSON
 
 * 根据stepCode可定位到的待办任务必须唯一，即不支持并行结构内的某步骤存在多于一个待办任务  
 * nextSteps/nextUsers共同指定后续步骤(s)的可办理用户，必须同时给出或同时不给出  
+
+[4.11] GET "/app/{idc}/ratings" @returns Response<Process>  
+
 
 ## 5.x Triple API  
 * 文档尚待完善  
