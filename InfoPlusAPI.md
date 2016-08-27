@@ -455,7 +455,22 @@ d）3为完整的第一步Task数据结构的JSON
 
 
 ## 5.x Triple API  
+* 查询、操纵企业内的三元组（用户、岗位、院系）
 * 文档尚待完善  
+
+
+| Id         | Method | EndPoint   |  Scope   | Token  | Description    |
+|:-----------|:-------|:-----------|:---------|:-------|:---------------|
+| 5.3s      | GET   | /enterprise/{type}/{idc}  | sys_triple | sys   | get user(include occupies)/dept/post info
+
+
+```ruby
+[5.3] GET "/enterprise/{type}/{idc}" @returns Response<{type}>  
+```
+  
+* type可选值包括：[user|dept|post]，但目前仅支持post  
+* 注意目前idc参数，只能使用code，对于全局应用，需要通过 code@domain，或者额外的domain参数来指定租户   
+
 
 ## 6.x Triple Grant API  
 * 获取用户[Position](#general)信息；指定Position，并对其下的用户进行增删改   
