@@ -363,6 +363,7 @@ d）3为完整的第一步Task数据结构的JSON
 |assignTo(s)     |string| 可选。第一步可执行人，仅当access_token不含用户信息时可用，否则以token颁发给的用户为准
 |secureURIExpire |long  | 可选。仅当assignTo为快捷用户时，表示返回URL的有效期(秒)。比如希望一天内有效，应给86400（24*60*60）
 |code            |string| 可选。工作流code，仅当使用非Workflow类型app时才需要给出，参见[Apps](#apps)
+|entrance        |string| 可选。工作流入口自动节点的code（入口为人工节点请不要给此参数），仅多入口流程需要。
 |businessId      |string| 可选。额外信息的业务对象id，用于和业务系统的关联，可选
 |data            |string| 可选。初始化数据，为JSON序列化的hashmap，例如：{ "fieldUser": "marstone", "fieldAge": 18 } ，具体可参考[FormData](FormData) 
 
