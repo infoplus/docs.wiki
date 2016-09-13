@@ -93,10 +93,32 @@ POST /xlsx?template={url}&data={object[][]}&fields={json}&label={boolean}&row={i
 ### 导出结果为：
 <table>
   <tr>
-    <td>One</td>
-    <td>Two</td>
+    <td></td>
+    <td></td>
+    <td></td>
   </tr>
   <tr>
-    <td colspan="2">Three</td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>序号</td>
+    <td>内容</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>1</td>
+    <td rowspan="2">Hello</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>2</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>3</td>
+    <td>World</td>
   </tr>
 </table>
