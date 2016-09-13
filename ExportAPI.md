@@ -86,8 +86,17 @@ POST /xlsx?template={url}&data={object[][]}&fields={json}&label={boolean}&row={i
 ## 举例：
 ### POST /xlsx
 ### 参数：
-* data=[[1,"hello"],[2,null],[3,"world"]]
+* data=\[[1,"hello"],[2,null],[3,"world"]\]
 * fields=[{"name":"index","type":"integer","label":"序号",merge":true},{"name":"index","label":"内容"}]
 * label=true
 * row=2,column=1
 ### 导出结果为：
+<table>
+  <tr>
+    <td>One</td>
+    <td>Two</td>
+  </tr>
+  <tr>
+    <td colspan="2">Three</td>
+  </tr>
+</table>
