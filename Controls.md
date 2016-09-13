@@ -448,6 +448,8 @@ File       | 文件(JSON格式) |
 　　使用rowVisible来控制表单部分内容显示或者不显示的时候，请尽量不要使用带rowSpan或者colSpan的Table,如果有rowSpan或者colSpan，可以考虑里面再嵌套一层只有一行内容的table。
 #### readOnly
 　　设置普通控件或者重复节表控件是否只读，重复节表只读时候不能进行新增、删除等操作(操作菜单不会显示)，不显示操作菜单。readonly的参数是一个布尔类型，true只读，false不只读。
+#### itemReadOnly
+　　重复节表控件可以通过设置itemReadOnly，使某些行数据不能删除，参数为一个布尔类型，true不可删除，false可删除。
 #### dataSource
 　　dataSource可以为CheckList,OptionList,Select设置数据源。对于CheckList可以直接设置一个字符串代表选项，不同的选项之间用,或者回车(\n)间隔，例如可以填写'A\nB\nC'，这样就会产生3个checkbox，值分别是A、B、C。对于Select或OptionList，可以用其它字段的属性值来设置数据源，例如有个用户字段（fieldUser），该字段有属性departments,里面会带有该用户所有隶属的部门，那么可以用其作为下拉框的数据源，在dataSource里填写$fieldUser.departments即可。　　 　　
 
