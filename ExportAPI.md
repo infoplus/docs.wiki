@@ -84,16 +84,19 @@ POST /xlsx?template={url}&data={object[][]}&fields={json}&label={boolean}&row={i
 * 可选，启始行、列的位置，0下标。默认是0，0 
 
 ## 举例：
+
 ### POST /xlsx
+
 ### 参数：
 * data=\[[1,"hello"],[2,null],[3,"world"]\]
 * fields=[{"name":"index","type":"integer","label":"序号",merge":true},{"name":"index","label":"内容"}]
-* label=true
-* row=2,column=1
+* label=true  
+* row=2,column=1   
+
 ### 导出结果为：
 <table>
   <tr>
-    <td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+    <td style="width:100px;">&nbsp;</td>
     <td></td>
     <td></td>
   </tr>
