@@ -447,7 +447,7 @@ File       | 文件(JSON格式) |
 　　visible设置普通控件或者重复节表控件是否可见，目前有三个属性style,rowStyle,itemStyle可以用于设置可见性，其中visible用于设置普通控件或者重复节表控件是否可见，rowVisible用于设置普通控件或者重复节表控件所在tr或者所在重复行是否可见，itemVisible用于设置重复节表每一行是否可见。这三个设置的参数都是一个布尔值，true可见，false不可见。visible与在style里设置display是等价的，例如现在有个字段（fieldA）想根据另一个字段(fieldB，int类型)的值是否大于0决定显示与否，那么可以设置fieldA的visible：第一个参数格子填$fieldB>0，条件格子留空即可；相对应的可以通过设置2条style来达到相同的目的：style1:参数填写display:none，条件填写$fieldB<=0;style2参数填写display:,条件填写$fieldB>0。<br>
 　　使用rowVisible来控制表单部分内容显示或者不显示的时候，请尽量不要使用带rowSpan或者colSpan的Table,如果有rowSpan或者colSpan，可以考虑里面再嵌套一层只有一行内容的table。
 #### readOnly
-　　设置普通控件或者重复节表控件是否只读，重复节表只读时候不能新增，不显示操作菜单。readonly的参数是一个布尔类型，true只读，false不只读。
+　　设置普通控件或者重复节表控件是否只读，重复节表只读时候不能进行新增、删除等操作(操作菜单不会显示)，不显示操作菜单。readonly的参数是一个布尔类型，true只读，false不只读。
 #### dataSource
 　　dataSource可以为CheckList,OptionList,Select设置数据源。对于CheckList可以直接设置一个字符串代表选项，不同的选项之间用,或者回车(\n)间隔，例如可以填写'A\nB\nC'，这样就会产生3个checkbox，值分别是A、B、C。对于Select或OptionList，可以用其它字段的属性值来设置数据源，例如有个用户字段（fieldUser），该字段有属性departments,里面会带有该用户所有隶属的部门，那么可以用其作为下拉框的数据源，在dataSource里填写$fieldUser.departments即可。　　 　　
 
