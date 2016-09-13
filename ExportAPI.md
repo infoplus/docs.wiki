@@ -96,7 +96,7 @@ POST /xlsx?template={url}&data={object[][]}&fields={json}&label={boolean}&row={i
 ### 导出结果为：
 <table>
   <tr>
-    <td style="width:100px;">&nbsp;</td>
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
     <td></td>
     <td></td>
   </tr>
