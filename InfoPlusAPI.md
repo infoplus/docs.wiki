@@ -19,7 +19,7 @@
  2. [Notification API](#notification-api)   
  3. [File API](#file-api)   
  4. [Task Integration API](#task-integration-api)   
- 4. [Export API](#export-api)   
+ 5. [Export API](#export-api)   
 
 # Glossary
 InfoPlus official APIs for Workflow & InfoPlus Apps developers.
@@ -189,7 +189,8 @@ Task API 提供工作流、任务相关的查询接口
 | 2.6    | GET    | /me/processes/completed | process |u/s | 获取用户doing+done
 | 2.7    | GET    | /me/processes/unrated   | process |u/s | 获取用户待评价
 | 2.8    | GET    | /process/{id}           | process |u/s | 获取指定流程的详情
-| 2.9    | GET    | /process/{id}/data      | ??      |u/s | 获取指定流程的数据
+| 2.9    | GET    | /process/{id}/data      | process |u/s | 获取指定流程的数据
+| 2.10    | GET    | /process/{id}/data/{format} | process |u/s | 导出指定流程的数据到Word/PDF
 
 简而言之，任务部分的数据结构，分三个层次：  
 * App：一个工作流应用。  
