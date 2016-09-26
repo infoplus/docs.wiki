@@ -649,3 +649,8 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 ## Export API
 * 用于导出Word/Excel/PDF等。
 * 参见[Export API](ExportAPI)
+
+
+## Market API
+* 流程应用市场  
+* 参见[Market API](MarketAPI)  
