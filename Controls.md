@@ -29,6 +29,7 @@
     * [LinkButton](#linkbutton)
     * [RepeatSection](#repeatsection)
     * [RepeatTable](#repeattable)
+    * [IFrame](#iframe)
 
 
 3. [动态设置](#动态设置)
@@ -357,6 +358,9 @@ File       | 文件(JSON格式) |
  * MaxOccur 最大行数 如果有最大行数限制，那么在按新增按钮时候会做控制
  
 
+#### IFrame
+名称：IFrame控件<br>  
+用途：尚待完善  
 
 ### 动态设置
 　　表单字段的内容（值），外观（样式），是否可见，是否只读等等都可以根据同表单上其它字段值的变化而进行变化，这些我们称之为表单的动态设置，这些动态设置是跟着view而设置的，因为在不同的view上同一个字段可以有不同的公式、样式等，当然也可能在一个view上是动态设置的，另一个view上不是动态的。<br>
