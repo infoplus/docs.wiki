@@ -365,8 +365,8 @@ File       | 文件(JSON格式) |
 支持的数据类型：anyURI <br>
 使用详解：<br>
 
-* 创建iframe控件<br>
-首先，第三方页面需要将infoplus.sdk.js引用进来；然后在页面的window的onload事件中初始化一下，调用InfoPlusSDK.iframe.init(‘http://form.sjtu.edu.cn’)即可，初始化方法需要传递一个参数，内容是相应表单系统的访问地址，这个参数也可以填‘*’，但基于安全考虑这并不推荐。完成这两步后iframe控件即创建完毕，表单中可以将该控件的初始值设置成第三方的url。<br>
+* 创建iframe控件  
+首先，第三方页面需要将infoplus.sdk.js引用进来；然后在页面的window的onload事件中初始化一下，调用<pre>InfoPlusSDK.iframe.init(‘http://form.sjtu.edu.cn’)</pre>即可，初始化方法需要传递一个参数，内容是相应表单系统的访问地址，这个参数也可以填‘*’，但基于安全考虑这并不推荐。完成这两步后iframe控件即创建完毕，表单中可以将该控件的初始值设置成第三方的url。<br>
 * 数据传递<br>
 第三方页面和表单之间的数据传递靠第三方页面修改自己的url上的hashvalue实现，具体来说就是在合适的时机将loation.href赋予一个新值，这个值如果地址和各参数不变，那么页面是不会刷新的，数据可以放在url上的hashvalue部分，即#后面，比如第三方页面原来的地址是http://www.test.com/iframe，现在需要将参数a的值‘123’传递给表单那么需要将页面地址改变，js代码是location.href='http://www.test.com/iframe#a=123'，infoplus.sdk.js中会检测地址的变化，如果有变化，就会将新地址通知表单。比如该iframe控件名称为fieldIframe1,那么如果想将123塞到表单里，可以定义一个hidden或者label，设置其动态公式为$fieldIframe1.a就可以完成这个功能。   
 * flyout功能<br>
