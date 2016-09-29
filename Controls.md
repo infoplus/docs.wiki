@@ -359,8 +359,27 @@ File       | 文件(JSON格式) |
  
 
 #### IFrame
-名称：IFrame控件<br>  
-用途：尚待完善  
+名称：IFrame控件 <br> 
+用途：主要用于显示比较复杂的第三方开发的页面，这些页面的内容不方便做成通用的表单控件，通过iframe控件可以将第三方开的的控件或者页面集成进来 <br>
+推荐使用infopath控件：文本框<br>
+支持的数据类型：anyURI <br>
+使用详解：<br>
+
+* 创建iframe控件<br>
+首先，第三方页面需要将infoplus.sdk.js引用进来；然后在页面的window的onload事件中初始化一下，调用InfoPlusSDK.iframe.init(‘http://form.sjtu.edu.cn’)即可，初始化方法需要传递一个参数，内容是相应表单系统的访问地址，这个参数也可以填‘*’，但基于安全考虑这并不推荐。完成这两步后iframe控件即创建完毕，表单中可以将该控件的初始值设置成第三方的url。<br>
+* 数据传递<br>
+第三方页面和表单之间的数据传递靠第三方页面修改自己的url上的hashvalue实现，具体来说就是在合适的时机将loation.href赋予一个新值，这个值如果地址和各参数不变，那么页面是不会刷新的，数据可以放在url上的hashvalue部分，即#后面，比如第三方页面原来的地址是http://www.test.com/iframe，现在需要将参数a的值‘123’传递给表单那么需要将页面地址改变，js代码是location.href='http://www.test.com/iframe#a=123'，infoplus.sdk.js中会检测地址的变化，如果有变化，就会将新地址通知表单。比如该iframe控件名称为fieldIframe1,那么如果想将123塞到表单里，可以定义一个hidden或者label，设置其动态公式为$fieldIframe1.a就可以完成这个功能。   
+* flyout功能<br>
+有时候iframe页面能占用的空间有限，需要在弹出的一个窗口里完成操作，这个需要用到InfoPlusSDK.iframe.openFlyout方法，这个方法支持一个选项参数，该参数可以有如下几个选项:<br>
+ . src:必填，flyout窗口的地址<br>
+ . width:弹出窗口的宽度<br>
+ . height:弹出窗口的高度<br>
+ . shadow:是否显示阴影<br>
+ . onClose:关闭flyout窗口时候的回调函数，在flyout窗口需要将自己关闭时候可以调用InfoPlusSDK.iframe.closeFlyout(data)关闭，该data可以是一个js对象字面量{},flyout窗口关闭后将自动调用onClose函数，data将成为其唯一参数，这个onClose里面可以对flyout窗口传递过来的数据进行处理。<br>
+另外iframe主窗口也可以自己调用InfoPlusSDK.iframe.closeFlyout()来关闭flyout窗口。
+flyout窗口中的页面同样需要引用infoplus.sdk.js，并且在window.onload中调用InfoPlusSDK.iframe.initFlyout(‘http://form.sjtu.edu.cn’)初始化,其参数一样可以为'*'
+
+
 
 ### 动态设置
 　　表单字段的内容（值），外观（样式），是否可见，是否只读等等都可以根据同表单上其它字段值的变化而进行变化，这些我们称之为表单的动态设置，这些动态设置是跟着view而设置的，因为在不同的view上同一个字段可以有不同的公式、样式等，当然也可能在一个view上是动态设置的，另一个view上不是动态的。<br>
