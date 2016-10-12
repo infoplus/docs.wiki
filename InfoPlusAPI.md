@@ -309,6 +309,10 @@ Task API 提供工作流、任务相关的查询接口
 | limit	  | integer | 返回数，不给此参数则返回条目数由系统来决定。
 | app	  | string  | 应用的code，只看该应用processes
 | keyword | string  | 搜索关键字，搜索范围包括：标题（name）和标签（tags）
+| timestamps | string  | 发起时间戳范围，格式："1476000000~1477000000"
+| milestones | string  | 里程碑范围，格式："60~100"
+| statuses   | string  | 状态范围，格式："killed,done"
+| sep        | boolean  | 是否是"别人的事情（[somebody else's problem](https://en.wikipedia.org/wiki/Somebody_else%27s_problem)）"
 
 * 搜索逻辑详述  
   * 注意这是目前的逻辑，将来搜索优化之后可能会有所不同  
