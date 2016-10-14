@@ -243,6 +243,7 @@ Task API 提供工作流、任务相关的查询接口
         "branch": {string}      // 里程碑所属分支，层次关系即branch间的前缀关系
     },
     "milestones":[{milestone}], // 进度条信息，仅当GET /process/{id} 时有效
+    "flowchart":[{milestone}],  // 同上，但包括所有分支信息，可作为完整流程图
     "activities":[{
         "user": {profile},      // 动态相关的用户 
         "description": {string},// 动态的内容
