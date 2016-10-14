@@ -238,7 +238,9 @@ Task API 提供工作流、任务相关的查询接口
     "milestone":{               // 本流程经到达的最后一个里程碑
         "name": {string},       // 里程碑描述
         "percent": {int},       // 里程碑百分比，0-100
-        "status": {string}      // 里程碑状态：[todo|doing|done]
+        "status": {string},     // 里程碑状态：[todo|doing|done]
+        "nameIn": {string},     // 里程碑到达时条件的描述
+        "branch": {string}      // 里程碑所属分支，层次关系即branch间的前缀关系
     },
     "milestones":[{milestone}], // 进度条信息，仅当GET /process/{id} 时有效
     "activities":[{
