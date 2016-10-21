@@ -132,8 +132,11 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 | Id       | Method | EndPoint |  Scope   | Token | Description    |
 |:---------|:-------|:---------|:---------|:------|:---------------|
 | 1.1(s)   | GET    | /me/profile   | profile      |u/s | 获取用户信息
-| 1.2(s)   | POST   | /me/profile   | profile_edit |u/s | 修改用户偏好
-| 1.3(5.9s)| GET    | /me/positions | triple       |user| 获取用户岗位
+| 1.3(s)   | GET    | /me/preference/{k}     | profile      |u/s | 获取用户偏好
+| 1.4(s)   | PUT    | /me/preference/{k}/{v} | profile_edit |u/s | 增加用户偏好条目
+| 1.5(s)   | DEL    | /me/preference/{k}/{v} | profile_edit |u/s | 删除用户偏好条目
+| 1.6(6.1s)| GET    | /me/positions | triple       |user| 获取用户岗位
+| 1.7(7.1s)| GET    | /me/accesses  | access       |user| 获取用户权限
 
 * 注意：形如1.1(s)格式的Id表示此API可同时支持user和sys两种token，但事实上有两点不同：  
  * /me/profile仅支持user类型的token，相应的sys版的接口需要换成 /user/{userId}/profile  
@@ -147,34 +150,46 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
     
 ```javascript
 {
-    "id":{guid},                   // 无意义的唯一id
-    "name":{string},               // 实名
-    "account":{string},            // 租户内的用户id，租户唯一
-    "favoriteApps": [ {string} ],  // Favorite的应用code
-    "favoriteTasks": [ {string} ], // Favorite的任务id
-    "favoriteTags": [ {string} ],  // Favorite的标签
+    "id":{guid},                    // 无意义的唯一id
+    "name":{string},                // 实名
+    "account":{string},             // 租户内的用户id，租户唯一
+    "favoriteApps": [ {string} ],   // Favorite的应用code
+    "favoriteTasks": [ {integer} ], // Favorite的任务id
+    "favoriteTags": [ {string} ],   // Favorite的标签
     "enterprise":
     {
         "id":{guid},
-        "name":{string},           // 所属单位名称
-        "domain":{string},         // 所属单位域名，用于唯一表示改企业
+        "name":{string},            // 所属单位名称
+        "domain":{string},          // 所属单位域名，用于唯一表示改企业
         "style":{string},
-        "logo":{uri},              // 所属单位图标
-        "banner":{uri},            // 所属单位banner
-        "copyright":{string}       // 所属单位版权信息
+        "logo":{uri},               // 所属单位图标
+        "banner":{uri},             // 所属单位banner
+        "copyright":{string}        // 所属单位版权信息
     }
 }
 ```
 
 ```ruby
-[1.2] POST "/me/profile" @returns Response<Profile>  
+[1.3] GET "/me/preference/{key}" @returns Response<Profile>  
+[1.4] GET "/me/preference/{key}/{value}" @returns Response<Profile>  
+[1.5] GET "/me/preference/{key}/{value}" @returns Response<Profile>  
 ```
-尚未现实
+
+* 获取、增、删用户偏好
+* key必须是如下枚举之一：
+| Key           | Type | ElementType |  Description    |
+|:--------------|:-----|:------------|:----------------|
+| FavoriteApps  | 集合  | String  | 用户收藏的应用，Element建议为应用代码
+| FavoriteTasks | 集合  | Integer | 用户置顶的流程，Element建议为流水号
+| FavoriteTags  | 集合  | String  | 用户收藏的标签，Element建议为标签本身
+* value 即集合中元素，1.4和1.5分别用于在集合中增加、删除一个元素
+
 
 ```ruby
-[1.3(5.9s)] GET "/me/positions" @returns Response<Position>  
+[1.6(6.1s)] GET "/me/positions" @returns Response<Position>  
+[1.7(7.1s)] GET "/me/accesses" @returns Response<Access>  
 ```
-参见5.9s：GET "/user/{userId}/positions"
+请分别参见6.1s和7.1s：GET "/user/{userId}/positions"，GET "/user/{userId}/accesses"
 
 ## 2.x Task API  
 Task API 提供工作流、任务相关的查询接口
