@@ -331,7 +331,7 @@ Task API 提供工作流、任务相关的查询接口
 | keyword | string  | 搜索关键字，搜索范围包括：标题（name）和标签（tags）
 | timestamps | string  | 发起时间戳范围，格式："1476000000~1477000000"
 | milestones | string  | 里程碑范围，格式："60~100"
-| statuses   | string  | 状态范围，格式："killed,done"
+| statuses   | string  | 状态范围，格式："draft,doing,suspended,done,killed"
 | sep        | boolean  | 是否是"别人的事情（[somebody else's problem](https://en.wikipedia.org/wiki/Somebody_else%27s_problem)）"
 
 * 搜索逻辑详述  
@@ -459,6 +459,7 @@ d）3为完整的第一步Task数据结构的JSON
 |suspend    | 挂起，挂起后此流程实例所有的待办任务暂时从用户待办中移除
 |resume     | 挂起恢复
 |compensate | 补偿，作用是触发[Messenger API](#messenger-api)的Compensate事件
+|archive    | 归档，使流程对用户不可见。仅发起人可对无其他人参与过的流程归档。
 |tag        | 保留
 
 * 参数：
