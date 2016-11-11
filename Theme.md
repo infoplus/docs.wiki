@@ -97,7 +97,6 @@
 　　描述：弹出式对话框<br>
 　　构造参数: options<br>
 ```javascript
-     options 
      {
            container:{$(dom)},                  //对话框的容器
            title:{string},                      //标题
@@ -126,28 +125,38 @@
        ｝
 ```
 
-　　接口：<br>
-　　1.show() 显示对话框<br>
-　　2.close() 关闭对话框<br> 
 * render\Page<br>
-　　描述：移动提交页<br>
+　　描述：移动端弹出页面<br>
 　　构造参数: options<br>
 ```javascript
-    options 格式
     ｛
-           title:{string}                      //标题
-           content:{string}                    //内容，可以是html
-           onShow:{function}                   //对话框显示完毕后回调
-           onClose:{function}                  //对话框关闭时候回调
-           isDoAction{boolean}                 //是否是按了提交按钮而显示的page
-           buttons: [                          //按钮对象，显示次序为从右向左
+           title:{string},                      //标题
+           content:{string},                    //内容，可以是html
+           onShow:{function},                   //对话框显示完毕后回调
+           onClose:{function},                  //对话框关闭时候回调
+           isDoAction{boolean}(false),          //是否是按了提交按钮而显示的page,缺省false
+           uri{string},                         //内嵌iframe显示uri链接地址
+           buttons: [                           //按钮对象，显示次序为从右向左
                {
-                   name:{string},              //按钮名称
-                   defaultButton:{boolean},    //是否高亮显示
-                   callback:{function},        //回调
-                   preventDefault:{boolean},   //回调是否可能阻止对话框的关闭
-                   callOnClose:{boolean}       //是否在对话框隐藏时候调用该按钮的回调
+                   name:{string},                   //按钮名称
+                   defaultButton:{boolean}(false),  //是否高亮显示,缺省false
+                   callback:{function},             //回调
+                   preventDefault:{boolean}(false), //回调是否可能阻止对话框的关闭,缺省false
+                   callOnClose:{boolean}(false)     //是否在对话框隐藏时候调用该按钮的回调,缺省false
                }
            ]
      ｝
  ```    
+* render\ActionButton<br>
+　　描述：动作按钮<br>
+　　构造参数: options<br>
+```javascript
+{
+　　id:{string}             //动作id
+　　text:{string}           //按钮文字
+　　textClass:{string}      //按钮文字class
+　　tip:{string}            //提示文字
+　　hide:{boolean}(false)   //是否隐藏
+　　onClick:{function}      //按按钮时候的回调函数
+}
+ ```  
