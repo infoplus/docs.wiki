@@ -62,53 +62,65 @@
 　　说明：所有主题类都应该从这个基类继承，根据需要覆写其中的接口方法。其中render方法最为重要，渲染的代码放在这里，这个方法返回组件的dom元素，这个dom会被调用者放到页面上，理论上如果没有额外需要注册的事件，那么组件只需要实现render接口即可，其它接口方法在基类中的都有实现，除非基类的实现不能满足主题类自己的需求，否则其它方法用基类的实现即可，如有特殊需求可以在自己的实现中覆写其余接口。
 * preview\Introduce<br>
 　　描述：预览发起页面流程介绍<br>
-　　构造参数:
-
+　　构造参数:options<br>
 ```javascript
 {
-    "app": {app}         //流程对象
+    app:{app}         //流程对象
 }
 
 ```
 
 * preview\Start<br>
 　　描述：预览发起页面发起流程按钮<br>
-　　构造参数: onClick 传递点击时候回调函数<br>
-　　接口：<br>
-　　1. render() 渲染按钮，返回按钮的dom<br>
-　　2. setVisible(visible)	设置是否可见<br>
-　　3. isVisible() 返回是否可见<br>
-　　4. hide() 隐藏<br>
-　　5. show() 显示<br>
+　　构造参数:options<br>
+```javascript
+{
+　　startable:{boolean}(true),    //是否可以发起
+　　onClick:{function}            //发起按钮点击回调函数
+}
+
+```
+　　
 * preview\Layout<br>
 　　描述：预览发起页面布局<br>
-　　构造参数: 无<br>
-　　接口：<br>
-　　1. render() 渲染预览页面，返回页面dom<br> 
+　　构造参数:options<br> 
+```javascript
+{
+　　views:[{view}],              //预览页上所有的view（dom），将来这里会做改变，变成view对象
+　　introduce:{introduce},       //简介对象
+　　start:{start}                //发起按钮
+}
+```
+　 
+
 * render\Dialog<br>
 　　描述：弹出式对话框<br>
 　　构造参数: options<br>
 ```javascript
      options 
      {
-           container:{$(dom)}                  //对话框的容器
-           title:{string}                      //标题
-           titleColor:{string}                 //标题颜色
-           content:{string}                    //内容，可以是html
-           footerFlex{boolean}                 //底部按钮是否是flex布局，如果不是的话靠右布局
-           maxWidth:{number}                   //对话框最大宽度
-           autoWidth:{boolean}                 //是否设置自动宽度
-           onShow:{function}                   //对话框显示完毕后回调
-           onClose:{function}                  //对话框关闭时候回调
-           overflow:{string}                   //设置overflow
-           lowZindex:{boolean}                 //是否用较低的zindex
-           buttons: [                          //按钮对象，显示次序为从右向左
+           container:{$(dom)},                  //对话框的容器
+           title:{string},                      //标题
+           titleColor:{string},                 //标题颜色
+           content:{string},                    //内容，可以是html
+           footerFlex{boolean}(false),          //底部按钮是否是flex布局，如果不是的话靠右布局,缺省false
+           maxWidth:{number},                   //对话框最大宽度
+           autoWidth:{boolean}(false),          //是否设置自动宽度,缺省false
+           onShow:{function},                   //对话框显示完毕后回调
+           onClose:{function},                  //对话框关闭时候回调
+           overflow:{string},                   //设置overflow
+           lowZindex:{boolean}(false),          //是否用较低的zindex,缺省false
+           showCloseButton{boolean}(false),     //是否显示右上角关闭按钮,缺省false
+           showMinimiseButton{boolean}(false),  //是否显示右上角最小化按钮,缺省false
+           showFooter{boolean}(true),           //是否显示footer,缺省true
+           modal{boolean}(true),                //是否是模式对话框,缺省true
+           buttons: [                           //按钮对象，显示次序为从右向左
                {
-                   name:{string},              //按钮名称
-                   defaultButton:{boolean},    //是否高亮显示
-                   callback:{function},        //回调
-                   preventDefault:{boolean},   //回调是否可能阻止对话框的关闭
-                   callOnClose:{boolean}       //是否在对话框隐藏时候调用该按钮的回调
+                   name:{string},                  //按钮名称
+                   defaultButton:{boolean}(false), //是否高亮显示,缺省false
+                   callback:{function},            //回调
+                   preventDefault:{boolean}(false),//回调是否可能阻止对话框的关闭,缺省false
+                   callOnClose:{boolean}           //是否在对话框隐藏时候调用该按钮的回调
                }
            ]
        ｝
@@ -139,6 +151,3 @@
            ]
      ｝
  ```    
-接口：<br>
-　　1.show() 显示<br>
-　　2.close() 关闭<br> 
