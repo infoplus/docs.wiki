@@ -97,55 +97,55 @@
 　　描述：弹出式对话框<br>
 　　构造参数: options<br>
 ```javascript
-     {
-           container:{$(dom)},                  //对话框的容器
-           title:{string},                      //标题
-           titleColor:{string},                 //标题颜色
-           content:{string},                    //内容，可以是html
-           footerFlex{boolean}(false),          //底部按钮是否是flex布局，如果不是的话靠右布局,缺省false
-           maxWidth:{number},                   //对话框最大宽度
-           autoWidth:{boolean}(false),          //是否设置自动宽度,缺省false
-           onShow:{function},                   //对话框显示完毕后回调
-           onClose:{function},                  //对话框关闭时候回调
-           overflow:{string},                   //设置overflow
-           lowZindex:{boolean}(false),          //是否用较低的zindex,缺省false
-           showCloseButton{boolean}(false),     //是否显示右上角关闭按钮,缺省false
-           showMinimiseButton{boolean}(false),  //是否显示右上角最小化按钮,缺省false
-           showFooter{boolean}(true),           //是否显示footer,缺省true
-           modal{boolean}(true),                //是否是模式对话框,缺省true
-           buttons: [                           //按钮对象，显示次序为从右向左
-               {
-                   name:{string},                  //按钮名称
-                   defaultButton:{boolean}(false), //是否高亮显示,缺省false
-                   callback:{function},            //回调
-                   preventDefault:{boolean}(false),//回调是否可能阻止对话框的关闭,缺省false
-                   callOnClose:{boolean}           //是否在对话框隐藏时候调用该按钮的回调
-               }
-           ]
-       ｝
+{
+　　container:{$(dom)},                  //对话框的容器
+　　title:{string},                      //标题
+　　titleColor:{string},                 //标题颜色
+　　content:{string},                    //内容，可以是html
+　　footerFlex{boolean}(false),          //底部按钮是否是flex布局，如果不是的话靠右布局,缺省false
+　　maxWidth:{number},                   //对话框最大宽度
+　　autoWidth:{boolean}(false),          //是否设置自动宽度,缺省false
+　　onShow:{function},                   //对话框显示完毕后回调
+　　onClose:{function},                  //对话框关闭时候回调
+　　overflow:{string},                   //设置overflow
+　　lowZindex:{boolean}(false),          //是否用较低的zindex,缺省false
+　　showCloseButton{boolean}(false),     //是否显示右上角关闭按钮,缺省false
+　　showMinimiseButton{boolean}(false),  //是否显示右上角最小化按钮,缺省false
+　　showFooter{boolean}(true),           //是否显示footer,缺省true
+　　modal{boolean}(true),                //是否是模式对话框,缺省true
+　　buttons: [                           //按钮对象，显示次序为从右向左
+　　{
+　　　　name:{string},                  //按钮名称
+　　　　defaultButton:{boolean}(false), //是否高亮显示,缺省false
+　　　　callback:{function},            //回调
+　　　　preventDefault:{boolean}(false),//回调是否可能阻止对话框的关闭,缺省false
+　　　　callOnClose:{boolean}           //是否在对话框隐藏时候调用该按钮的回调
+　　}
+　　]
+｝
 ```
 
 * render\Page<br>
 　　描述：移动端弹出页面<br>
 　　构造参数: options<br>
 ```javascript
-    ｛
-           title:{string},                      //标题
-           content:{string},                    //内容，可以是html
-           onShow:{function},                   //对话框显示完毕后回调
-           onClose:{function},                  //对话框关闭时候回调
-           isDoAction{boolean}(false),          //是否是按了提交按钮而显示的page,缺省false
-           uri{string},                         //内嵌iframe显示uri链接地址
-           buttons: [                           //按钮对象，显示次序为从右向左
-               {
-                   name:{string},                   //按钮名称
-                   defaultButton:{boolean}(false),  //是否高亮显示,缺省false
-                   callback:{function},             //回调
-                   preventDefault:{boolean}(false), //回调是否可能阻止对话框的关闭,缺省false
-                   callOnClose:{boolean}(false)     //是否在对话框隐藏时候调用该按钮的回调,缺省false
-               }
-           ]
-     ｝
+{
+　　title:{string},                      //标题
+　　content:{string},                    //内容，可以是html
+　　onShow:{function},                   //对话框显示完毕后回调
+　　onClose:{function},                  //对话框关闭时候回调
+　　isDoAction{boolean}(false),          //是否是按了提交按钮而显示的page,缺省false
+　　uri{string},                         //内嵌iframe显示uri链接地址
+　　buttons: [                           //按钮对象，显示次序为从右向左
+　　{
+　　　　name:{string},                   //按钮名称
+　　　　defaultButton:{boolean}(false),  //是否高亮显示,缺省false
+　　　　callback:{function},             //回调
+　　　　preventDefault:{boolean}(false), //回调是否可能阻止对话框的关闭,缺省false
+　　　　callOnClose:{boolean}(false)     //是否在对话框隐藏时候调用该按钮的回调,缺省false
+　　}
+　　]
+}
  ```    
 * render\ActionButton<br>
 　　描述：动作按钮<br>
