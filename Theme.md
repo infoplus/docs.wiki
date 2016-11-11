@@ -115,11 +115,11 @@
 　　modal{boolean}(true),                //是否是模式对话框,缺省true
 　　buttons: [                           //按钮对象，显示次序为从右向左
 　　{
-　　　　name:{string},                  //按钮名称
-　　　　defaultButton:{boolean}(false), //是否高亮显示,缺省false
-　　　　callback:{function},            //回调
-　　　　preventDefault:{boolean}(false),//回调是否可能阻止对话框的关闭,缺省false
-　　　　callOnClose:{boolean}           //是否在对话框隐藏时候调用该按钮的回调
+　　　　name:{string},                   //按钮名称
+　　　　defaultButton:{boolean}(false),  //是否高亮显示,缺省false
+　　　　callback:{function},             //回调
+　　　　preventDefault:{boolean}(false), //回调是否可能阻止对话框的关闭,缺省false
+　　　　callOnClose:{boolean}            //是否在对话框隐藏时候调用该按钮的回调
 　　}
 　　]
 ｝
@@ -138,11 +138,11 @@
 　　uri{string},                         //内嵌iframe显示uri链接地址
 　　buttons: [                           //按钮对象，显示次序为从右向左
 　　{
-　　　　name:{string},                   //按钮名称
-　　　　defaultButton:{boolean}(false),  //是否高亮显示,缺省false
-　　　　callback:{function},             //回调
-　　　　preventDefault:{boolean}(false), //回调是否可能阻止对话框的关闭,缺省false
-　　　　callOnClose:{boolean}(false)     //是否在对话框隐藏时候调用该按钮的回调,缺省false
+　　　　name:{string},                    //按钮名称
+　　　　defaultButton:{boolean}(false),   //是否高亮显示,缺省false
+　　　　callback:{function},              //回调
+　　　　preventDefault:{boolean}(false),  //回调是否可能阻止对话框的关闭,缺省false
+　　　　callOnClose:{boolean}(false)      //是否在对话框隐藏时候调用该按钮的回调,缺省false
 　　}
 　　]
 }
