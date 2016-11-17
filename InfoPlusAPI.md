@@ -353,6 +353,7 @@ Task API 提供工作流、任务相关的查询接口
 | 3.2        | PUT    | /process      | start        |u/s| 发起一个新流程
 | 3.3u(4.5s) | POST   | /process/{id} | process_edit |u/s| 评价(等)一个流程
 | 3.4        | POST   | /app/{code}   | app_edit     |u/s| 推荐一个应用
+| 3.5        | GET    | /thing/{code}/tasks | task   |user| 查询待收物品去向
 
 ```ruby
 [3.1] POST "/task/{id}" @returns Response<>
@@ -405,6 +406,15 @@ d）3为完整的第一步Task数据结构的JSON
 [3.4] POST "/app/{code}" @returns Response<>
 ```
 * 尚不支持   
+
+```ruby
+[3.5] GET "/thing/{code}/tasks" @returns Response<Task>
+```
+* 按照物品代码查询物品相关的任务。返回值中会包含三种类型的任务：
+ 1. 等待当前用户收取该物品的任务：可待收  
+ 2. 等待其他用户收取该物品的任务：可代收  
+ 3. 当前用户曾收取过该物品的任务：可查看  
+
 
 ## 4.x Admin API  
 
