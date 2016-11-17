@@ -10,15 +10,16 @@ This wiki is still in draft. Topics are abstracted below and under construction
 * Get started with InfoPlus IDE(R)  
 * [What's New](WhatsNew), InfoPlus new features release
 * Create a Workflow App. [ApplicationSettings](ApplicationSettings)
-* Design a Form use InfoPath: Tricks & FAQs
+* [Design a Form use InfoPath: Tricks & FAQs（InfoPath表单绘制技巧和常见问题）](InfoPath)
 * [Controls](Controls): Formula, Style and other Properties
-* Workflow Editor
+* [Workflow Editor（工作流编辑器使用方法）](WorkflowEditor)
 * Understand Access Privileges: Enterprise Triples
 * [Understand Data Privileges: Form Data Lifecycle](FormData)
 * [Integration: Event & Messenger](Messenger)
 * Use a Code Table: Internal, External and Dynamic DataSource
 * Visual Workflow Testing
 * [Advanced Topics](AdvancedTopics): Parallel, Beanshell script, Multiviews, Resources, etc
+* [Samples（各种样例）](Samples)
 
 # Workflow Admins
 * Workflow Instances management: Use InfoPlus Dashboard(R)
