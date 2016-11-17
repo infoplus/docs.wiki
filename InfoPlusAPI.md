@@ -333,6 +333,7 @@ Task API 提供工作流、任务相关的查询接口
 | milestones | string  | 里程碑范围，格式："60~100"
 | statuses   | string  | 状态范围，格式："draft,doing,suspended,done,killed"
 | sep        | boolean  | 是否是"别人的事情（[somebody else's problem](https://en.wikipedia.org/wiki/Somebody_else%27s_problem)）"
+| thing      | boolean  | 代收物品还是待办任务；null表示全部  
 
 * 搜索逻辑详述  
   * 注意这是目前的逻辑，将来搜索优化之后可能会有所不同  
