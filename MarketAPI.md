@@ -49,6 +49,7 @@ GET /app/{id} @returns Response<App> @scope "market_download"
 POST /app @returns Response<App> @scope "market_publish"
 ```
 * 上传一个应用，参数： 
+
 | Parameter | Type  |  Description   | 
 |----------:|:------|:---------------|
 | name	  | string | 名称
