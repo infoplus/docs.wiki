@@ -224,8 +224,6 @@ Task API 提供工作流、任务相关的查询接口
     "palette":{string},        // 调色板颜色，形如：#ff0000
     "department":{string},     // 负责院系
     "contact":{string},        // 联系人及其方式描述
-    "online":{long},           // 上线时间的时间戳
-    "offline":{long},          // 下线时间的时间戳
     "recommend":{integer},     // 推荐度，0到5星
     "rating":{integer},        // 评价汇总
     "rated":{integer},         // 评价次数
