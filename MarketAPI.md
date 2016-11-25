@@ -8,26 +8,56 @@
 ```ruby
 GET /apps @returns Response<App> @scope "market_apps"
 ```
-* 返回所有的VersionReleased不为空的（发布状态的）应用列表，不包括版本信息
+* App结构定义：
+```javascript
+{
+    "id":{guid},               // 无意义的唯一id
+    "name":{string},           // 应用名
+    "tags":{string},           // 标签，逗号分割，无空格
+    "description":{string},    // 描述
+    "icon":{url},              // 图标URL
+    "created":{long},          // 创建时间
+    "updated":{long},          // 上传时间
+    "currentVersion":{Version} // 当前发布版本
+}
+```
+* Version结构定义：
+```javascript
+{
+    "id":{guid},               // 无意义的唯一id
+    "version":{string},        // 版本号
+    "created":{long},          // 创建时间
+    "updated":{long},          // 上传时间
+    "released":{long},         // 发布时间，未发布版未空
+    "configuration":{string},  // 配置信息
+    "source":{url-safe base64 string}  // URL-SAFE的BASE-64编码的源代码
+}
+
+```
+* {url-safe base64 string}: 参考：[RFC4648](https://tools.ietf.org/html/rfc4648#section-5)
+* 所有时间类型为long，即[Unix时间戳](https://en.wikipedia.org/wiki/Unix_time)
+* 返回所有的发布状态的应用列表，不包括currentVersion信息
 
 # API 1.2 
 ```ruby
 GET /app/{id} @returns Response<App> @scope "market_download"
 ```
-* 返回id为{id}的应用详情，以及 VersionReleased 对应的应用版本信息。
+* 返回id为{id}的应用详情，以及发布版Version的信息。
 
 # API 1.3 
 ```ruby
 POST /app @returns Response<App> @scope "market_publish"
 ```
 * 上传一个应用，参数： 
- * name：{string}
- * tags：{string}
- * description：{string}
- * icon：{url-safe base64 string} 
- * version：{long}，对应前面提到的 VersionTimestamp
- * configuration：{string}
- * source：{url-safe base64 string} 
+| Parameter | Type  |  Description   | 
+|----------:|:------|:---------------|
+| name	  | string | 名称
+| tags	  | string | 可为空
+| description	  | string | 可为空
+| version	  | long   | UNIX时间戳
+| configuration	  | string | 可为空
+| icon	  | {url-safe base64 string}  | 可为空
+| source  | {url-safe base64 string}  | 源代码
 
 # API 1.4 
 ```ruby
