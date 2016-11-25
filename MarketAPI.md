@@ -1,6 +1,8 @@
 # 概述：
 * 请首先使用OAuth2协议获取access_token
 * 所有返回值格式参见[Response](InfoPlusAPI#data-types)定义
+* 传入参数必须使用URI Query或Form-Encoded Body的参数方式，具体可参考RFC6750的[section-2.2](https://tools.ietf.org/html/rfc6750#section-2.2)和[section-2.3](https://tools.ietf.org/html/rfc6750#section-2.3)
+
 
 # API 1.1 GET /apps，scope："market_apps"
 * 返回所有的VersionReleased不为空的（发布状态的）应用列表，不包括版本信息
