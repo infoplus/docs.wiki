@@ -24,6 +24,7 @@
     * [Anchor](#anchor)
     * [File](#file)
     * [Image](#image)
+    * [Picture](#picture)
     * [Help](#help)
     * [Button](#button)
     * [LinkButton](#linkbutton)
@@ -103,6 +104,7 @@ File       | 文件(JSON格式) |
 | [Anchor](#anchor) 		| 链接      	| 超链接，可以多种方式打开 |
 | [File](#file)   		| 文件      	| 文件上传 |
 | [Image](#image) 		| 图片显示   | 显示图片 |
+| [Picture](#picture) 		| 图片上传   | 图片上传 |
 | [Help](#help)  			| 帮助      	| 显示一个帮助图标，点上去出帮助提示 |
 | [Button](#button) 		| 按钮   | 显示一个按钮，点击后会触发后台fieldChange |
 | [LinkButton](#linkbutton) 			| 链接按钮      	| 显示一个链接，点击后会触发后台fieldChange |
@@ -129,6 +131,7 @@ File       | 文件(JSON格式) |
 [Anchor](#anchor) 			| *      | *      |       |         |        |         |      |          |      |          | *    |      |
 [File](#file)   			| *      |        |       |         |        |         |      |          |      |          |      | *    |
 [Image](#image) 			| *      | *      |       |         |        |         |      |          |      |          |      | *    |
+[Picture](#picture) 			| *      |        |       |         |        |         |      |          |      |          |      | *    |
 [Help](#help)  				| *      |        |       |         |        |         |      |          |      |          |      |      |
 [Button](#button)			| *      |        |       |         |        |         |      |          |      |          |      |      |
 [LinkButton](#linkbutton)	| *      |        |       |         |        |         |      |          |      |          |      |      |
@@ -322,6 +325,17 @@ File       | 文件(JSON格式) |
 备注：<br>
 1. 可以在初值里填写图片的url<br>
 2. 用文本框的长和宽控制图片尺寸
+
+#### Picture
+名称：图片上传控件<br>
+用途：上传图片<br>
+推荐使用infopath控件：文本框<br>
+支持的数据类型：string,File<br>
+备注：<br>
+1. 该控件和image的区别是可以上传<br>
+2. 用文本框的长和宽控制图片预览尺寸<br>
+3. 上传后的图片直接预览显示在表单上
+
 #### Help
 名称：帮助<br>
 用途：在表单上显示一个问号图标，用于显示提示帮助信息<br>
