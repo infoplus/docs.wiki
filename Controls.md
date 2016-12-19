@@ -123,7 +123,7 @@ File       | 文件(JSON格式) |
 [Check](#check) 			|        |        |       |         |        | *       |      |          |      |          |      |      |
 [CheckList](#checklist)		| *      |        |       |         |        |         |      |          |      |          |      |      |
 [Option](#option)      		| *      |        |       |         |        | *       |      |          |      |          |      |      |
-[OptionList](#optionlist)	|        |        |       |         |        |         |      |          |      |          | *    |      |
+[OptionList](#optionlist)	|        |        |       |         |        |         |      |          |      |          |      |      |
 [Select](#select) 			|        |        |       |         |        |         |      |          |      |          | *    |      |
 [Suggester](#suggester)		|        |        |       |         |        |         |      |          | *    | *        | *    |      |
 [Label](#label) 			| *      | *      | *     | *       | *      | *       | *    | *        | *    | *        | *    |      |
