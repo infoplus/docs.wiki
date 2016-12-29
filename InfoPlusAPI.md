@@ -29,7 +29,7 @@ InfoPlus official APIs for Workflow & InfoPlus Apps developers.
 * Process：流程的一个实例（instance），有唯一的流水号  
 * Task：一个具体的任务，可被一个或多个用户办理，一个task仅能被办理一次  
 * Enterprise: 一个企业（或租户），参见 <https://en.wikipedia.org/wiki/Multitenancy>
-* Triple (User, Dept, Post): 企业架构三要素（用户、院系、岗位）的三元组
+* Triple (User, Dept, Post): 企业实体（用户、院系、岗位）构成的一组三元关系
  * Triple作为权限信息，标记用户在企业中的位置（Position）  
  * Position表示三元组中，院系和部门的交点，支持通配符表示一行或一列  
  * Position的格式为: {dept}:{post}，例如：CS:Students, CS:*, *:Faculty   
