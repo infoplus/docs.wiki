@@ -11,19 +11,31 @@
 |INSTANCE_STARTED	|发起成功后 | 持久化流程流水号等信息;关联第三方数据实体
 |INSTANCE_COMPLETING	|流程即将结束时 | 此事件无效，原理上InfoPlus无法准确取得，请勿使用
 |INSTANCE_COMPLETED	|流程结束以后| 持久化表单数据
-|INSTANCE_KILLED	| 流程实例被终止以后 | 通知用户;处理第三方相关的业务逻辑
+|INSTANCE_KILLED	|流程被终止以后 | 通知用户;处理第三方相关的业务逻辑
+|INSTANCE_EXPIRING  |流程级超时 | 超时时自动办理、终止、延时
+|INSTANCE_EXPIRED   |流程超时后 | 做一些持久化的操作
+|INSTANCE_SAVING    |管理员修改 | 合法性检查
+|INSTANCE_SAVED     |管理员修改后 | 保持第三方数据一致性
+|INSTANCE_PRINTING  |管理员打印 | 打印时数据预处理
+|INSTANCE_EXPORTING |管理员导出 | 导出时数据预处理
+|INSTANCE_RENDERING |欢迎页渲染 | 渲染前数据预处理
+
 |STEP_EXPIRING	| 步骤/实例即将超时 | 干预超时行为：延期/忽略/终止
 |STEP_EXPIRED	| 步骤/实例已超时 | 通知用户;处理第三方相关的业务逻辑
 |STEP_RENDERING	| 页面即将渲染时 | 修改表单界面数据;追加代码表内容配合Select使用
 |STEP_RENDERED	| 页面渲染成功后 | 暂不支持
-|ACTION_CLICKING	| 动作点击以后/选步骤之前 | 验证表单数据 注：请在ACTION_DOING做相同验证
-|ACTION_SAVING	| 即将保存草稿 | 验证表单数据给出错误提示
-|ACTION_SAVED	| 存草稿成功后 | 无
-|ACTION_DOING	| 步骤即将办理时 | 验证表单数据给出错误提示;更新表单数据
-|ACTION_DONE	| 步骤办理成功以后 | 处理第三方相关的业务逻辑
-|FIELD_CHANGING	| 表单字段变化 | 引起界面其他字段联动。 注：需配合字段的Event掩码配置一起使用
-|FIELD_SUGGESTING | 外部代码表Suggest时 | 引起界面其他字段联动。 注：需配合字段的Event掩码一起使用
-|ECHO | 系统保留 | 无
+|STEP_PRINTING   | 用户打印 | 打印时数据预处理
+|STEP_EXPORTING  | 用户导出 | 导出时数据预处理
+|STEP_WITHDRAWING| 撤回时   | 撤回时效验
+
+|ACTION_CLICKING | 动作点击以后/选步骤之前 | 验证表单数据 注：请在ACTION_DOING做相同验证
+|ACTION_SAVING	 | 即将保存草稿 | 验证表单数据给出错误提示
+|ACTION_SAVED	 | 存草稿成功后 | 无
+|ACTION_DOING	 | 步骤即将办理时 | 验证表单数据给出错误提示;更新表单数据
+|ACTION_DONE	 | 步骤办理成功以后 | 处理第三方相关的业务逻辑
+|FIELD_CHANGING  | 表单字段变化 | 引起界面其他字段联动。 注：需配合字段的Event掩码配置一起使用
+|FIELD_SUGGESTING| 外部代码表Suggest时 | 引起界面其他字段联动。 注：需配合字段的Event掩码一起使用
+|ECHO            | 系统保留  | 无
 
 
 ## FieldChanging
