@@ -49,7 +49,7 @@
 ```
 
 # Controls
-* BaseComponent<br>
+* **BaseComponent**<br>
 　　描述：这是所有主题控件类的基类，所有主题类都从它继承<br>
 　　构造参数：{options}<br>
 　　接口：<br>
@@ -60,7 +60,7 @@
 　　5.show() 显示组件<br>
 　　6.hide() 隐藏组件<br>
 　　说明：所有主题类都应该从这个基类继承，根据需要覆写其中的接口方法。其中render方法最为重要，渲染的代码放在这里，这个方法返回组件的dom元素，这个dom会被调用者放到页面上，理论上如果没有额外需要注册的事件，那么组件只需要实现render接口即可，其它接口方法在基类中的都有实现，除非基类的实现不能满足主题类自己的需求，否则其它方法用基类的实现即可，如有特殊需求可以在自己的实现中覆写其余接口。
-* preview\Introduce<br>
+* preview\\**Introduce**<br>
 　　描述：预览发起页面流程介绍<br>
 　　构造参数:options<br>
 ```javascript
@@ -70,7 +70,7 @@
 
 ```
 
-* preview\Start<br>
+* preview\\**Start**<br>
 　　描述：预览发起页面发起流程按钮<br>
 　　构造参数:options<br>
 ```javascript
@@ -81,7 +81,7 @@
 
 ```
 　　
-* preview\Layout<br>
+* preview\\**Layout**<br>
 　　描述：预览发起页面布局<br>
 　　构造参数:options<br> 
 ```javascript
@@ -93,7 +93,7 @@
 ```
 　 
 
-* render\Dialog<br>
+* render\\**Dialog**<br>
 　　描述：弹出式对话框<br>
 　　构造参数: options<br>
 ```javascript
@@ -123,7 +123,7 @@
 ｝
 ```
 
-* render\Page<br>
+* render\\**Page**<br>
 　　描述：移动端弹出页面<br>
 　　构造参数: options<br>
 ```javascript
@@ -143,7 +143,7 @@
 　　}]
 }
  ```    
-* render\ActionButton<br>
+* render\\**ActionButton**<br>
 　　描述：动作按钮<br>
 　　构造参数: options<br>
 ```javascript
