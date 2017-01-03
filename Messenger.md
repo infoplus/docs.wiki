@@ -2,7 +2,6 @@
 * InfoPlus Messenger System: Event-Driven Integration
 
 
-
 # Events
 
 | EventType | When | 典型用例
@@ -19,7 +18,6 @@
 |INSTANCE_PRINTING  |管理员打印 | 打印时数据预处理
 |INSTANCE_EXPORTING |管理员导出 | 导出时数据预处理
 |INSTANCE_RENDERING |欢迎页渲染 | 渲染前数据预处理
-
 |STEP_EXPIRING	| 步骤/实例即将超时 | 干预超时行为：延期/忽略/终止
 |STEP_EXPIRED	| 步骤/实例已超时 | 通知用户;处理第三方相关的业务逻辑
 |STEP_RENDERING	| 页面即将渲染时 | 修改表单界面数据;追加代码表内容配合Select使用
@@ -27,7 +25,6 @@
 |STEP_PRINTING   | 用户打印 | 打印时数据预处理
 |STEP_EXPORTING  | 用户导出 | 导出时数据预处理
 |STEP_WITHDRAWING| 撤回时   | 撤回时效验
-
 |ACTION_CLICKING | 动作点击以后/选步骤之前 | 验证表单数据 注：请在ACTION_DOING做相同验证
 |ACTION_SAVING	 | 即将保存草稿 | 验证表单数据给出错误提示
 |ACTION_SAVED	 | 存草稿成功后 | 无
