@@ -155,4 +155,82 @@
 　　hide:{boolean}(false)   //是否隐藏
 　　onClick:{function}      //按按钮时候的回调函数
 }
- ```  
+ ```    
+* render\\**CommandMenu**<br>
+　　描述：命令栏菜单<br>
+　　构造参数: options 无<br>
+　　注意CommandMenu类需要额外实现addMenuItem方法<br><br>
+* render\\**NavMenu**<br>
+　　描述：导航菜单<br>
+　　构造参数: options
+```javascript
+{
+　　onSaveClick{function}        //按保存时候的回调函数
+　　onPrintClick{function}       //按打印时候的回调函数
+　　onDownloadClick{function}    //按下载时候的回调函数
+　　onHistoryClick{function}     //按历史时候的回调函数
+　　onHelpClick:{function}       //按帮助时候的回调函数
+}
+ ``` 
+　　注意NavMenu类需要额外实现disableUnusedMenuItem方法<br>
+* render\\**TitleIcon**<br>
+　　描述：标题栏图标<br>
+　　构造参数: options
+```javascript
+{
+　　id:{string}              //id
+　　back:{boolean}           //是否显示退回图标
+　　onClick:{function}       //按图标时候的回调函数
+}
+ ``` 
+* render\\**TitleContent**<br>
+　　描述：标题栏内容<br>
+　　构造参数: options
+```javascript
+{
+　　title{string}               //标题(参数会给出缺省标题，如果需要定制标题，请根据step和workflowName自行定制)
+　　step:{step}                 //步骤
+　　workflowName{string}        //流程名称
+}
+ ``` 
+* render\\**TitleDescription**<br>
+　　描述：标题栏右侧的描述信息<br>
+　　构造参数: options
+```javascript
+{
+　　full:{string}           //详细描述
+　　compact:{string}        //缩略描述
+}
+ ``` 
+* render\\**ToolButton**<br>
+　　描述：工具按钮<br>
+　　构造参数: options
+```javascript
+{
+　　id:{string}                 //id
+　　iconName{string}            //图标名称
+　　href{string}                //链接
+　　target{string}              //链接target
+　　hide:{boolean}              //是否隐藏
+　　disabled{boolean}           //是否disable
+　　tip{string}                 //提示(html)
+　　scrollTip{ScrollTip}        //滚动tip对象
+　　helper{
+　　　　message{string}         //帮助信息(html)
+　　　　class{string}           //信息内容css类
+　　　　doAfterAction{boolean}  //是否立即执行
+　　　　doText{string}          //执行文字
+　　}
+　　onClick:{function}          //按按钮时候的回调函数
+}
+ ``` 
+* render\\**ScrollTip**<br>
+　　描述：工具栏的滚动提示(当滚动到表单最下方时候出现)<br>
+　　构造参数: options
+```javascript
+{
+　　toolbarId:{string}          //工具栏id
+　　text:{string}               //提示文字
+　　left:{boolean}              //是否在工具栏左侧,非左即右
+}
+ ``` 
