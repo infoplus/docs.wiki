@@ -511,6 +511,7 @@ d）3为完整的第一步Task数据结构的JSON
 ```
   
 * type可选值包括：[user|dept|post]，但目前仅支持post  
+* 返回的post格式中会包含一个apps列表，即使用到该岗位的所有应用。
 * 注意目前idc参数，只能使用code，对于全局应用，需要通过 code@domain，或者额外的domain参数来指定租户   
 
 
