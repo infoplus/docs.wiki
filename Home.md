@@ -4,7 +4,7 @@ Welcome to the InfoPlus Documentation! This wiki provides documentation for:
 * Workflow Admins
 * InfoPlus App Developers  
 
-This wiki is still in draft. Topics are abstracted below and under construction
+This is a live wiki. Topics that abstracted below are under construction
 
 # Workflow Developers
 * Get started with InfoPlus IDE(R)  
@@ -42,4 +42,4 @@ This wiki is still in draft. Topics are abstracted below and under construction
 * Open sources: InfoPlus [.NET SDK](https://github.com/infoplus/sdk_net) [Java SDK](https://maven.dev.sjtu.edu.cn/#nexus-search;quick~com.quantangle)
 * Write your own [SDK](InfoPlusSDK) 
 * Submit to [InfoPlus Engine Issues](https://github.com/infoplus/engine/issues) 
-* Coming soon
+* Contribute to this wiki? contact [https://github.com/marstone/ me]
