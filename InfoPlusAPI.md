@@ -1,25 +1,25 @@
 # Table of Contents
 1. [Glossary](#glossary)
- 1. [General](#general)
- 2. [OAuth2](#oauth2)
- 3. [Apps](#apps)
-2. [InfoPlus APIs](#infoplus-apis)
- 1. [User API](#1x-user-api)  
- 2. [Task API](#2x-task-api)  
- 3. [Task Execution API](#3x-task-execution-api) 
- 4. [Admin API](#4x-admin-api)   
- 5. [Triple API](#5x-triple-api)   
- 6. [Triple Grant API](#6x-triple-grant-api)   
- 7. [Access Grant API](#7x-access-grant-api)   
- 8. [Stats API](#8x-stats-api)   
+  1. [General](#general)
+  2. [OAuth2](#oauth2)
+  3. [Apps](#apps)
+2. [InfoPlus APIs](#infoplus-apis) 
+  1. [User API](#1x-user-api)  
+  2. [Task API](#2x-task-api)  
+  3. [Task Execution API](#3x-task-execution-api) 
+  4. [Admin API](#4x-admin-api)   
+  5. [Triple API](#5x-triple-api)   
+  6. [Triple Grant API](#6x-triple-grant-api)   
+  7. [Access Grant API](#7x-access-grant-api)   
+  8. [Stats API](#8x-stats-api)   
 3. [InfoPlus Push API](#push-api-long-polling)   
 4. [InfoPlus Messenger API](#messenger-api)   
 5. [Platform APIs](#platform-apis)
- 1. [Enterprise API](#enterprise-api)   
- 2. [Notification API](#notification-api)   
- 3. [File API](#file-api)   
- 4. [Task Integration API](#task-integration-api)   
- 5. [Export API](#export-api)   
+  1. [Enterprise API](#enterprise-api)   
+  2. [Notification API](#notification-api)   
+  3. [File API](#file-api)   
+  4. [Task Integration API](#task-integration-api)   
+  5. [Export API](#export-api)   
 
 # Glossary
 InfoPlus official APIs for Workflow & InfoPlus Apps developers.
@@ -30,15 +30,15 @@ InfoPlus official APIs for Workflow & InfoPlus Apps developers.
 * Task：一个具体的任务，可被一个或多个用户办理，一个task仅能被办理一次  
 * Enterprise: 一个企业（或租户），参见 <https://en.wikipedia.org/wiki/Multitenancy>
 * Triple (User, Dept, Post): 企业实体（用户、院系、岗位）构成的一组三元关系
- * Triple作为权限信息，标记用户在企业中的位置（Position）  
- * Position表示三元组中，院系和部门的交点，支持通配符表示一行或一列  
- * Position的格式为: {dept}:{post}，例如：CS:Students, CS:*, *:Faculty   
+  * Triple作为权限信息，标记用户在企业中的位置（Position）  
+  * Position表示三元组中，院系和部门的交点，支持通配符表示一行或一列  
+  * Position的格式为: {dept}:{post}，例如：CS:Students, CS:*, *:Faculty   
 
 ## OAuth2
 
 * 相对于平台的访问地址是： 
- * /infoplus/oauth2/authorize ：认证地址
- * /infoplus/oauth2/token ：Token地址
+  * /infoplus/oauth2/authorize ：认证地址
+  * /infoplus/oauth2/token ：Token地址
 * 如无特殊说明，InfoPlus的API均使用[OAuth2](http://oauth.net/2/)协议保护  
 * 调用API必须拥有一个合法的App身份（appId + secret），可在IDE中查询到  
 * OAuth2支持4种授权方式（如下），InfoPlus仅支持第1，2，4种   
@@ -73,8 +73,8 @@ InfoPlus当前API版本是v2，但部分v1的API依然支持。如无特殊说�
 InfoPlus API同时提供两个语法上完全一致的版本：  
 v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流程数据是beta数据  
 其访问地址分别是（后面所有API介绍均不含此部分路径）：  
- * /infoplus/apis/v2/
- * /infoplus/apis/v2d/
+  * /infoplus/apis/v2/
+  * /infoplus/apis/v2d/
 
 
 ## Invocation
@@ -105,9 +105,9 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 ```
 
 * 一些通用说明：
- * 所有对象id使用GUID, 但一些外部数据结构可能拥有自己主键类型  
- * 所有对象的通用属性，除id外还有name、uri、tags、description，但均可为空  
- * 所有时间类型使用long型，即[Unix时间戳](https://en.wikipedia.org/wiki/Unix_time)：到UTC 1970年1月1日的秒数  
+  * 所有对象id使用GUID, 但一些外部数据结构可能拥有自己主键类型  
+  * 所有对象的通用属性，除id外还有name、uri、tags、description，但均可为空  
+  * 所有时间类型使用long型，即[Unix时间戳](https://en.wikipedia.org/wiki/Unix_time)：到UTC 1970年1月1日的秒数  
 
 * Response&lt;T&gt;
 所有接口
@@ -139,8 +139,8 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 | 1.7(7.1s)| GET    | /me/accesses  | access       |user| 获取用户权限
 
 * 注意：形如1.1(s)格式的Id表示此API可同时支持user和sys两种token，但事实上有两点不同：  
- * /me/profile仅支持user类型的token，相应的sys版的接口需要换成 /user/{userId}/profile  
- * sys版本的scope需要前缀sys_，本例中应该申请 sys_profile   
+  * /me/profile仅支持user类型的token，相应的sys版的接口需要换成 /user/{userId}/profile  
+  * sys版本的scope需要前缀sys_，本例中应该申请 sys_profile   
 
 ```ruby
 [1.1] GET "/me/profile" @returns Response<Profile>  
@@ -416,9 +416,9 @@ d）3为完整的第一步Task数据结构的JSON
 [3.5] GET "/thing/{code}/tasks" @returns Response<Task>
 ```
 * 按照物品代码查询物品相关的任务。返回值中会包含三种类型的任务：
- 1. 等待当前用户收取该物品的任务：可待收  
- 2. 等待其他用户收取该物品的任务：可代收  
- 3. 当前用户曾收取过该物品的任务：可查看  
+  1. 等待当前用户收取该物品的任务：可待收  
+  2. 等待其他用户收取该物品的任务：可代收  
+  3. 当前用户曾收取过该物品的任务：可查看  
 
 
 ## 4.x Admin API  
