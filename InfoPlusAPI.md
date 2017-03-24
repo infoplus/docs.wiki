@@ -501,7 +501,7 @@ d）3为完整的第一步Task数据结构的JSON
 
 | Id         | Method | EndPoint   |  Scope   | Token  | Description    |
 |:-----------|:-------|:-----------|:---------|:-------|:---------------|
-｜5.1s      | GET   | /enterprises      | sys_enterprise      | sys   | 获取所有企业列表，仅支持 Global 类型的应用
+| 5.1s      | GET   | /enterprises      | sys_enterprise      | sys   | 获取所有企业列表，仅支持 Global 类型的应用
 | 5.2s      | POST  | /enterprise/{id}  | sys_enterprise_edit | sys   | 待定，尚不支持
 | 5.3s      | GET   | /enterprise/{type}/{id}    | sys_triple | sys   | 查询（用户/岗位/院系）详情
 | 5.4s      | PUT   | /enterprise/{type}      | sys_triple_edit     | sys   | 新增（用户/岗位/院系）
