@@ -497,13 +497,17 @@ d）3为完整的第一步Task数据结构的JSON
 
 
 ## 5.x Triple API  
-* 查询、操纵企业内的三元组（用户、岗位、院系）
-* 文档尚待完善  
-
+* 查询、操纵企业内的三元组实体（用户、岗位、院系）
 
 | Id         | Method | EndPoint   |  Scope   | Token  | Description    |
 |:-----------|:-------|:-----------|:---------|:-------|:---------------|
-| 5.3s      | GET   | /enterprise/{type}/{idc}  | sys_triple | sys   | get user(include occupies)/dept/post info
+｜5.1s      | GET   | /enterprises      | sys_enterprise      | sys   | 获取所有企业列表，仅支持 Global 类型的应用
+| 5.2s      | POST  | /enterprise/{id}  | sys_enterprise_edit | sys   | 待定，尚不支持
+| 5.3s      | GET   | /enterprise/{type}/{id}    | sys_triple | sys   | 查询（用户/岗位/院系）详情
+| 5.4s      | PUT   | /enterprise/{type}      | sys_triple_edit     | sys   | 新增（用户/岗位/院系）
+| 5.5s      | POST  | /enterprise/{type}/{id} | sys_triple_edit     | sys   | 修改（用户/岗位/院系）
+| 5.6s      | DEL   | /enterprise/{type}/{id} | sys_triple_edit     | sys   | 删除（用户/岗位/院系）
+| 5.7s      | GET   | /enterprise/{type}s     | sys_triple          | sys   | 查询列表（用户/岗位/院系）
 
 
 ```ruby
@@ -516,8 +520,8 @@ d）3为完整的第一步Task数据结构的JSON
 
 
 ## 6.x Triple Grant API  
+* 与Triple API的区别是：Triple API是三元组实体的接口，本节是三元组关系的接口。
 * 获取用户[Position](#general)信息；指定Position，并对其下的用户进行增删改   
-* 文档尚待完善  
 
 | Id         | Method | EndPoint   |  Scope   | Token  | Description    |
 |:-----------|:-------|:-----------|:---------|:-------|:---------------|
