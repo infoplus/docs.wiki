@@ -12,6 +12,7 @@
     6. [Triple Grant API](#6x-triple-grant-api)   
     7. [Access Grant API](#7x-access-grant-api)   
     8. [Stats API](#8x-stats-api)   
+    9. [Tenant API](#8x-tenant-api)   
 3. [InfoPlus Push API](#push-api-long-polling)   
 4. [InfoPlus Messenger API](#messenger-api)   
 5. [Platform APIs](#platform-apis)
@@ -207,7 +208,8 @@ Task API 提供工作流、任务相关的查询接口
 | 2.7    | GET    | /me/processes/unrated   | process |u/s | 获取用户待评价
 | 2.8    | GET    | /process/{id}           | process |u/s | 获取指定流程的详情
 | 2.9    | GET    | /process/{id}/data      | process |u/s | 获取指定流程的数据
-| 2.10    | GET    | /process/{id}/data/{format} | process |u/s | 导出指定流程的数据到Word/PDF
+| 2.10   | GET    | /process/{id}/data/{format} | process |u/s | 导出指定流程的数据到Word/PDF
+| 2.11   | POST   | /process/{id}/data      | process_edit |u/s | 修改指定流程的数据
 
 简而言之，任务部分的数据结构，分三个层次：  
 * App：一个工作流应用。  
@@ -498,16 +500,16 @@ d）3为完整的第一步Task数据结构的JSON
 
 ## 5.x Triple API  
 * 查询、操纵企业内的三元组实体（用户、岗位、院系）
+* 2017年3月29日修改1：将 enterprise/{type} 修改为 triple/{type}，并保持一段时期兼容
+* 2017年3月29日修改2：移除原5.1/5.2，重新编排序号
 
 | Id         | Method | EndPoint   |  Scope   | Token  | Description    |
 |:-----------|:-------|:-----------|:---------|:-------|:---------------|
-| 5.1s      | GET   | /enterprises      | sys_enterprise      | sys   | 获取所有企业列表，仅支持 Global 类型的应用
-| 5.2s      | POST  | /enterprise/{id}  | sys_enterprise_edit | sys   | 待定，尚不支持
-| 5.3s      | GET   | /enterprise/{type}/{id}    | sys_triple | sys   | 查询（用户/岗位/院系）详情
-| 5.4s      | PUT   | /enterprise/{type}      | sys_triple_edit     | sys   | 新增（用户/岗位/院系）
-| 5.5s      | POST  | /enterprise/{type}/{id} | sys_triple_edit     | sys   | 修改（用户/岗位/院系）
-| 5.6s      | DEL   | /enterprise/{type}/{id} | sys_triple_edit     | sys   | 删除（用户/岗位/院系）
-| 5.7s      | GET   | /enterprise/{type}s     | sys_triple          | sys   | 查询列表（用户/岗位/院系）
+| 5.1s      | GET   | /triple/{type}/{id}    | sys_triple | sys   | 查询（用户/岗位/院系）详情
+| 5.2s      | PUT   | /triple/{type}      | sys_triple_edit     | sys   | 新增（用户/岗位/院系）
+| 5.3s      | POST  | /triple/{type}/{id} | sys_triple_edit     | sys   | 修改（用户/岗位/院系）
+| 5.4s      | DEL   | /triple/{type}/{id} | sys_triple_edit     | sys   | 删除（用户/岗位/院系）
+| 5.5s      | GET   | /triple/{type}s     | sys_triple          | sys   | 查询列表（用户/岗位/院系）
 
 
 ```ruby
@@ -647,6 +649,17 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 [8.4] GET "/stats/app/{id}/tasks/todo" @returns Response<Timestamp, Integer>  
 ```
 * 参数同8.3, cycle
+
+## 9.x Tenant API  
+* 查询企业内（租户）的设置或实体（membership|tag）
+
+| Id         | Method | EndPoint   |  Scope   | Token  | Description    |
+|:-----------|:-------|:-----------|:---------|:-------|:---------------|
+| 9.1s      | GET   | /enterprise/{type}/{id}    | sys_enterprise | sys   | 查询（membership）详情
+| 9.5s      | GET   | /enterprise/{type}s     | sys_enterprise  | sys   | 查询列表（tag）
+
+* membership的{id}可以为UUID或者provider，比如 wechat_enterprise，大小写不敏感。  
+
 
 * 
 # InfoPlus Push API (Long polling)
