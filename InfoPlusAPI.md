@@ -12,7 +12,7 @@
     6. [Triple Grant API](#6x-triple-grant-api)   
     7. [Access Grant API](#7x-access-grant-api)   
     8. [Stats API](#8x-stats-api)   
-    9. [Tenant API](#8x-tenant-api)   
+    9. [Tenant API](#9x-tenant-api)   
 3. [InfoPlus Push API](#push-api-long-polling)   
 4. [InfoPlus Messenger API](#messenger-api)   
 5. [Platform APIs](#platform-apis)
