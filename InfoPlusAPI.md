@@ -150,7 +150,7 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 * 获取用户信息，包括用户所在企业的信息和用户偏好
     
 ```javascript
-// Type: {profile} 
+// TYPE {profile} 
 {
     "id":{guid},                    // 无意义的唯一id
     "name":{string},                // 实名
@@ -215,7 +215,7 @@ Task API 提供工作流、任务相关的查询接口
 简而言之，任务部分的数据结构，分三个层次：  
 * App：一个工作流应用。  
 ```javascript
-// Type: {app} 
+// TYPE {app} 
 {
     "id":{guid},               // 无意义的唯一id
     "name":{string},           // 实名
@@ -239,7 +239,7 @@ Task API 提供工作流、任务相关的查询接口
 ```
 * Process：工作流应用的实例。一个App可以被发起多个Process
 ```javascript
-// Type: {process} 
+// TYPE {process} 
 {
     "id":{guid},                // 流程的guid
     "name":{string},            // 流程名称
@@ -255,6 +255,7 @@ Task API 提供工作流、任务相关的查询接口
     "review":{string},          // 评价内容
     "pendingTasks":{string},    // 当前的待办
     "tasks":[{task}]            // 任务列表，仅当GET /process/{id} 时有效
+    // TYPE {milestone}
     "milestone":{               // 本流程经到达的最后一个里程碑
         "name": {string},       // 里程碑描述
         "percent": {int},       // 里程碑百分比，0-100
@@ -285,7 +286,7 @@ Task API 提供工作流、任务相关的查询接口
     "process":{process},          // 所属流程实例
     "assignUser":{profile},       // 指派给的用户，可能为空，表示未指定具体用户
     "actionUser":{profile},       // 办理用户，仅对doing|done有效
-    "actualUser":{profile},       // 实际操作的用户，"被委托人"
+    "actualUser":{profile},       // 实际操作的用户，"被委托人"，2017/04/01新增
     "assignTime":{long},          // 指派时间
     "actionTime":{long},          // 办理时间
     "actionName":{string},        // 办理时选择的步骤名称
@@ -541,16 +542,20 @@ d）3为完整的第一步Task数据结构的JSON
 * Position：表示部门、岗位矩阵上的某些点、行或列，参见[Position](#general)。 
   
 ```javascript
+// TYPE {position}
 {
+    // TYPE {dept}
     "dept":{                      // 部门(dept)对象
         "code":{string},          // 部门代码，可能为通配符(*)
         "name":{string},          // 部门名称
         "parent":{string},        // 父部门代码，可以为空
         "independent":{boolean}   // 是否独立部门，详见
     },
+    // TYPE {post}
     "post":{                      // 岗位(post)对象
         "code":{string},          // 岗位代码，可能为通配符(*)
         "name":{string},          // 岗位名称
+        "tags":{string},          // 岗位分类，尚未支持
         "formal":{boolean}        // 是否是身份岗
     }
 }
@@ -569,6 +574,7 @@ d）3为完整的第一步Task数据结构的JSON
 
 * Access：表示对某种对象的访问权限    
 ```javascript
+// TYPE {access}
 {
     "scope":{guid},             // 对象类型，参见后续解释
     "permission":{string},      // 权限字，可选：[RWX]
