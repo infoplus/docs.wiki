@@ -150,6 +150,7 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 * 获取用户信息，包括用户所在企业的信息和用户偏好
     
 ```javascript
+// Type: {profile} 
 {
     "id":{guid},                    // 无意义的唯一id
     "name":{string},                // 实名
@@ -214,6 +215,7 @@ Task API 提供工作流、任务相关的查询接口
 简而言之，任务部分的数据结构，分三个层次：  
 * App：一个工作流应用。  
 ```javascript
+// Type: {app} 
 {
     "id":{guid},               // 无意义的唯一id
     "name":{string},           // 实名
@@ -237,6 +239,7 @@ Task API 提供工作流、任务相关的查询接口
 ```
 * Process：工作流应用的实例。一个App可以被发起多个Process
 ```javascript
+// Type: {process} 
 {
     "id":{guid},                // 流程的guid
     "name":{string},            // 流程名称
@@ -251,7 +254,7 @@ Task API 提供工作流、任务相关的查询接口
     "rating":{int},             // 评价星级，1-5
     "review":{string},          // 评价内容
     "pendingTasks":{string},    // 当前的待办
-    "tasks":[{infoplus.task}]   // 任务列表，仅当GET /process/{id} 时有效
+    "tasks":[{task}]            // 任务列表，仅当GET /process/{id} 时有效
     "milestone":{               // 本流程经到达的最后一个里程碑
         "name": {string},       // 里程碑描述
         "percent": {int},       // 里程碑百分比，0-100
@@ -273,24 +276,26 @@ Task API 提供工作流、任务相关的查询接口
 * Task：需要用户办理的任务。不存在并发的Process最多只有一个当前任务；并发后可有多个。
 
 ```javascript
+// Type: {task} 
 {
     "id":{guid},
-    "name":{string},                 // 当前任务名，如："待审核"、"申请单填写"
-    "uri":{string},                  // 展示表单所需的url
-    "description":{string},          // 摘要
-    "process":{infoplus.process},    // 所属实例
-    "assignUser":{canvas.profile},   // 指派给的用户，可能为空，表示未指定具体用户
-    "assignTime":{long},             // 指派时间
-    "actionUser":{canvas.profile},   // 实际完成的用户，仅对doing|done有效
-    "actionTime":{long},             // 完成时间
-    "actionName":{string},           // 办理时选择的步骤名称
-    "expireTime":{long},             // 超时时间
-    "remark":{string},               // 办理用户填写的备注信息
-    "status":{int},                  // 状态：1.待做，2.已做，3.草稿 
-    "thing": {                       // 任务物品
-        "id":{uuid},                 // 物品Id
-        "code":{string},             // 物品条形码
-        "name":{string}              // 物品名称
+    "name":{string},              // 当前任务名，如："待审核"、"申请单填写"
+    "uri":{string},               // 展示表单所需的url
+    "description":{string},       // 摘要
+    "process":{process},          // 所属流程实例
+    "assignUser":{profile},       // 指派给的用户，可能为空，表示未指定具体用户
+    "actionUser":{profile},       // 办理用户，仅对doing|done有效
+    "actualUser":{profile},       // 实际操作的用户，"被委托人"
+    "assignTime":{long},          // 指派时间
+    "actionTime":{long},          // 办理时间
+    "actionName":{string},        // 办理时选择的步骤名称
+    "expireTime":{long},          // 超时时间
+    "remark":{string},            // 办理用户填写的备注信息
+    "status":{int},               // 状态：1.待做，2.已做 
+    "thing": {                    // 任务物品
+        "id":{uuid},              // 物品Id
+        "code":{string},          // 物品条形码
+        "name":{string}           // 物品名称
     }
     "actions":[{                     // 可一键办理的步骤
          "id":{integer},             // actionId
@@ -299,7 +304,7 @@ Task API 提供工作流、任务相关的查询接口
          "remarkRequired":{boolean}, // 是否备注必填
     }],
     "permission": {
-        "print":{boolean}            // 该步骤是否支持打印
+        "print":{boolean}         // 该步骤是否支持打印
     }
 }
 ```
