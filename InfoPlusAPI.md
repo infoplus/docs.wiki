@@ -107,7 +107,8 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 
 * 一些通用说明：
   * 所有对象id使用GUID, 但一些外部数据结构可能拥有自己主键类型  
-  * 所有对象的通用属性，除id外还有name、uri、tags、description，但均可为空  
+  * 所有对象的通用属性，除id外还有name、code、uri、tags、description，但均可为空 
+  * 如无特殊说明，当API返回的某对象为"引用对象"时（比如查询process列表返回的process.app对象），只返回通用属性部分。如有需要请进一步使用其他API获得，暂不提供[fields](https://developers.google.com/drive/v3/web/performance)级别的支持。
   * 所有时间类型使用long型，即[Unix时间戳](https://en.wikipedia.org/wiki/Unix_time)：到UTC 1970年1月1日的秒数  
 
 * Response&lt;T&gt;
