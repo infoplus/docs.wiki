@@ -13,6 +13,7 @@
     7. [Access Grant API](#7x-access-grant-api)   
     8. [Stats API](#8x-stats-api)   
     9. [Tenant API](#9x-tenant-api)   
+    10. [Entrust API](#10x-entrust-api)   
 3. [InfoPlus Push API](#push-api-long-polling)   
 4. [InfoPlus Messenger API](#messenger-api)   
 5. [Platform APIs](#platform-apis)
@@ -673,7 +674,31 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 * membership的{id}可以为UUID或者provider，比如 wechat_enterprise，大小写不敏感。  
 
 
-* 
+## 10.x Entrust API  
+* 查询、设置委托
+
+| Id         | Method | EndPoint   |  Scope   | Token  | Description    |
+|:-----------|:-------|:-----------|:---------|:-------|:---------------|
+| 10.1(s)      | GET   | /user/{id}/{relationship}    | entrust | u/s   | 查询用户的委托人、被委托人列表
+| 10.2(s)      | PUT   | /user/{id}/{relationship}/{other}   | entrust_edit  | u/s   | 增加委托
+| 10.3(s)      | DEL   | /user/{id}/{relationship}/{other}   | entrust_edit  | u/s   | 删除委托
+
+* {relationship}格式：[entrusters|entrustees]，分别表示委托人、被委托人。
+
+```ruby
+/* 增加一个委托关系 */
+[10.2] PUT "/user/{id}/{relationship}/{other}" @returns Response<Entrust>  
+```
+* 参数   
+
+| Parameter | Type  |  Description   |  
+|----------:|:------|:---------------| 
+|app        |string | 委托的应用。委托仅支持办理，不支持发起。|
+|start      |long   | 时间区间：委托生效的Unix时间戳 |
+|finish     |long   | 时间区间：委托失效的Unix时间戳 |
+
+
+
 # InfoPlus Push API (Long polling)
 * 文档尚待完善
 ## Sub  
