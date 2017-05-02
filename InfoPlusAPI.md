@@ -672,7 +672,19 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 | 9.5s      | GET   | /enterprise/{type}s     | sys_enterprise  | sys   | 查询列表（tag）
 
 * membership的{id}可以为UUID或者provider，比如 wechat_enterprise，大小写不敏感。  
+* Tag数据结构：
 
+```javascript
+// TYPE {profile} 
+{
+    "id":{guid},                    // 无意义的唯一id
+    "name":{string},                // Tag名称，租户内唯一
+    "description":{string},         // 描述
+    "index":{int},                  // 排序号
+    "palette":{string},             // 调色板，格式 #rrbbgg
+    "visible":{boolean}             // 可见性
+}
+```
 
 ## 10.x Entrust API  
 * 查询、设置委托
