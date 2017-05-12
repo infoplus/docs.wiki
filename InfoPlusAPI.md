@@ -435,7 +435,7 @@ d）3为完整的第一步Task数据结构的JSON
 
 | Id         | Method | EndPoint   |  Scope   | Token  | Description    |
 |:-----------|:-------|:-----------|:---------|:-------|:---------------|
-| 4.1 | GET   | /app/{idc}             | sys_app       |sys| 获取app版本级配置详情
+| 4.1 | GET   | /app/{idc}             | sys_app       |sys| 获取app的meta信息（如字段等）
 | 4.2 | POST  | /app/{idc}             | sys_app_edit  |sys| 保留
 | 4.3 | GET   | /me/apps/{access}      | app           |u/s| 按权限获取当前用户的应用列表
 | 4.4 | GET   | /me/processes/{access} | process       |u/s| 按权限获取当前用户的实例列表
@@ -450,10 +450,11 @@ d）3为完整的第一步Task数据结构的JSON
 * idc 表示id或code均可
 
 ```ruby
-[4.1] GET "/me/app/{idc}" @returns Response<App>   
+[4.1] GET "/app/{idc}" @returns Response<App>   
 ```
 * Version对象：表示一个工作流版本的所有配置，定义如下：
 ```javascript
+// TYPE {version} 
 {
     "id":{string},
     "name":{string},
