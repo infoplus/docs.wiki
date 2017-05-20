@@ -496,16 +496,18 @@ d）3为完整的第一步Task数据结构的JSON
 |rating     |int    | 评价星等，0-5 
 |remark     |string | 评价内容、挂起理由、办理备注
 |userId     |string | 仅当[token类型为User](#oauth2)时给出作为操作人，并需保障该用户有权限
-|stepCode   |string | 仅用于submit动作。指定要办理的任务所在步骤代码
+|stepCode   |string | 仅用于submit动作。指定要办理的任务所在步骤代码(*)
 |actionCode |string | 仅用于submit动作。指定要办理的任务的动作代码
-|nextSteps  |string | 仅用于submit动作。可选。逗号分割的后续步骤代码列表
-|nextUsers  |string | 仅用于submit动作。可选。逗号分割的后续步骤执行人id  
+|nextSteps  |string | 仅用于submit动作。可选。逗号分割的后续步骤代码列表(*)
+|nextUsers  |string | 仅用于submit动作。可选。逗号分割的后续步骤执行人id   
+|splitPath  |string | 仅用于submit动作。可选。动态并行的路径序号(*) 
+|thing  |string | 仅用于submit动作。可选。待收物品编码  
 
 * 根据stepCode可定位到的待办任务必须唯一，即不支持并行结构内的某步骤存在多于一个待办任务  
 * nextSteps/nextUsers共同指定后续步骤(s)的可办理用户，必须同时给出或同时不给出  
+* splitPath：对于重复节嵌套情况，按第x节（0下标）中的第y节并行，应该出路径为："x/y"  
 
 [4.11] GET "/app/{idc}/ratings" @returns Response<Process>  
-
 
 ## 5.x Triple API  
 * 查询、操纵企业内的三元组实体（用户、岗位、院系）
