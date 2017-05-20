@@ -324,6 +324,12 @@ Task API 提供工作流、任务相关的查询接口
 * 获取当前用户可管理/查看的待办任务
 * 不支持分页
 
+| Parameter | Type  |  Description   | 
+|----------:|:------|:---------------|
+| sep	  | boolean | 是否自己发起的，为空表示全部   
+| thing	  | boolean | 是否是物品待收，为空表示全部   
+| entrust | boolean | 是否是委托待办，为空表示false   
+
 ```ruby
 [2.4] GET "/me/processes/doing" @returns Response<Process>  
 [2.5] GET "/me/processes/done" @returns Response<Process>  
