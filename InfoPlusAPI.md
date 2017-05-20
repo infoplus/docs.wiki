@@ -530,7 +530,7 @@ d）3为完整的第一步Task数据结构的JSON
 
 
 ```ruby
-[5.3] GET "/enterprise/{type}/{idc}" @returns Response<{type}>  
+[5.3] GET "/triple/{type}/{idc}" @returns Response<{type}>  
 ```
   
 * type可选值包括：[user|dept|post]，但目前仅支持post  
