@@ -679,6 +679,8 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 |:-----------|:-------|:-----------|:---------|:-------|:---------------|
 | 9.1s      | GET   | /enterprise/{type}/{id}    | sys_enterprise | sys   | 查询（membership）详情
 | 9.5s      | GET   | /enterprise/{type}s     | sys_enterprise  | sys   | 查询列表（tag）
+| 9.6s      | CRUD  | /code/{cid}/item/{iid}  | sys_code        | sys   | code items
+
 
 * membership的{id}可以为UUID或者provider，比如 wechat_enterprise，大小写不敏感。  
 * Tag数据结构：
