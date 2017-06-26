@@ -530,7 +530,7 @@ d）3为完整的第一步Task数据结构的JSON
 
 
 ```php
-[5.3] GET "/triple/{type}/{idc}" @returns Response<{type}>  
+[5.1] GET "/triple/{type}/{idc}" @returns Response<{type}>  
 ```
   
 * type可选值包括：[user|dept|post]，但目前仅支持post  
@@ -538,6 +538,11 @@ d）3为完整的第一步Task数据结构的JSON
 * 注意目前idc参数，只能使用code，对于全局应用，需要通过 code@domain，或者额外的domain参数来指定租户   
 
 
+```php
+[5.3] POST "/triple/{type}/{idc}" @returns Response<{type}>  
+```
+
+* 目前（20170626）参数仅支持tags，type仅支持post/dept，即，给院系或岗位打标签。
 
 ```php
 [5.5] GET "/triple/{type}s" @returns Response<{type}>  
@@ -576,14 +581,16 @@ d）3为完整的第一步Task数据结构的JSON
         "code":{string},          // 部门代码，可能为通配符(*)
         "name":{string},          // 部门名称
         "parent":{string},        // 父部门代码，可以为空
-        "independent":{boolean}   // 是否独立部门，详见
+        "independent":{boolean},  // 是否独立部门，详见
+        "tags":{string}           // 标签
     },
     // TYPE {post}
     "post":{                      // 岗位(post)对象
         "code":{string},          // 岗位代码，可能为通配符(*)
         "name":{string},          // 岗位名称
         "tags":{string},          // 岗位分类，尚未支持
-        "formal":{boolean}        // 是否是身份岗
+        "formal":{boolean},       // 是否是身份岗
+        "tags":{string}           // 标签
     }
 }
 ```
