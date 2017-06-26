@@ -145,7 +145,7 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
   * /me/profile仅支持user类型的token，相应的sys版的接口需要换成 /user/{userId}/profile  
   * sys版本的scope需要前缀sys_，本例中应该申请 sys_profile   
 
-```ruby
+```php
 [1.1] GET "/me/profile" @returns Response<Profile>  
 ```
 * sys版为 GET /user/{id}/profiles，后面类似接口不再赘述   
@@ -173,7 +173,7 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 }
 ```
 
-```ruby
+```php
 [1.3] GET "/me/preference/{key}" @returns Response<Profile>  
 [1.4] GET "/me/preference/{key}/{value}" @returns Response<Profile>  
 [1.5] GET "/me/preference/{key}/{value}" @returns Response<Profile>  
@@ -191,7 +191,7 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 * value 即集合中元素，1.4和1.5分别用于在集合中增加、删除一个元素
 
 
-```ruby
+```php
 [1.6(6.1s)] GET "/me/positions" @returns Response<Position>  
 [1.7(7.1s)] GET "/me/accesses" @returns Response<Access>  
 ```
@@ -312,13 +312,13 @@ Task API 提供工作流、任务相关的查询接口
 }
 ```
 
-```ruby
+```php
 [2.1] GET "/me/apps" @returns Response<App> 
 ```
 * 获取当前用户可使用（有权限）的服务（工作流应用）
 * 不支持分页
 
-```ruby
+```php
 [2.3] GET "/me/tasks/todo" @returns Response<Task> 
 ```
 * 获取当前用户可管理/查看的待办任务
@@ -330,7 +330,7 @@ Task API 提供工作流、任务相关的查询接口
 | thing	  | boolean | 是否是物品待收，为空表示全部   
 | entrust | boolean | 是否是委托待办，为空表示false   
 
-```ruby
+```php
 [2.4] GET "/me/processes/doing" @returns Response<Process>  
 [2.5] GET "/me/processes/done" @returns Response<Process>  
 [2.6] GET "/me/processes/completed" @returns Response<Process>  
@@ -361,7 +361,7 @@ Task API 提供工作流、任务相关的查询接口
   * 多个查询条件的关于是"或"  
   * 查询范围包括标题、标签、所有者的账号和姓名、流水号  
 
-```ruby
+```php
 [2.8] GET "/process/{id}" @returns Response<Process>
 ```
 * 获取指定Process的详细信息，包括其Task列表
@@ -376,7 +376,7 @@ Task API 提供工作流、任务相关的查询接口
 | 3.4        | POST   | /app/{code}   | app_edit     |u/s| 推荐一个应用
 | 3.5        | GET    | /thing/{code}/tasks | task   |user| 查询待收物品去向
 
-```ruby
+```php
 [3.1] POST "/task/{id}" @returns Response<>
 ```
 * 办理一个任务，其中任务{id}为GUID，需从用户待办列表或发起成功后的Task结构中获得
@@ -392,7 +392,7 @@ b）需对"步骤"勾选"允许系统用户办理"，而API 3.1则不需要。�
 | actionCode| string  | 动作code，作用同上，id和code两者给一个即可，id优先。在工作流编辑器中可查看action的id和code，但如果aciton被删除重画，id会发生变化
 | remark    | string  | 办理任务时，填写的备注信息，是否必需在工作流中配置
 
-```ruby
+```php
 [3.2] PUT "/process" @returns Response<String>
 ```
 * 发起一个新流程实例  
@@ -416,19 +416,19 @@ d）3为完整的第一步Task数据结构的JSON
 
 修改流程状态、数据
 
-```ruby
+```php
 [3.3] POST "/process/{id}" @returns Response<>
 ```
 
 * 此接口与API 4.5格式相同，用于“改变”一个流程实例，详情参见API 4.5  
 * 用于评价、终止一个流程等，支持4.5除办理外的所有动作  
 
-```ruby
+```php
 [3.4] POST "/app/{code}" @returns Response<>
 ```
 * 尚不支持   
 
-```ruby
+```php
 [3.5] GET "/thing/{code}/tasks" @returns Response<Task>
 ```
 * 按照物品代码查询物品相关的任务。返回值中会包含三种类型的任务：
@@ -455,7 +455,7 @@ d）3为完整的第一步Task数据结构的JSON
 
 * idc 表示id或code均可
 
-```ruby
+```php
 [4.1] GET "/app/{idc}" @returns Response<App>   
 ```
 * Version对象：表示一个工作流版本的所有配置，定义如下：
@@ -471,14 +471,14 @@ d）3为完整的第一步Task数据结构的JSON
 }
 ```
 
-```ruby
+```php
 [4.3] GET "/me/apps/{access}" @returns Response<App>  
 [4.4] GET "/me/processes/{access}" @returns Response<Process>  
 ```
 * 其中access可以为：admin或guest，分别表示"可管理的"和"可查看的"
 
 
-```ruby
+```php
 [4.5] POST "/process/{id}" @returns Response<>  
 ```
 * 修改一个流程实例，通过action参数指定具体动作：
@@ -529,7 +529,7 @@ d）3为完整的第一步Task数据结构的JSON
 | 5.5s      | GET   | /triple/{type}s     | sys_triple          | sys   | 查询列表（用户/岗位/院系）
 
 
-```ruby
+```php
 [5.3] GET "/triple/{type}/{idc}" @returns Response<{type}>  
 ```
   
@@ -539,7 +539,7 @@ d）3为完整的第一步Task数据结构的JSON
 
 
 
-```ruby
+```php
 [5.5] GET "/triple/{type}s" @returns Response<{type}>  
 ```
   
@@ -627,7 +627,7 @@ d）3为完整的第一步Task数据结构的JSON
 | 8.4 | GET   | /stats/app/{id}/tasks/todo | stats       |user| 按任务的等待时间统计
 
 
-```ruby
+```php
 [8.1] GET "/stats/apps" @returns Response<App>  
 ```
 * App主要字段: { processCount, creationDate, release, tags }  
@@ -637,7 +637,7 @@ b) 按tag分类的实例数饼图
 c) 本月（周）同比的新增应用数变化指标或曲线  
 d) 按照release区分是已发布的还是未上线（或已下线的）  
 
-```ruby
+```php
 /* 按时间区间的实例状态统计 */
 [8.2] GET "/stats/app/{id}/processes/status" @returns Response<Status, Integer>  
 ```
@@ -661,7 +661,7 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 }
 ```
 
-```ruby
+```php
 /* 按时间轴的实例行为统计 */
 [8.3] GET "/stats/app/{id}/processes/recent" @returns Response<Timestamp, RecentCounters>  
 ```
@@ -682,7 +682,7 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 }
 ```
 
-```ruby
+```php
 /* 按任务的等待时间统计 */
 [8.4] GET "/stats/app/{id}/tasks/todo" @returns Response<Timestamp, Integer>  
 ```
@@ -724,7 +724,7 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 
 * {relationship}格式：[entrusters|entrustees]，分别表示委托人、被委托人。
 
-```ruby
+```php
 /* 增加一个委托关系 */
 [10.2] PUT "/user/{id}/{relationship}/{other}" @returns Response<Entrust>  
 ```
