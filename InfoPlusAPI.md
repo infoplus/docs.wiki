@@ -34,7 +34,7 @@ InfoPlus official APIs for Workflow & InfoPlus Apps developers.
 * Triple (User, Dept, Post): 企业实体（用户、院系、岗位）构成的一组三元关系
   * Triple作为权限信息，标记用户在企业中的位置（Position）  
   * Position表示三元组中，院系和部门的交点，支持通配符表示一行或一列  
-  * Position的格式为: {dept}:{post}，例如：CS:Students, CS:*, *:Faculty   
+  * Position的格式为: {dept}:{post}，例如：CS:Students, CS:*, *:Faculty。于[UserFilter](Controls#suggester)格式相同。   
 
 ## OAuth2
 
@@ -536,6 +536,22 @@ d）3为完整的第一步Task数据结构的JSON
 * type可选值包括：[user|dept|post]，但目前仅支持post  
 * 返回的post格式中会包含一个apps列表，即使用到该岗位的所有应用。
 * 注意目前idc参数，只能使用code，对于全局应用，需要通过 code@domain，或者额外的domain参数来指定租户   
+
+
+
+```ruby
+[5.5] GET "/triple/{type}s" @returns Response<{type}>  
+```
+  
+* type可选值包括：[user|dept|post]，其中dept和post返回全集不支持分页和查询
+* user类型支持的查询参数列表：
+
+| Parameter | Type  |  Description   |  
+|----------:|:------|:---------------| 
+|start     |int    | 分页开始下标，零下标 |
+|limit     |int    | 分页结束下标，开区间 | 
+|keyword   |string | 查询关键字，逗号或空格分割，同User控件使用方式 |
+|positions |string | 岗位、院系限定，同User控件的UserFilter参数，格式参考：[Position](#general)
 
 
 ## 6.x Triple Grant API  
