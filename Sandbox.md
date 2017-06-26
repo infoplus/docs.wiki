@@ -3,6 +3,7 @@
 1. aaa
 
 ```ruby
+/* 增加一个委托关系 */
 [1.1] GET "/me/profile" @returns Response<Profile> 
 ```
 
