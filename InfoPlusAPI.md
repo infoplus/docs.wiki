@@ -595,6 +595,19 @@ d）3为完整的第一步Task数据结构的JSON
 }
 ```
 
+```php
+[6.3] PUT "/position/{post}:{dept}/users" @returns Response<Void>  
+```
+
+* 把人加到岗位／院系中（或理解为给岗位加人）参数：
+
+| Parameter | Type  |  Description   |  
+|----------:|:------|:---------------| 
+|code     |string | 用户账号或用户Id |
+|number   |string | 可选，学／工号 | 
+|source   |string | 可选，来源 
+
+
 ## 7.x Access Grant API  
 * 文档尚待完善  
 * 访问引擎的ACL（访问控制列表）  
