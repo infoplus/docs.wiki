@@ -355,11 +355,11 @@ Task API 提供工作流、任务相关的查询接口
 | sep        | boolean  | 是否是"别人的事情（[somebody else's problem](https://en.wikipedia.org/wiki/Somebody_else%27s_problem)）"
 | thing      | boolean  | 代收物品还是待办任务；null表示全部  
 
-* 搜索逻辑详述  
-  * 注意这是目前的逻辑，将来搜索优化之后可能会有所不同  
+* 搜索逻辑（keyword参数）详述  
   * keyword的分词逻辑是"空格或逗号分隔"  
-  * 多个查询条件的关于是"或"  
+  * 分词后多个查询条件的关系是"或"  
   * 查询范围包括标题、标签、所有者的账号和姓名、流水号  
+  * 将来搜索优化之后可能会有所不同  
 
 ```php
 [2.8] GET "/process/{id}" @returns Response<Process>
