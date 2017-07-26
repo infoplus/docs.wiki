@@ -246,5 +246,12 @@
 * 表单尺寸变化事件
 
 触发时机：在表单渲染完毕后以及表单尺寸变化时(手机翻转等)<br>
-调用愈发：$$.resize(function(width){});目前支持一个参数width,即表单width
+调用语法：$$.resize(function(width){});目前支持一个参数width,即表单width
 
+* 重复节表新增行事件
+
+触发时机：在重复节表新增了一行数据的显示前后，显示前用addingRepeat,显示后用addedRepeat<br>
+调用语法：$$.addingRepeat(function(repeatControl,newRow){});<br>
+         $$.addedRepeat(function(repeatControl,newRow){});
+        两个参数分别为重复节表控件以及新增出来的行
+         
