@@ -452,6 +452,7 @@ d）3为完整的第一步Task数据结构的JSON
 | 4.9 | PUT   | /task/{id}/notification| task_edit     |sys| 对指定任务的可办理用户发督办通知
 | 4.10| GET   | /apps/recommended      | sys_app       |sys| 获取推荐应用列表，Global类型的App需指定domain  
 | 4.11| GET   | /app/{idc}/ratings     | sys_app       |sys| 获取应用下所有带评价的实例 
+| 4.12| GET   | /process/{id}/{cate}   | process       |u/s| 获取指定实例的管理员列表,cate:[admin|guest] 
 
 * idc 表示id或code均可
 
