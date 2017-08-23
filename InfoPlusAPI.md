@@ -148,7 +148,7 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 ```php
 [1.1] GET "/me/profile" @returns Response<Profile>  
 ```
-* sys版为 GET /user/{id}/profiles，后面类似接口不再赘述   
+* sys版为 GET /user/{id}/profile，后面类似接口不再赘述   
 * 获取用户信息，包括用户所在企业的信息和用户偏好
     
 ```javascript
