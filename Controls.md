@@ -29,10 +29,11 @@
     * [Help](#help)
     * [Button](#button)
     * [LinkButton](#linkbutton)
-    * [RepeatSection](#repeatsection)
-    * [RepeatTable](#repeattable)
     * [IFrame](#iframe)
     * [Thing](#thing)
+    * [RepeatSection](#repeatsection)
+    * [RepeatTable](#repeattable)
+    
 
 
 3. [动态设置](#动态设置)
@@ -382,13 +383,6 @@ Thing      | 物品(JSON格式) |
 1. 按钮显示的文字可以用初值或者DisplayText来设置，DisplayText优先
 
 
-#### RepeatSection
-#### RepeatTable
-重复节表支持的属性
-
- * MinOccur 最小行数 如果这个属性设置不为0，且有新增权限，那么在初始化时候新增最小行数条初始数据
- * MaxOccur 最大行数 如果有最大行数限制，那么在按新增按钮时候会做控制
- 
 
 #### IFrame
 名称：IFrame控件 <br> 
@@ -411,7 +405,26 @@ Thing      | 物品(JSON格式) |
 　　另外iframe主窗口也可以自己调用InfoPlusSDK.iframe.closeFlyout()来关闭flyout窗口。
 flyout窗口中的页面同样需要引用infoplus.sdk.js，并且在window.onload中调用InfoPlusSDK.iframe.initFlyout(‘http\://form.sjtu.edu.cn’)初始化,其参数一样可以为'*'
 
+#### Thing
+名称：物品<br>
+用途：输入物品<br>
+推荐使用infopath控件：文本框<br>
+支持的数据类型：Thing<br>
+支持的属性:
+ 
+ * Format 用于物品条码打印<br>
 
+备注：<br>
+1. Format不输入则按照缺省格式打印，如果要自定义格式，可以在这里输入$fieldThing或者${fieldThing}都可以显示条码，其他表单字段或者全局字段都可以使用，例如$_VAR_ACTION_REALNAME表示操作人。如果想打印一个分隔行可以用---代表分隔符，缺省分隔符号高度为10px，如果想自定义高度可以将数字写在中间，例如-50-表示高度为50px的分隔<br>
+
+
+#### RepeatSection
+#### RepeatTable
+重复节表支持的属性
+
+ * MinOccur 最小行数 如果这个属性设置不为0，且有新增权限，那么在初始化时候新增最小行数条初始数据
+ * MaxOccur 最大行数 如果有最大行数限制，那么在按新增按钮时候会做控制
+ 
 
 ### 动态设置
 　　表单字段的内容（值），外观（样式），是否可见，是否只读等等都可以根据同表单上其它字段值的变化而进行变化，这些我们称之为表单的动态设置，这些动态设置是跟着view而设置的，因为在不同的view上同一个字段可以有不同的公式、样式等，当然也可能在一个view上是动态设置的，另一个view上不是动态的。<br>
