@@ -9,6 +9,7 @@
 	2.3 [控件列表](#控件列表)
 	
     * [Edit](#edit)
+    * [TextArea](#textarea)
     * [RichText](#richtext)
     * [Remark](#remark)
     * [Date](#date)
@@ -31,6 +32,7 @@
     * [RepeatSection](#repeatsection)
     * [RepeatTable](#repeattable)
     * [IFrame](#iframe)
+    * [Thing](#thing)
 
 
 3. [动态设置](#动态设置)
@@ -68,22 +70,24 @@
 
 
 ## 数据类型
-目前支持的数据类型： string anyURI XHTML integer double boolean date datetime User Organize Code File
+目前支持的数据类型： string anyURI XHTML integer double boolean date datetime time User Organize Code File Thing
 
   数据类型   | 说明 |
  --------- | ---  |
 string     | 字符 |
 anyURI     | URI链接地址 |
-XHTML      | 大文本 |
+XHTML      | 富文本 |
 integer    | 整型 |
 double     | 浮点型 |
 boolean    | 布尔型 |
 date       | 日期，Unix时间戳,记录了1970年1月1日（00:00:00 GMT）以来的秒数 |
 datetime   | 时间，Unix时间戳,记录了1970年1月1日（00:00:00 GMT）以来的秒数 |
+time       | 时间，记录了从00:00:00到该时刻以来的秒数 ｜
 User       | jaccount用户 |
 Organize   | 组织机构 |
 Code       | 代码表 |
 File       | 文件(JSON格式) |
+Thing      | 物品(JSON格式) |
 
 ## 控件类型
 目前支持的控件类型: 
@@ -92,9 +96,11 @@ File       | 文件(JSON格式) |
 | 类型 | 名称 | 用途描述 |
 | --- | ---  | --- |
 | [Edit](#edit)          		| 文本框		| 单行文本   |
-| [RichText](#richtext)		| 大文本框   | 多行文本   |
+| [TextArea](#textarea)		| 大文本框   | 多行文本   |
+| [RichText](#richtext)		| 富文本框   | 输入富文本   |
 | [Remark](#remark) 		| 备注文本框 	| 可输入多行文本，但只显示一个图标表示有无输入 |
 | [Date](#date)			| 日期      	| 以yyyy-mm-dd的格式输入日期 |
+| [Time](#time)			| 时间      	| 以mm:ss的格式输入时间 |
 | [Check](#check) 		| 复选框    	| 复选项 |
 | [CheckList](#checklist)		| 复选框    	| 以代码表作为复选项 |
 | [Option](#option)      		| 单选框    	| 单选项 |
@@ -110,34 +116,38 @@ File       | 文件(JSON格式) |
 | [Help](#help)  			| 帮助      	| 显示一个帮助图标，点上去出帮助提示 |
 | [Button](#button) 		| 按钮   | 显示一个按钮，点击后会触发后台fieldChange |
 | [LinkButton](#linkbutton) 			| 链接按钮      	| 显示一个链接，点击后会触发后台fieldChange |
-  
+| [Thing](#thing) 		| 物品   | 输入物品 |
+| [IFrame](#iframe) 		| iframe   | 用于设计第三方控件 |  
+
 另有2个重复控件: RepeatSection（重复节） RepeatTable（重复表），这两个控件可以是其它控件的容器，重复节和重复表的内容都由多行组成，可以进行行的增、删、上下移功能
 
 ### 控件支持的数据类型
 所有控件所支持的数据类型如下
 
- 控件类型\数据类型 			| string | anyURI | XHTML | integer | double | boolean | date | datetime | User | Organize | Code | File |
- ------						| :--:   | :--:   | :--:  | :--:    | :--:   | :--:    | :--: | :--:     | :--: | :--:     | :--: | :--: |
- [Edit](#edit)  			| *      |        |       | *       | *      |         |      |          |      |          |      |      |
- [RichText](#richtext)		| *      |        | *     |         |        |         |      |          |      |          |      |      |
- [Remark](#remark)			| *      |        |       |         |        |         |      |          |      |          |      |      |
-[Date](#date)				|        |        |       |         |        |         | *    |          |      |          |      |      |
-[Check](#check) 			|        |        |       |         |        | *       |      |          |      |          |      |      |
-[CheckList](#checklist)		| *      |        |       |         |        |         |      |          |      |          |      |      |
-[Option](#option)      		| *      |        |       |         |        | *       |      |          |      |          |      |      |
-[OptionList](#optionlist)	|        |        |       |         |        |         |      |          |      |          |      |      |
-[Select](#select) 			|        |        |       |         |        |         |      |          |      |          | *    |      |
-[Suggester](#suggester)		|        |        |       |         |        |         |      |          | *    | *        | *    |      |
-[Label](#label) 			| *      | *      | *     | *       | *      | *       | *    | *        | *    | *        | *    |      |
-[Hidden](#hidden) 			| *      | *      |       | *       | *      | *       | *    |          | *    | *        | *    |      |
-[Anchor](#anchor) 			| *      | *      |       |         |        |         |      |          |      |          | *    |      |
-[File](#file)   			| *      |        |       |         |        |         |      |          |      |          |      | *    |
-[Image](#image) 			| *      | *      |       |         |        |         |      |          |      |          |      | *    |
-[Picture](#picture) 			| *      |        |       |         |        |         |      |          |      |          |      | *    |
-[Help](#help)  				| *      |        |       |         |        |         |      |          |      |          |      |      |
-[Button](#button)			| *      |        |       |         |        |         |      |          |      |          |      |      |
-[LinkButton](#linkbutton)	| *      |        |       |         |        |         |      |          |      |          |      |      |
-
+ 控件类型\数据类型 			| string | anyURI | XHTML | integer | double | boolean | date | datetime | User | Organize | Code | File | Thing |
+ ------						| :--:   | :--:   | :--:  | :--:    | :--:   | :--:    | :--: | :--:     | :--: | :--:     | :--: | :--: | :--: |
+ [Edit](#edit)  			| *      |        |       | *       | *      |         |      |          |      |          |      |      |      |
+ [TextArea](#textarea)		| *      |        |       |         |        |         |      |          |      |          |      |      |      |
+ [RichText](#richtext)		|        |        | *     |         |        |         |      |          |      |          |      |      |      |
+ [Remark](#remark)			| *      |        |       |         |        |         |      |          |      |          |      |      |      |
+[Date](#date)				|        |        |       |         |        |         | *    |          |      |          |      |      |      |
+[Check](#check) 			|        |        |       |         |        | *       |      |          |      |          |      |      |      |
+[CheckList](#checklist)		| *      |        |       |         |        |         |      |          |      |          |      |      |      |
+[Option](#option)      		| *      |        |       |         |        | *       |      |          |      |          |      |      |      |
+[OptionList](#optionlist)	|        |        |       |         |        |         |      |          |      |          |      |      |      |
+[Select](#select) 			|        |        |       |         |        |         |      |          |      |          | *    |      |      |
+[Suggester](#suggester)		|        |        |       |         |        |         |      |          | *    | *        | *    |      |      |
+[Label](#label) 			| *      | *      | *     | *       | *      | *       | *    | *        | *    | *        | *    |      |      |
+[Hidden](#hidden) 			| *      | *      |       | *       | *      | *       | *    |          | *    | *        | *    |      |      |
+[Anchor](#anchor) 			| *      | *      |       |         |        |         |      |          |      |          | *    |      |      |
+[File](#file)   			| *      |        |       |         |        |         |      |          |      |          |      | *    |      |
+[Image](#image) 			| *      | *      |       |         |        |         |      |          |      |          |      | *    |      |
+[Picture](#picture) 			| *      |        |       |         |        |         |      |          |      |          |      | *    |      |
+[Help](#help)  				| *      |        |       |         |        |         |      |          |      |          |      |      |      |
+[Button](#button)			| *      |        |       |         |        |         |      |          |      |          |      |      |      |
+[LinkButton](#linkbutton)	| *      |        |       |         |        |         |      |          |      |          |      |      |      |
+[IFrame](#iframe)	|        | *       |       |         |        |         |      |          |      |          |      |      |      |
+[Thing](#thing)	|        |         |       |         |        |         |      |          |      |          |      |      | *      |
 
 ### 控件通用属性
 所有控件所支持的通用属性如下
@@ -183,15 +193,21 @@ File       | 文件(JSON格式) |
  * PlaceHolder 输入提示文字
   
    
-#### RichText
+#### TextArea
 名称：大文本框<br>
 用途：输入多行的字符串<br>
 推荐使用infopath控件：大文本框<br>
-支持的数据类型： string，XHTML(XHTML需要富文本编辑器支持，目前还没有，当前只能支持string，在设置字段数据类型时候请注意，对于大文本框，请选择string作为数据类型)<br>
+支持的数据类型： string<br>
 支持的属性:
 
  * MaxLength 设置文本框最大输入长度
  * PlaceHolder 输入提示文字
+
+#### RichText
+名称：富文本框<br>
+用途：输入富文本<br>
+推荐使用infopath控件：大文本框<br>
+支持的数据类型： XHTML<br>
  
 #### Remark
 名称：备注<br>
