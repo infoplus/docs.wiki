@@ -455,6 +455,7 @@ d）3为完整的第一步Task数据结构的JSON
 | 4.10| GET   | /apps/recommended      | sys_app       |sys| 获取推荐应用列表，Global类型的App需指定domain  
 | 4.11| GET   | /app/{idc}/ratings     | sys_app       |sys| 获取应用下所有带评价的实例 
 | 4.12| GET   | /process/{id}/{cate}   | process       |u/s| 获取指定实例的管理员列表,cate:[admin|guest] 
+| 4.13| GET   | /process/{id}/activities | process     |u/s| 获取此实例日志，id可为*
 
 * idc 表示id或code均可
 
@@ -517,6 +518,38 @@ d）3为完整的第一步Task数据结构的JSON
 * splitPath：对于重复节嵌套情况，按第x节（0下标）中的第y节并行，应该出路径为："x/y"  
 
 [4.11] GET "/app/{idc}/ratings" @returns Response<Process>  
+
+[4.13] GET "/process/{id}/activities" @returns Response<Activity>
+
+* Activity对象：表示一次操作、事件等活动的日志记录，定义如下：
+```javascript
+// TYPE {activity} 
+{
+    "id":{string},
+    "description":{string}, // 日志内容       
+    "level":{string},       // 日志级别，四级[VERBOSE|INFO|WARNING|ERROR]
+    "timestamp":{integer},  // 日志产生的时间戳
+    "category":{string},    // 日志大类，参考后面说明。
+    "tags":{string},        // 日志小类
+    "user":{string},        // 操作人或涉及到的用户
+    "entryId":{integer},    // 涉及到的流程实例的流水号
+}
+```
+* category目前分为：[DEFINITION|INSTANCE|MESSENGER|NOTIFICATION|DATABINDING]
+* URL中的{id}可以为*表示不限定流程实例，或是某个流水号。 
+ 
+* 其他参数（均为可选）：
+
+| Parameter | Type  |  Description   | 
+|----------:|:------|:---------------|
+|userId     |string | 用户账号或id  
+|keyword    |string | 关键字，用于查询日志内容  
+|timestamps |string | 时间戳范围，格式："1476000000~1477000000"  
+|app        |string | 应用code或id  
+|categories |string | 逗号分隔的分类列表  
+|levels     |string | 逗号分隔的级别列表  
+|start      | int   | 分页参数，返回的第一条下标，按时间戳逆序  
+|limit      | int   | 分页参数，每页大小  
 
 ## 5.x Triple API  
 * 查询、操纵企业内的三元组实体（用户、岗位、院系）
