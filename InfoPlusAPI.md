@@ -248,6 +248,7 @@ Task API 提供工作流、任务相关的查询接口
     "uri":{string},             // 查看流程用到的uri 
     "tags":{string},            // 该流程的标签，可以有多个，以逗号分隔
     "entry":{string},           // 流程流水号
+    "create":{long}             // 流程创建时间
     "update":{long}             // 流程最后操作时间(本用户)
     "app":{app},                // 所属应用
     "owner":{profile},          // 流程所有者，用于区分是我的事宜还是别人的事宜
@@ -350,6 +351,7 @@ Task API 提供工作流、任务相关的查询接口
 | entry   | integer | 流水号（20170116版新增）
 | keyword | string  | 搜索关键字，搜索范围包括：标题（name）和标签（tags）
 | timestamps | string  | 发起时间戳范围，格式："1476000000~1477000000"
+| lastUpdate | string  | 更新时间戳范围，格式同上  
 | milestones | string  | 里程碑范围，格式："60~100"
 | statuses   | string  | 状态范围，格式："draft,doing,suspended,done,killed"
 | sep        | boolean  | 是否是"别人的事情（[somebody else's problem](https://en.wikipedia.org/wiki/Somebody_else%27s_problem)）"
