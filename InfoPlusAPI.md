@@ -327,7 +327,7 @@ Task API 提供工作流、任务相关的查询接口
 
 | Parameter | Type  |  Description   | 
 |----------:|:------|:---------------|
-| sep	  | boolean | 是否自己发起的，为空表示全部   
+| sep	  | boolean | 是否别人发起的，为空表示全部   
 | thing	  | boolean | 是否是物品待收，为空表示全部   
 | entrust | boolean | 是否是委托待办，为空表示false   
 
