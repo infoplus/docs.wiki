@@ -119,6 +119,7 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 ```javascript
 {
     "errno": {int},        // 错误代码，仅0表示成功
+    "ecode": {string},     // 字符串类型的错误代码，增加代码可读性
     "error": {string},     // 人可读的错误信息，内容会随HTTP头的Accept-Language而异
     "total": {int},        // 当分页有效时，此字段给出所有数据的总数（可能比entities.length大）；否则为0
     "entities": [ {T} ]    // 真正的返回数据。当返回的数据不是列表时，请访问entities[0]
