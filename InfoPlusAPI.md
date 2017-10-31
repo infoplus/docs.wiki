@@ -390,10 +390,18 @@ b）需对"步骤"勾选"允许系统用户办理"，而API 3.1则不需要。�
 
 | Parameter | Type  |  Description   | 
 |----------:|:------|:---------------|
-| userId(s) | string  | 可选。该任务的办理人，仅当access_token不含用户信息时可用，否则以token颁发给的用户为准
+| userId*   | string  | 可选。该任务的办理人，仅当access_token不含用户信息时可用，否则以授权用户为准
 | actionId  | integer | 动作id，对于"动作"勾选过"支持一键办理"，可在Task数据结构的actions获得
 | actionCode| string  | 动作code，作用同上，id和code两者给一个即可，id优先。在工作流编辑器中可查看action的id和code，但如果aciton被删除重画，id会发生变化
 | remark    | string  | 办理任务时，填写的备注信息，是否必需在工作流中配置
+| thing     | string  | 物品码，收取物品时必须
+| pickup    | string  | 取件码，取件步骤给出，会验证此码并标记为已使用
+
+* 注(*)：userId='[INFER]'，可推断办理用户，推断逻辑是： 
+   * 前提是：pickup不为空、且token不含用户信息  
+   * 系统用户可办时，使用系统用户  
+   * 否则，如只有一个可办用户，使用该用户，系统用户会被记录为委托人  
+   * 否则，报 ACCESS_DENIED 错误  
 
 ```php
 [3.2] PUT "/process" @returns Response<String>
