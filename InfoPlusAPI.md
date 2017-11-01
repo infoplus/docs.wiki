@@ -610,7 +610,7 @@ d）3为完整的第一步Task数据结构的JSON
 
 | Id         | Method | EndPoint   |  Scope   | Token  | Description    |
 |:-----------|:-------|:-----------|:---------|:-------|:---------------|
-| 6.1(1.5)  | GET   | /user/{id}/positions           | sys_triple      | sys   | 
+| 6.1(1.6u)  | GET   | /user/{id}/positions           | sys_triple      | sys   | 
 | 6.2s      | GET   | /position/{position}/users  | sys_triple      | sys   | 
 | 6.3s      | PUT   | /position/{position}/users  | sys_triple_edit | sys   | 
 | 6.4s      | DEL   | /position/{position}/users  | sys_triple_edit | sys   | 
