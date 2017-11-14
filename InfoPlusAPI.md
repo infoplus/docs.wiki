@@ -842,7 +842,7 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 
 ## Task Integration API
 * 集成企业内其他系统的任务，统一呈现于任务中心  
-* 文档尚待完善   
+* 参见[Task Integration API](TaskIntegrationAPI)
 
 
 ## Export API
