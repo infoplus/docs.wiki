@@ -14,6 +14,7 @@
     8. [Stats API](#8x-stats-api)   
     9. [Tenant API](#9x-tenant-api)   
     10. [Entrust API](#10x-entrust-api)   
+    11. [Thing API](#11x-thing-api)   
 3. [InfoPlus Push API](#push-api-long-polling)   
 4. [InfoPlus Messenger API](#messenger-api)   
 5. [Platform APIs](#platform-apis)
@@ -802,6 +803,17 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 |finish     |long   | 时间区间：委托失效的Unix时间戳 |
 
 
+
+## 11.x Thing API  
+* 物品、收件码管理
+
+| Id         | Method | EndPoint   |  Scope   | Token  | Description    |
+|:-----------|:-------|:-----------|:---------|:-------|:---------------|
+| 11.1s  | PUT | /thing/{code}/pickup | sys_thing_edit | sys | 创建一个收件码
+| 11.2s  | GET | /thing/{code}      | sys_thing      | sys   | 查询物品详情
+| 11.3s  | GET | /pickup/{pickup}/things | sys_thing | sys   | 查询指定收件码的可收物品
+
+* 更详细说明，请参考[ThingAPI](ThingAPI)。
 
 # InfoPlus Push API (Long polling)
 * 文档尚待完善
