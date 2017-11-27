@@ -1,3 +1,7 @@
+# Format
+
+* [spaces]i-{tag-name}[{attributes-list}]
+
 # Tags
 * i-header
 * i-section
