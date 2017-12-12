@@ -34,8 +34,18 @@
 |FIELD_SUGGESTING| 外部代码表Suggest时 | 引起界面其他字段联动。 注：需配合字段的Event掩码一起使用
 |ECHO            | 系统保留  | 无
 
+## STEP_RENDERING/FIELD_CHANGING/FIELD_SUGGESTING 和数据持久化
+* 此类事件改变的数据，只是影响前端的展示，并不会真正持久化，持久化发生在后续的保存或提交时
+* RENDER事件经常被过度使用，但建议一些持久化的操作要提前
+  * 需要持久化的数据如果可以在上一步结束时产生的，请移到ACTION_DOING中 
+  * 如果产生点有很多，可以使用SDK的封装来针对“达到此步”的事件写Messenger  
+* 此类事件的数据经过前台，所以要注意数据泄漏和篡改  
+  * 引擎后台此类事件带过来的数据和用户手工输入的一视同仁，所以如果希望持久化必须有足够权限
+  * 重复节如果权限不足，会报FORM_DATA_UNAUTHORIZED的异常；字段无权限会被简单的忽略 
+  * 在表单提交时，如有必要，需要对带过来的数据做合法性检查或者二次赋值  
 
-## FieldChanging
+
+## FIELD_CHANGING
 ### 数据结构
 ![data](https://raw.githubusercontent.com/infoplus/docs/gh-pages/images/fieldChangeData.png)
 
