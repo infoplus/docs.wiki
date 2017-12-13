@@ -245,20 +245,22 @@ Task API 提供工作流、任务相关的查询接口
 ```javascript
 // TYPE {process} 
 {
-    "id":{guid},                // 流程的guid
-    "name":{string},            // 流程名称
+    "id":{guid},                // 流程实例的guid
+    "name":{string},            // 流程实例名称
     "uri":{string},             // 查看流程用到的uri 
-    "tags":{string},            // 该流程的标签，可以有多个，以逗号分隔
-    "entry":{string},           // 流程流水号
-    "create":{long}             // 流程创建时间
-    "update":{long}             // 流程最后操作时间(本用户)
+    "tags":{string},            // 该流程实例的标签，可以有多个，以逗号分隔
+    "entry":{string},           // 流程实例流水号
+    "create":{long}             // 流程实例创建时间
+    "update":{long}             // 流程实例最后操作时间(本用户)
     "app":{app},                // 所属应用
-    "owner":{profile},          // 流程所有者，用于区分是我的事宜还是别人的事宜
+    "owner":{profile},          // 流程实例所有者，用于区分是我的事宜还是别人的事宜
+    "actualUser":{profile},     // 委托发起的流程的实际发起人
     "status":{string},          // 流程状态：doing、suspended、done、killed
     "version":{long},           // 所属工作流的创建时间戳，2016/03/02新增
     "rating":{int},             // 评价星级，1-5
     "review":{string},          // 评价内容
     "pendingTasks":{string},    // 当前的待办
+    "priority":{string},        // 优先级：normal、important，可为空默认normal
     "tasks":[{task}]            // 任务列表，仅当GET /process/{id} 时有效
     // TYPE {milestone}
     "milestone":{               // 本流程经到达的最后一个里程碑
@@ -295,9 +297,10 @@ Task API 提供工作流、任务相关的查询接口
     "assignTime":{long},          // 指派时间
     "actionTime":{long},          // 办理时间
     "actionName":{string},        // 办理时选择的步骤名称
-    "expireTime":{long},          // 超时时间
+    "expireTime":{long},          // 承诺办理时间
     "remark":{string},            // 办理用户填写的备注信息
     "status":{int},               // 状态：1.待做，2.已做 
+    "":{string},        // 优先级：normal、important，可为空默认normal
     "thing": {                    // 任务物品
         "id":{uuid},              // 物品Id
         "code":{string},          // 物品条形码
