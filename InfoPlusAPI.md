@@ -510,6 +510,7 @@ d）3为完整的第一步Task数据结构的JSON
 |compensate | 补偿，作用是触发[Messenger API](#messenger-api)的Compensate事件
 |archive    | 归档，使流程对用户不可见。仅发起人可对无其他人参与过的流程归档。
 |tag        | 保留
+|mark       | 修改优先级
 
 * 参数：
 
@@ -524,7 +525,9 @@ d）3为完整的第一步Task数据结构的JSON
 |nextSteps  |string | 仅用于submit动作。可选。逗号分割的后续步骤代码列表(*)
 |nextUsers  |string | 仅用于submit动作。可选。逗号分割的后续步骤执行人id   
 |splitPath  |string | 仅用于submit动作。可选。动态并行的路径序号(*) 
-|thing  |string | 仅用于submit动作。可选。待收物品编码  
+|thing      |string | 仅用于submit动作。可选。待收物品编码  
+|priority   |string | 仅用于mark动作，支持 low|normal|important|critical  
+
 
 * 根据stepCode可定位到的待办任务必须唯一，即不支持并行结构内的某步骤存在多于一个待办任务  
 * nextSteps/nextUsers共同指定后续步骤(s)的可办理用户，必须同时给出或同时不给出  
