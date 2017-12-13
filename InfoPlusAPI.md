@@ -12,7 +12,7 @@
     6. [Triple Grant API](#6x-triple-grant-api)   
     7. [Access Grant API](#7x-access-grant-api)   
     8. [Stats API](#8x-stats-api)   
-    9. [Tenant API](#9x-tenant-api)   
+    9. [Tenant/Code API](#9x-tenant-api)   
     10. [Entrust API](#10x-entrust-api)   
     11. [Thing API](#11x-thing-api)   
 3. [InfoPlus Push API](#push-api-long-polling)   
@@ -761,7 +761,8 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 * 参数同8.3, cycle
 
 ## 9.x Tenant API  
-* 查询企业内（租户）的设置或实体（membership|tag）
+* 查询企业内（租户）的设置或实体（membership|tag|setting）
+* 包括代码表（Code Table）中，代码表项及其属性的CRUD操作。
 
 | Id         | Method | EndPoint   |  Scope   | Token  | Description    |
 |:-----------|:-------|:-----------|:---------|:-------|:---------------|
@@ -769,8 +770,9 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 | 9.5s      | GET   | /enterprise/{type}s     | sys_enterprise  | sys   | 查询列表（tag）
 | 9.6s      | CRUD  | /code/{cid}/item/{iid}  | sys_code        | sys   | code items
 
-
 * membership的{id}可以为UUID或者provider，比如 wechat_enterprise，大小写不敏感。  
+* type可选值包括：membership、tag、setting
+
 * Tag数据结构：
 
 ```javascript
@@ -784,6 +786,39 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
     "visible":{boolean}             // 可见性
 }
 ```
+
+```php
+/* CodeAPI，代码表项及其属性做CURD（增删改查）操作 */
+[9.6] CRUD "/code/{tableCode}/item/{itemCode}" @returns Response<Entrust>  
+```
+* CRUD，是PUT（增）/GET（查）/POST（改）/DELETE（删）四种操作的简写，后同  
+* PUT时，无需itemCode及其前面斜杠部分  
+* GET时，itemCode可以为"*"，表示全部  
+
+```javascript
+// TYPE {code} 
+{
+    "id":{guid},                 // 无意义的唯一id
+    "name":{string},             // 代码表项名称，租户内唯一
+    "code":{string},             // 代码表项代码（itemCode），表内唯一
+    "parentCode":{string},       // 父表项代码，不要求在同一个表内
+    "description":{string},      // 描述  
+    "index":{int},               // 排序号
+    "attributes":{map},          // 属性集，Map<String, String>类型
+}
+```
+
+* 参数   
+
+| Parameter | Type  |  Description   |  
+|----------:|:------|:---------------| 
+|code       |string | 代码，仅PUT时需要，其他API需放在URL的itemCode位置
+|name       |string | 代码表项名称
+|parent     |string | 父代码
+|description|string | 描述
+|index      |string | 排序号
+|attributes |string | 属性map的JSON表示
+
 
 ## 10.x Entrust API  
 * 查询、设置委托
