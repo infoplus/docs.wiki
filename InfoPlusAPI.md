@@ -789,7 +789,7 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 
 ```php
 /* CodeAPI，代码表项及其属性做CURD（增删改查）操作 */
-[9.6] CRUD "/code/{tableCode}/item/{itemCode}" @returns Response<Entrust>  
+[9.6] CRUD "/code/{tableCode}/item/{itemCode}" @returns Response<Code>  
 ```
 * CRUD，是PUT（增）/GET（查）/POST（改）/DELETE（删）四种操作的简写，后同  
 * PUT时，无需itemCode及其前面斜杠部分  
