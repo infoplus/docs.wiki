@@ -858,7 +858,7 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 
 # InfoPlus Push API (Long polling)
 * 文档尚待完善
-## Sub  
+## Sub(FrontEnd)  
 * GET /infoplus/message/sub  
 
 | Parameter | Type  |  Description   | 
@@ -868,8 +868,12 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 |since      |long   | 时间戳，精确到毫秒，仅sub该时间之后的事件
 |callback   |string | 用于JSONP的回调函数
 
+## Sub(BackEnd)  
+* redis pub/sub，TASK_DIRTY，文档尚待完善
+
 ## Pub
 * 文档尚待完善
+
 
 # InfoPlus Messenger API
 * Messenger API为引擎和Messneger之间传输的标准接口  
