@@ -30,6 +30,20 @@ POST /{format}?template={url}&data={json}&fields={json}
 
 ### template: {uri}  
 * 表单模版的地址，要求可被ExportAPI访问到。  
+```javascript
+{
+    "files":                 // 导出后的文件列表
+    [{  
+        "uri":{string},      // 文件链接地址
+        "page":{integetr}    // 第几页，0下标，仅对图片格式有效
+    }]
+}
+```  
+
+
+### HTTP Header: Accept
+* 根据Accept不同，返回文件流或者json格式的meta信息。仅 “Accept: application/json” 时，返回meta信息如下：
+* png等图片格式，按流返回时，按page参数（默认0）返回指定页的图片。
 
 ## 返回值因Response的状态码而异:
 * 200：返回导出后的文件下载（文件的二进制流）
