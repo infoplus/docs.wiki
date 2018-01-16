@@ -1,10 +1,11 @@
-# API 1.1 导出Word/PDF
-* 根据Word模版（docx格式），填充表单数据并导出为docx或pdf文件。 
+# API 1.1 导出Word/PDF/PNG  
+* 根据Word模版（docx格式），填充表单数据并导出为docx或pdf或png文件。 
+* png文件每页一个  
 
 ## Format:
 
 ```ruby
-POST /{format}?template={url}&data={json}&fields={json}
+POST /{format}?template={url}&data={json}&fields={json}&page={integer}
 ```
  
 ## Parameters:
@@ -30,6 +31,9 @@ POST /{format}?template={url}&data={json}&fields={json}
 
 ### template: {uri}  
 * 表单模版的地址，要求可被ExportAPI访问到。  
+
+### page: {integer}  
+* 仅返回指定页的内容，仅对图片格式有效。 
 
 ### HTTP Header: Accept
 * 根据Accept不同，返回文件流或者json格式的meta信息。仅 “Accept: application/json” 时，返回meta信息如下：
