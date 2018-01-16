@@ -33,7 +33,7 @@ POST /{format}?template={url}&data={json}&fields={json}&page={integer}
 * 表单模版的地址，要求可被ExportAPI访问到。  
 
 ### page: {integer}  
-* 仅返回指定页的内容，仅对图片格式有效。 
+* 仅返回指定页的内容，仅对图片格式有效，0下标。 
 
 ### HTTP Header: Accept
 * 根据Accept不同，返回文件流或者json格式的meta信息。仅 “Accept: application/json” 时，返回meta信息如下：
