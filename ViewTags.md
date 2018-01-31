@@ -1,4 +1,28 @@
+# Overview
+* 为了增强非控件部分的表达能力，引入"ViewTags"概念，通过额外的语法来定义一些InfoPath无法支持的标签。
+
 # Format
+* 格式上，目前支持：
+  1. MDX（[Markdown](https://en.wikipedia.org/wiki/Markdown)  Extension)部分格式
+  2. PUG的部分格式
+* 启用方式，需在[ViewPage](ViewPage)上增加后缀[mdx]或[pug]
+* 具体支持情况，请参考后面章节。
+
+# MDX语法  
+* 参考：https://help.github.com/articles/basic-writing-and-formatting-syntax/
+* 支持格式：
+
+| 格式       | 效果        | 默认主题效果
+-----------------------------------
+| # 标题     | 普通标题     | 绿色竖线前缀
+| # **标题** | 重要标题     | 红色竖线前缀
+| # _标题_   | 警告标题     | 黄色竖线前缀
+| * 无序列表  | 无序列表  |
+| 1. 有序列表 | 有序列表  |
+| :emoji:   |  表情图标  | 支持 :check:
+
+
+# PUG语法  
 
 * [spaces]i-{tag-name}[{attributes-list}]
 
@@ -8,3 +32,4 @@
 * i-li(ol)
 * i-li(ul)
 * i-icon(name)
+
