@@ -49,8 +49,8 @@
 | a | 自适应宽度   | 宽度在view宽度的90%到110%之间的table和div，宽度拉伸到98%
 | m | 移动字体单位 | 包括a的全部功能，且字体单位由px调整为rem，800宽度以内，base字体高度在16-20动态计算
 | [v] | 移动视图转化 | 抛弃 InfoPath 绘制的视图布局，按照控件顺序、Label等配置重新自动布局
-| [mdx] | 使用MDX语法 | [https://pugjs.org/|Markdown]的Extension，具体参考[ViewTags](ViewTags)
-| [pug] | 使用PUG语法 | [https://pugjs.org/|PUG]语法，具体支持情况请参考[ViewTags](ViewTags)  
+| [mdx] | 使用MDX语法 | [Markdown](https://en.wikipedia.org/wiki/Markdown) Extension，具体参考[ViewTags](ViewTags)
+| [pug] | 使用PUG语法 | [PUG](https://pugjs.org)语法，具体支持情况请参考[ViewTags](ViewTags)  
 
 # 匹配规则
 * 对于设置了本地化/响应时的视图，并非所有的视图页都会被展示
