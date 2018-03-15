@@ -18,7 +18,7 @@
 | # \_标题\_   | 警告标题     | 黄色竖线前缀  | mdx_heading mdx_italic |
 | * 无序列表  | 无序列表  | 当有emoji前缀时，替代掉默认图标；emoji为 :none: 时，无修饰。 | mdx_ul_item | 
 | 1. 有序列表 | 有序列表  | 同上       | mdx_ol_item |
-| :emoji:   |  表情图标  | ✅ (:check:)    |  mdx_emoji_[check|none] |
+| :emoji:   |  表情图标  | ✅ (:check:)    |  mdx_emoji_check mdx_emoji_none] |
 
 * 说明：对于有序/无序列表，可支持层级，每两个空格表示一层缩进。
 
