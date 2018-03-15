@@ -14,11 +14,11 @@
 | 格式&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| 效果        | 默认主题效果 | 附加css样式 |
 |:-----------|:----------|:-------------|:----------|
 | # 标题     | 普通标题     | 绿色竖线前缀  | mdx_heading |
-| # \*\*标题\*\* | 重要标题     | 红色竖线前缀  | mdx_heading mdx_bold |
-| # \_标题\_   | 警告标题     | 黄色竖线前缀  | mdx_heading mdx_italic |
-| * 无序列表  | 无序列表  | 当有emoji前缀时，替代掉默认图标；emoji为 :none: 时，无修饰。 | mdx_ul_item | 
+| # \*\*标题\*\* | 重要标题     | 红色竖线前缀  | mdx_heading <br/>mdx_bold |
+| # \_标题\_   | 警告标题     | 黄色竖线前缀  | mdx_heading <br/>mdx_italic |
+| * 无序列表  | 无序列表  | 当有emoji前缀时，替代掉默认图标;<br/>emoji为 :none: 时，无修饰。 | mdx_ul_item | 
 | 1. 有序列表 | 有序列表  | 同上       | mdx_ol_item |
-| :emoji:   |  表情图标  | ✅ (:check:)    |  mdx_emoji_check mdx_emoji_none] |
+| :emoji:   |  表情图标  | ✅ (:check:)    |  mdx_emoji_check <br/>mdx_emoji_none |
 
 * 说明：对于有序/无序列表，可支持层级，每两个空格表示一层缩进。
 
