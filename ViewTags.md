@@ -9,7 +9,7 @@
 * 具体支持情况，请参考后面章节。
 
 # MDX语法  
-* 支持格式：
+## 支持格式  
 
 | 格式&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| 效果        | 默认主题效果 | 附加css样式 |
 |:-----------|:----------|:-------------|:----------|
@@ -20,7 +20,20 @@
 | 1. 有序列表 | 有序列表  | 同上       | mdx_ol_item |
 | :emoji:   |  表情图标  | ✅ (:check:)    |  mdx_emoji_check <br/>mdx_emoji_none |
 
-* 说明：对于有序/无序列表，可支持层级，每两个空格表示一层缩进。
+* 说明：对于有序/无序列表，可支持层级，每两个空格表示一层缩进。缩进会追加css样式： mdx_indent_i，i表示层级
+
+## 绘制举例  
+
+* 指南页绘制效果
+![render page raw](https://raw.githubusercontent.com/infoplus/docs/gh-pages/images/preview-raw.png)
+* 指南页处理后效果
+![render page raw](https://raw.githubusercontent.com/infoplus/docs/gh-pages/images/preview.png)
+
+* 渲染页绘制效果
+![render page raw](https://raw.githubusercontent.com/infoplus/docs/gh-pages/images/render-raw.png)
+* 渲染页处理后效果
+![render page raw](https://raw.githubusercontent.com/infoplus/docs/gh-pages/images/render.png)
+
 
 # PUG语法（草稿，待议）
 
