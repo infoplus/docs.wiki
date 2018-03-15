@@ -24,14 +24,14 @@
 
 ## 绘制举例  
 
-* 指南页绘制效果
+* 指南页绘制效果与处理后效果  
+
 ![render page raw](https://raw.githubusercontent.com/infoplus/docs/gh-pages/images/preview-raw.png)
-* 指南页处理后效果
 ![render page raw](https://raw.githubusercontent.com/infoplus/docs/gh-pages/images/preview.png)
 
-* 渲染页绘制效果
+* 渲染页绘制效果与处理后效果  
+
 ![render page raw](https://raw.githubusercontent.com/infoplus/docs/gh-pages/images/render-raw.png)
-* 渲染页处理后效果
 ![render page raw](https://raw.githubusercontent.com/infoplus/docs/gh-pages/images/render.png)
 
 
