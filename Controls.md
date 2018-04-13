@@ -120,6 +120,7 @@ Thing      | 物品(JSON格式) |
 | [Help](#help)  			| 帮助      	| 显示一个帮助图标，点上去出帮助提示 |
 | [Button](#button) 		| 按钮   | 显示一个按钮，点击后会触发后台fieldChange |
 | [LinkButton](#linkbutton) 			| 链接按钮      	| 显示一个链接，点击后会触发后台fieldChange |
+| [CheckButton](#checkbutton) 			| check按钮     	| 显示一个按钮，有选中和不选中两种状态 |
 | [Thing](#thing) 		| 物品   | 输入物品 |
 | [IFrame](#iframe) 		| iframe   | 用于设计第三方控件 |  
 
@@ -150,6 +151,7 @@ Thing      | 物品(JSON格式) |
 [Help](#help)  				| *      |        |       |         |        |         |      |          |      |          |      |      |      |
 [Button](#button)			| *      |        |       |         |        |         |      |          |      |          |      |      |      |
 [LinkButton](#linkbutton)	| *      |        |       |         |        |         |      |          |      |          |      |      |      |
+[CheckButton](#checkbutton)		|        |        |       |         |        | *       |      |          |      |          | *    |      |      |
 [IFrame](#iframe)	|        | *       |       |         |        |         |      |          |      |          |      |      |      |
 [Thing](#thing)	|        |         |       |         |        |         |      |          |      |          |      |      | *      |
 
