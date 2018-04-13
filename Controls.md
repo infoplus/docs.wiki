@@ -365,6 +365,7 @@ Thing      | 物品(JSON格式) |
 用途：在表单上显示一个问号图标，用于显示提示帮助信息<br>
 推荐使用infopath控件：文本框<br>
 支持的数据类型：string
+
 #### Button
 名称：按钮<br>
 用途：显示一个按钮，点击时触发后台fieldChange事件<br>
@@ -372,9 +373,9 @@ Thing      | 物品(JSON格式) |
 支持的数据类型：string<br>
 支持的属性:
 
-* DisplayText 按钮显示文字
-备注：<br>
-1. 按钮显示的文字可以用初值或者DisplayText来设置，DisplayText优先
+* DisplayText 按钮显示文字<br>
+按钮显示的文字可以用初值或者DisplayText来设置，DisplayText优先
+
 
 #### LinkButton
 名称：链接按钮<br>
@@ -383,11 +384,21 @@ Thing      | 物品(JSON格式) |
 支持的数据类型：string<br>
 支持的属性:
 
-* DisplayText 按钮显示文字
-备注：<br>
-1. 按钮显示的文字可以用初值或者DisplayText来设置，DisplayText优先
+* DisplayText 按钮显示文字<br>
+按钮显示的文字可以用初值或者DisplayText来设置，DisplayText优先
 
+#### CheckButton
+名称：Check按钮<br>
+用途：显示一个按钮，有选中和不选中两种状态<br>
+推荐使用infopath控件：文本框<br>
+支持的数据类型：boolean code<br>
+支持的属性:
 
+* DisplayText 按钮显示文字<br>
+当使用boolean数据类型时，按钮显示的文字用DisplayText来设置
+
+* code数据类型
+当使用code数据类型时，code.displayValue为按钮显示值，code.value一般用于后台处理用，按钮是否被按下用code.attributes里的checked属性来表示
 
 #### IFrame
 名称：IFrame控件 <br> 
