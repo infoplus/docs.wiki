@@ -29,6 +29,7 @@
     * [Help](#help)
     * [Button](#button)
     * [LinkButton](#linkbutton)
+    * [CheckButton](#checkbutton)
     * [IFrame](#iframe)
     * [Thing](#thing)
     * [RepeatSection](#repeatsection)
@@ -59,6 +60,8 @@
 	3.10 [datasource](#datasource)
 
 	3.11 [tooltip](#tooltip)
+
+	3.12 [validation](#validation)
 		
 4. [fieldChange](#fieldchange) 
 
@@ -523,6 +526,8 @@ flyout窗口中的页面同样需要引用infoplus.sdk.js，并且在window.onlo
 #### tooltip
 　　tooltip用于在控件获得焦点的时候显示一个浮动的提示信息，当控件失去焦点时提示信息消失。目前除了label,hidden,iframe,help不支持tooltip，其它控件都支持。tooltip支持warning,info,success,danger四种类型，缺省是info。<br>
 　　如果是info类型，tooltip栏位可以填写如：'这是我的提示'。如果是其它类型，可以填写一个json串，例如：'{"tip":"这是提示","type":"warning"}'。
+#### validation
+　　validation用于验证，当条件满足时表示验证不通过，value填写的值就是出现的提示。
 ### fieldChange
 　　fieldChange事件和动态公式非常类似，共同点是它们都是表单上的某字段的改变引起了别的一些字段值的变化，区别在于fieldChange事件改变表单值由后端Messenger完成，动态公式改变值在前端完成，对于用户而言最直观的感受就是动态公式改变值速度更快，fieldChange由于要到后端去取数据所以会比较慢一点，但是fieldChange改变表单值更灵活（影响范围不局限于兄弟或者直系祖先、直系子孙，可以认为某字段的变化可以影响全表单任何字段），具体用法参见[文档](Messenger#fieldchanging)
 　
