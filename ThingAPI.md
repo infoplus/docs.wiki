@@ -28,13 +28,14 @@
     "id":{guid},
     "description":{string}, // 收件码描述
     "code":{string},        // 取件码，默认8位数字
-    "user": {profile},      // 用户，可选
+    "user": {profile},      // 用户，可选  
+    "thing": {thing},       // 要取的物品信息  
     "timestamp": {long},    // 创建时间
     "expire": {long},       // 有效期，可选
     "used": {long},         // 被使用时间
     "quantity": {int},      // 可使用次数
     "counter": {int},       // 已使用次数
-    "meta": {string}        // 自定义属性集
+    "meta": {string},       // 自定义属性集  
 }
 ```
 
@@ -56,7 +57,7 @@
 * 权限：要求系统token
 * 同一个用户（含null）对于特定物品的取件码唯一，多次请求此接口会覆盖老的取件码
 
-* 参数表：
+* 参数表（所有参数均为可选）：
 
 | Parameter | Type  |  Description   | 
 |----------:|:------|:---------------|
@@ -64,7 +65,7 @@
 | format | string | [Numeric8|AlplabetNumeric8] 取件码格式，默认8位纯数字  
 | description | string | 描述信息
 | expire | long | 有效期的Unix时间戳，默认30天后
-| quantity | int | 有效数量，比如打印份数  
+| quantity | int | 有效数量，比如打印份数。默认NULL
  
 ```php
 [2] GET "/thing/{code}" @returns Response<Thing>
