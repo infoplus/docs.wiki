@@ -15,6 +15,7 @@
     "id":{guid},
     "name":{string},          // 物品名称
     "code":{string},          // 物品编码，默认13位，可作为条形码扫描
+    "attributes":{map},       // 物品其他属性
     "pickups": [ {pickup} ]   // 取件码列表
 }
 ```
@@ -32,7 +33,8 @@
     "expire": {long},       // 有效期，可选
     "used": {long},         // 被使用时间
     "quantity": {int},      // 可使用次数
-    "counter": {int}        // 已使用次数
+    "counter": {int},       // 已使用次数
+    "meta": {string}        // 自定义属性集
 }
 ```
 
@@ -44,6 +46,7 @@
 | 11.2s  | GET | /thing/{code}      | sys_thing      | sys   | 查询物品详情
 | 11.3s  | GET | /pickup/{pickup}/things | sys_thing | sys   | 查询指定收件码的可收物品
 | 11.4s  | GET | /pickup/{pickup}  | sys_thing | sys   | 查询指定收件码详情
+| 11.5s  | POST | /pickup/{pickup}  | sys_thing | sys   | 修改收件码次数、描述、meta
 
 
 ```php
