@@ -60,9 +60,11 @@
 
 | Parameter | Type  |  Description   | 
 |----------:|:------|:---------------|
-| userId | string | （可选），可指定某用户专用；不指定用户的取件码为默认取件码
-| format | string | （可选、枚举，尚不支持），指定取件码格式，默认8位纯数字
-| expire | string | （可选），有效期，默认30天
+| userId | string | 可指定某用户专用；不指定用户的取件码为默认取件码
+| format | string | [Numeric8|AlplabetNumeric8] 取件码格式，默认8位纯数字  
+| description | string | 描述信息
+| expire | long | 有效期的Unix时间戳，默认30天后
+| quantity | int | 有效数量，比如打印份数  
  
 ```php
 [2] GET "/thing/{code}" @returns Response<Thing>
@@ -76,3 +78,8 @@
 ``` 
 * 功能：按取件码查询物品（由于收件码会小概率重复，可能会有多个）
 * 权限：系统token可获取全部取件码；用户token仅能获取到该用户自己的
+
+```php
+[4] GET "/pickup/{pickup}" @returns Response<Pickup>
+``` 
+* 功能：按取件码查询取件码详情，包括其对应的物品（Thing）信息  
