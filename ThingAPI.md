@@ -31,7 +31,8 @@
     "timestamp": {long},    // 创建时间
     "expire": {long},       // 有效期，可选
     "used": {long},         // 被使用时间
-    "stepId": {long}        // 被哪个流程的步骤使用，可选
+    "quantity": {int},      // 可使用次数
+    "counter": {int}        // 已使用次数
 }
 ```
 
