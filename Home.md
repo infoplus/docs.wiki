@@ -8,7 +8,7 @@ This is a live wiki. Topics that abstracted below are under construction
 
 # Workflow Developers
 
-**本Wiki以文档为主，更多流程开发的教程、例子、常见问题请移步**：[InfoPlus流程开发指南](https://github.com/infoplus/faq/wiki)
+**本Wiki以文档为主，更多流程开发的教程、例子、常见问题请移步**：[InfoPlus流程开发指南(尚无)](https://github.com/infoplus/faq/wiki)
 
 * Get started with InfoPlus IDE(R)  
 * [What's New](WhatsNew), InfoPlus new features release
