@@ -14,6 +14,7 @@
     * [Remark](#remark)
     * [Date](#date)
     * [Check](#check)
+    * [Switch](#switch)
     * [CheckList](#checklist)
     * [Option](#option)
     * [OptionList](#optionlist)
@@ -106,6 +107,7 @@ Thing      | 物品(JSON格式) |
 | [Date](#date)			| 日期      	| 以yyyy-mm-dd的格式输入日期 |
 | [Time](#time)			| 时间      	| 以mm:ss的格式输入时间 |
 | [Check](#check) 		| 复选框    	| 复选项 |
+| [Switch](#switch) 		| 切换开关    	| 切换状态开关 |
 | [CheckList](#checklist)		| 复选框    	| 以代码表作为复选项 |
 | [Option](#option)      		| 单选框    	| 单选项 |
 | [OptionList](#optionlist)	| 单选框    	| 以代码表作为单选项|
@@ -137,6 +139,7 @@ Thing      | 物品(JSON格式) |
  [Remark](#remark)			| *      |        |       |         |        |         |      |          |      |          |      |      |      |
 [Date](#date)				|        |        |       |         |        |         | *    |          |      |          |      |      |      |
 [Check](#check) 			|        |        |       |         |        | *       |      |          |      |          |      |      |      |
+[Switch](#switch) 			|        |        |       |         |        | *       |      |          |      |          |      |      |      |
 [CheckList](#checklist)		| *      |        |       |         |        |         |      |          |      |          |      |      |      |
 [Option](#option)      		| *      |        |       |         |        | *       |      |          |      |          |      |      |      |
 [OptionList](#optionlist)	|        |        |       |         |        |         |      |          |      |          |      |      |      |
@@ -242,6 +245,13 @@ Thing      | 物品(JSON格式) |
 推荐使用infopath控件：复选框<br>
 支持的数据类型： boolean<br>
  
+#### Switch
+名称：切换开关<br>
+用途：切换状态<br>
+推荐使用infopath控件：文本框<br>
+支持的数据类型： boolean<br>
+备注：Switch功能和Check相类似，本质是切换true,false状态，主要用于在移动版上替代Check，这个控件更符合移动设备的体验
+
 #### CheckList
 名称：复选框<br>
 用途：可以从一个代码表构造出一堆复选框，或者输入DataSource属性来构造复选框<br>
