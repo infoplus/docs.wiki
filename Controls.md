@@ -145,8 +145,8 @@ Thing      | 物品(JSON格式) |
 [OptionList](#optionlist)	|        |        |       |         |        |         |      |          |      |          |      |      |      |
 [Select](#select) 			|        |        |       |         |        |         |      |          |      |          | *    |      |      |
 [Suggester](#suggester)		|        |        |       |         |        |         |      |          | *    | *        | *    |      |      |
-[Label](#label) 			| *      | *      | *     | *       | *      | *       | *    | *        | *    | *        | *    |      |      |
-[Hidden](#hidden) 			| *      | *      |       | *       | *      | *       | *    |          | *    | *        | *    |      |      |
+[Label](#label) 			| *      | *      | *     | *       | *      | *       | *    | *        | *    | *        | *    | *     |      |
+[Hidden](#hidden) 			| *      | *      |       | *       | *      | *       | *    |          | *    | *        | *    | *     |      |
 [Anchor](#anchor) 			| *      | *      |       |         |        |         |      |          |      |          | *    |      |      |
 [File](#file)   			| *      |        |       |         |        |         |      |          |      |          |      | *    |      |
 [Image](#image) 			| *      | *      |       |         |        |         |      |          |      |          |      | *    |      |
