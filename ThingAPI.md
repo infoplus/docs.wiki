@@ -15,7 +15,7 @@
     "id":{guid},
     "name":{string},          // 物品名称
     "code":{string},          // 物品编码，默认13位，可作为条形码扫描
-    "attributes":{map},       // 物品其他属性
+    "attributes":{map<string, string>},       // 物品其他属性
     "pickups": [ {pickup} ]   // 取件码列表
 }
 ```
@@ -62,7 +62,7 @@
 | Parameter | Type  |  Description   | 
 |----------:|:------|:---------------|
 | userId | string | 可指定某用户专用；不指定用户的取件码为默认取件码
-| format | string | [Numeric8|AlplabetNumeric8] 取件码格式，默认8位纯数字  
+| format | string | \[Numeric8\|AlplabetNumeric8\] 取件码格式，默认8位纯数字  
 | description | string | 描述信息
 | expire | long | 有效期的Unix时间戳，默认30天后
 | quantity | int | 有效数量，比如打印份数。默认NULL
@@ -84,3 +84,23 @@
 [4] GET "/pickup/{pickup}" @returns Response<Pickup>
 ``` 
 * 功能：按取件码查询取件码详情，包括其对应的物品（Thing）信息  
+* 注意，仅返回未过期且未使用的取件码。
+
+
+```php
+[5] POST "/pickup/{pickup}" @returns Response<Pickup>
+``` 
+* 功能：更新pickup使用次数、描述、meta。
+
+* 参数表（所有参数均为可选）：
+
+| Parameter | Type  |  Description   | 
+|----------:|:------|:---------------|
+| consumed | int | 本次使用掉的次数，详见后面补充说明  
+| description | string | 描述信息
+| meta | string | 描述信息
+ 
+补充说明：
+* {pickup}参数，请尽量使用pickup.id而不是code，有效code如果产生重复报错：THING_PICKUP_NOT_UNIQUE
+* consumed 参数，是本次使用掉的次数，比如满足 pickup.counter + consumed < pickup.quantity，否则会到报 THING_PICKUP_INSUFFICIENT ；如果 pickup.quantity 未设置，会报 THING_PICKUP_NOT_UNIQUE 。调用成功后，其结果是 pickup.counter += consumed，不会影响 pickup.quantity 
+
