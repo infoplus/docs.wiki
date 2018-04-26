@@ -47,7 +47,7 @@
 | 11.2s  | GET | /thing/{code}      | sys_thing      | sys   | 查询物品详情
 | 11.3s  | GET | /pickup/{pickup}/things | sys_thing | sys   | 查询指定收件码的可收物品
 | 11.4s  | GET | /pickup/{pickup}  | sys_thing | sys   | 查询指定收件码详情
-| 11.5s  | POST | /pickup/{pickup}  | sys_thing | sys   | 修改收件码次数、描述、meta
+| 11.5s  | POST | /pickup/{pickup}  | sys_thing_edit | sys   | 修改收件码次数、描述、meta
 
 
 ```php
