@@ -373,6 +373,19 @@ Task API 提供工作流、任务相关的查询接口
 ```
 * 获取指定Process的详细信息，包括其Task列表
 
+```php
+[2.10] GET "/process/{id}/data/{format}" @returns bytes[]
+```
+* 导出指定流水号的数据到Word/PDF 
+* 正确时返回文件流，错误时将设置非200的HTTP状态码，并返回json格式的Response
+* 参数：
+
+| Parameter | Type  |  Description   | 
+|----------:|:------|:---------------|
+| format  | string | docx、pdf、png
+| docTemplate  | string | 可选。流程中配置的Word模版的名称或者Id，使用名称时必须唯一。如不给出，使用该流程配置的导出模版。
+
+
 ## 3.x Task Execution API  
 
 | Id         | Method | EndPoint   |  Scope   | Token  | Description    |
