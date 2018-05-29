@@ -210,7 +210,7 @@ Task API 提供工作流、任务相关的查询接口
 | 2.4    | GET    | /me/processes/doing     | process |u/s | 获取用户在办
 | 2.5    | GET    | /me/processes/done      | process |u/s | 获取用户已办
 | 2.6    | GET    | /me/processes/completed | process |u/s | 获取用户doing+done
-| 2.7    | GET    | /me/processes/unrated   | process |u/s | 获取用户待评价
+| 2.7    | GET    | /me/processes/{cate}    | process |u/s | 获取用户“某类”流水列表，cate参考后面解释
 | 2.8    | GET    | /process/{id}           | process |u/s | 获取指定流程的详情
 | 2.9    | GET    | /process/{id}/data      | process |u/s | 获取指定流程的数据
 | 2.10   | GET    | /process/{id}/data/{format} | process |u/s | 导出指定流程的数据到Word/PDF
@@ -340,11 +340,16 @@ Task API 提供工作流、任务相关的查询接口
 [2.4] GET "/me/processes/doing" @returns Response<Process>  
 [2.5] GET "/me/processes/done" @returns Response<Process>  
 [2.6] GET "/me/processes/completed" @returns Response<Process>  
-[2.7] GET "/me/processes/unrated" @returns Response<Process>  
-```
+[2.7] GET "/me/processes/{cate}" @returns Response<Process>  
+```  
+* 此部分API均可表述为2.7的形式，cate为了便于扩展描述，目前支持：
+  * unrated：该用户未评价的流程实例  
+  * cc：抄送给该用户的流程实例 
+  * entrusted：委过给该用户的流程实例  
+  * admin|guest|operator：参考 API 4.4  
 * 获取当前用户在办（用户已经参与过，但流程为结束）、已办（用户已经参与过的已结束的流程）实例
 * 排序不可指定，均按最后一次办理时间逆序  
-* 已完成(completed) = doing + done，但排序时，doing优先 
+* 已完成(completed) = doing + done  
 * 待评级，返回由用户发起的、已经结束当尚未评价的Process
 * 上述接口均支持搜索、分页，参数为：
 
