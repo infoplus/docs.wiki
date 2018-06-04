@@ -17,7 +17,7 @@
     11. [Thing API](#11x-thing-api)   
 3. [InfoPlus Push API](#infoplus-push-api-long-polling)   
 4. [InfoPlus Messenger API](#messenger-api)   
-5. [Platform APIs](#platform-apis)
+5. [Platform APIs](#platform-apis)  
     1. [Enterprise API](#enterprise-api)   
     2. [Notification API](#notification-api)   
     3. [File API](#file-api)   
@@ -27,7 +27,7 @@
 # Glossary
 InfoPlus official APIs for Workflow & InfoPlus Apps developers.
 
-## General
+## General 
 * App：应用，分三种，后面详述  
 * Process：流程的一个实例（instance），有唯一的流水号  
 * Task：一个具体的任务，可被一个或多个用户办理，一个task仅能被办理一次  
@@ -668,7 +668,7 @@ d）3为完整的第一步Task数据结构的JSON
 ```
 
 ```php
-[6.3] PUT "/position/{post}:{dept}/users" @returns Response<Void>  
+[6.3] PUT "/position/{dept}:{post}/users" @returns Response<Void>  
 ```
 
 * 把人加到岗位／院系中（或理解为给岗位加人）参数：
