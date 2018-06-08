@@ -250,8 +250,11 @@ Task API 提供工作流、任务相关的查询接口
     "uri":{string},             // 查看流程用到的uri 
     "tags":{string},            // 该流程实例的标签，可以有多个，以逗号分隔
     "entry":{string},           // 流程实例流水号
-    "create":{long}             // 流程实例创建时间
-    "update":{long}             // 流程实例最后操作时间(本用户)
+    "create":{long},            // 流程实例创建时间
+    "update":{long},            // 流程实例最后操作时间(本用户) 
+    "read":{long},              // 最后一次阅读时间，仅支持抄送，2018/06新增 
+    "ccCreate":{long},          // 首次抄送给该用户的时间，2018/06新增 
+    "ccUpdate":{long},          // 最新抄送给该用户的时间，2018/06新增 
     "app":{app},                // 所属应用
     "owner":{profile},          // 流程实例所有者，用于区分是我的事宜还是别人的事宜
     "actualUser":{profile},     // 委托发起的流程的实际发起人
@@ -366,6 +369,7 @@ Task API 提供工作流、任务相关的查询接口
 | statuses   | string  | 状态范围，格式："draft,doing,suspended,done,killed"
 | sep        | boolean  | 是否是"别人的事情（[somebody else's problem](https://en.wikipedia.org/wiki/Somebody_else%27s_problem)）"
 | thing      | boolean  | 代收物品还是待办任务；null表示全部  
+| unread     | boolean  | 是否未读，仅支持查询抄送流程，2018/06新增 
 
 * 搜索逻辑（keyword参数）详述  
   * keyword的分词逻辑是"空格或逗号分隔"  
