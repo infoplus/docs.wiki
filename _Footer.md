@@ -1,1 +1,1 @@
-infoplus docs, powered by i@marstone.net
+infoplus docs, powered by [marstone](mailto:i@marstone.net)
