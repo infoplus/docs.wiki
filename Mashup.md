@@ -30,7 +30,7 @@
 | step-id | integer | 步骤号 
 | step-uuid | UUID | 步骤UUID  
 | format    | enum    | pdf、docx、png 
-| token    | string  | 用于验证匿名的摘要 
+| token    | string  | 用于验证匿名的摘要，计算方式参考后续说明  
 
 ### 参数digest的计算方式说明  
 * 计算方式：MD5(id|token|expire)，Hex格式，大小写不敏感
@@ -46,6 +46,8 @@
 | clear	  | boolean |  false | 仅显示表单，隐藏掉其他部分   
 | entrust | boolean | false | 提示切换委托/模拟调试的用户
 | theme	  | string  | - | 使用哪个主题，默认使用租户配置的   
+| lang	  | string  | - | 显示语言，参考[Internationalization](Internationalization)   
+| locale  | string  | - | 同上，但会持久化，影响当前浏览器所有表单    
 | release | boolean | - | 仅【a1】，是否发起正式版 
 | preview | boolean | false | 仅【a1】，是否强制显示预览页  
 | task    | enum    | ? | 仅【e6】，可选值：none、all、done 
