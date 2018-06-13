@@ -16,7 +16,7 @@
 * 【s2】回顾页（已办）：/form/{step-id}/render  
 * 【s3】打印页：/form/{step-id}/print  
 * 【s4】导出页：/form/{step-id}/export/{format}  
-* 【s5】匿名验真页：/form/{step-id or step-uuid}/view/{token}  
+* 【s5】匿名验真页：/form/{step-id or step-uuid}/view/{digest}  
 * 【s6】抄送查看页：/form/{step-id}/render?cc=true  
 
 # InfoPlus Form Path Parameters
@@ -32,7 +32,11 @@
 | format    | enum    | pdf、docx、png 
 | token    | string  | 用于验证匿名的摘要 
 
-* token参数计算方式：MD5(id|token|expire)，id为链接中的4种id之一，expire可选。
+### 参数digest的计算方式说明  
+* 计算方式：MD5(id|token|expire)，Hex格式，大小写不敏感
+* id：为链接中的4种id之一
+* token：每个流水一个，可在messenger端获得  
+* expire：可选 
 
 # InfoPlus Form Query Parameters
 
