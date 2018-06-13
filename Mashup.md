@@ -1,7 +1,7 @@
 # InfoPlus Form URIs
 
 ## 流程级  
-* 【a1】指南页：form/流程代码/start   
+* 【a1】指南页：/form/流程代码/start   
 
 ## 实例级
 * 【e1】查看页：/form/e流水号/render  
