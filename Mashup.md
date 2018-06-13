@@ -48,6 +48,6 @@
 | theme	  | string  | - | 使用哪个主题，默认使用租户配置的   
 | release | boolean | - | 仅【a1】，是否发起正式版 
 | preview | boolean | false | 仅【a1】，是否强制显示预览页  
-| task    | enum    | ? | 仅【e6】，可选值：none|all|done 
+| task    | enum    | ? | 仅【e6】，可选值：none、all、done 
 | cc      | boolean | false | 仅【s6】自动标记为已读   
 | expire  | long | null | 仅【e6】【s5】，超时Unix时间戳   
