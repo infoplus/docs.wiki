@@ -1,11 +1,11 @@
 # InfoPlus Form URIs
 
 ## 流程级  
-*【a1】流程预览页：form/流程代码/start）  
+*【a1】流程预览页：form/流程代码/start   
 
 ## 实例级
 *【e1】查看页：/form/e流水号/render  
-*【e2】管理页：/form/e流水号/admin
+*【e2】管理页：/form/e流水号/admin  
 *【e3】打印页：/form/e流水号/print  
 *【e4】导出页：/form/e流水号/export/{format}  
 *【e5】匿名验真页：/form/e流水号/view/{token}  
