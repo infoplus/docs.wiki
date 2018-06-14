@@ -8,7 +8,7 @@
 * 【e2】管理页：/form/e{entry-id}/admin    
 * 【e3】打印页：/form/e{entry-id}/print   
 * 【e4】导出页：/form/e{entry-id}/export/{format}  
-* 【e5】匿名验真页：/form/e{entry-id or entry-uuid}/view/{token}  
+* 【e5】匿名验真页：/form/e{entry-id or entry-uuid}/view/{digest}  
 * 【e6】转跳页：/form/{entry-uuid}/render  
 
 ## 步骤级  
