@@ -25,18 +25,18 @@
 | Parameter | Type  | Description   | 
 |----------:|:------|:---------------|
 | code	  | string | 流程定义代码   
-| entry-id | integer | 流水号  
-| entry-uuid | UUID  | 实例UUID    
-| step-id | integer | 步骤号 
-| step-uuid | UUID | 步骤UUID  
+| entry-id | integer | 流水号（四种id之一）  
+| entry-uuid | UUID  | 实例UUID（四种id之二）    
+| step-id | integer | 步骤号（四种id之三） 
+| step-uuid | UUID | 步骤UUID（四种id之四）  
 | format    | enum    | pdf、docx、png 
 | token    | string  | 用于验证匿名的摘要，计算方式参考后续说明  
 
 ### 参数digest的计算方式说明  
 * 计算方式：MD5(id|token|expire)，Hex格式，大小写不敏感
-* id：为链接中的4种id之一
+* id：为链接中的四种id中的任一种  
 * token：每个流水一个，可在messenger端获得  
-* expire：可选 
+* expire：可选，[Unix时间戳](https://en.wikipedia.org/wiki/Unix_time)，仅该时间戳前链接有效。 
 
 # InfoPlus Form Query Parameters
 
@@ -52,4 +52,4 @@
 | preview | boolean | false | 仅【a1】，是否强制显示预览页  
 | task    | enum    | ? | 仅【e6】，可选值：none、all、done 
 | cc      | boolean | false | 仅【s6】自动标记为已读   
-| expire  | long | null | 仅【e6】【s5】，超时Unix时间戳   
+| expire  | long | null | 仅【e5】【s5】，超时Unix时间戳   
