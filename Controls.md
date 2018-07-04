@@ -93,6 +93,7 @@ Organize   | 组织机构 |
 Code       | 代码表 |
 File       | 文件(JSON格式) |
 Thing      | 物品(JSON格式) |
+Location   | 位置类型,采用WGS84坐标系  |
 
 ## 控件类型
 目前支持的控件类型: 
@@ -125,38 +126,40 @@ Thing      | 物品(JSON格式) |
 | [CheckButton](#checkbutton) 			| check按钮     	| 显示一个按钮，有选中和不选中两种状态 |
 | [Thing](#thing) 		| 物品   | 输入物品 |
 | [IFrame](#iframe) 		| iframe   | 用于设计第三方控件 |  
+| [Map](#map) 		| 地图   | 用于显示位置或者让用户选取位置 |  
 
 另有2个重复控件: RepeatSection（重复节） RepeatTable（重复表），这两个控件可以是其它控件的容器，重复节和重复表的内容都由多行组成，可以进行行的增、删、上下移功能
 
 ### 控件支持的数据类型
 所有控件所支持的数据类型如下
 
- 控件类型\数据类型 			| string | anyURI | XHTML | integer | double | boolean | date | datetime | User | Organize | Code | File | Thing |
- ------						| :--:   | :--:   | :--:  | :--:    | :--:   | :--:    | :--: | :--:     | :--: | :--:     | :--: | :--: | :--: |
- [Edit](#edit)  			| *      |        |       | *       | *      |         |      |          |      |          |      |      |      |
- [TextArea](#textarea)		| *      |        |       |         |        |         |      |          |      |          |      |      |      |
- [RichText](#richtext)		|        |        | *     |         |        |         |      |          |      |          |      |      |      |
- [Remark](#remark)			| *      |        |       |         |        |         |      |          |      |          |      |      |      |
-[Date](#date)				|        |        |       |         |        |         | *    |          |      |          |      |      |      |
-[Check](#check) 			|        |        |       |         |        | *       |      |          |      |          |      |      |      |
-[Switch](#switch) 			|        |        |       |         |        | *       |      |          |      |          |      |      |      |
-[CheckList](#checklist)		| *      |        |       |         |        |         |      |          |      |          |      |      |      |
-[Option](#option)      		| *      |        |       |         |        | *       |      |          |      |          |      |      |      |
-[OptionList](#optionlist)	|        |        |       |         |        |         |      |          |      |          |      |      |      |
-[Select](#select) 			|        |        |       |         |        |         |      |          |      |          | *    |      |      |
-[Suggester](#suggester)		|        |        |       |         |        |         |      |          | *    | *        | *    |      |      |
-[Label](#label) 			| *      | *      | *     | *       | *      | *       | *    | *        | *    | *        | *    | *     |      |
-[Hidden](#hidden) 			| *      | *      |       | *       | *      | *       | *    |          | *    | *        | *    | *     |      |
-[Anchor](#anchor) 			| *      | *      |       |         |        |         |      |          |      |          | *    |      |      |
-[File](#file)   			| *      |        |       |         |        |         |      |          |      |          |      | *    |      |
-[Image](#image) 			| *      | *      |       |         |        |         |      |          |      |          |      | *    |      |
-[Picture](#picture) 			| *      |        |       |         |        |         |      |          |      |          |      | *    |      |
-[Help](#help)  				| *      |        |       |         |        |         |      |          |      |          |      |      |      |
-[Button](#button)			| *      |        |       |         |        |         |      |          |      |          |      |      |      |
-[LinkButton](#linkbutton)	| *      |        |       |         |        |         |      |          |      |          |      |      |      |
-[CheckButton](#checkbutton)		|        |        |       |         |        | *       |      |          |      |          | *    |      |      |
-[IFrame](#iframe)	|        | *       |       |         |        |         |      |          |      |          |      |      |      |
-[Thing](#thing)	|        |         |       |         |        |         |      |          |      |          |      |      | *      |
+ 控件类型\数据类型 			| string | anyURI | XHTML | integer | double | boolean | date | datetime | User | Organize | Code | File | Thing | Location | 
+ ------						| :--:   | :--:   | :--:  | :--:    | :--:   | :--:    | :--: | :--:     | :--: | :--:     | :--: | :--: | :--: | :--: |
+ [Edit](#edit)  			| *      |        |       | *       | *      |         |      |          |      |          |      |      |      |      |
+ [TextArea](#textarea)		| *      |        |       |         |        |         |      |          |      |          |      |      |      |      |
+ [RichText](#richtext)		|        |        | *     |         |        |         |      |          |      |          |      |      |      |      |
+ [Remark](#remark)			| *      |        |       |         |        |         |      |          |      |          |      |      |      |      |
+[Date](#date)				|        |        |       |         |        |         | *    |          |      |          |      |      |      |      |
+[Check](#check) 			|        |        |       |         |        | *       |      |          |      |          |      |      |      |      |
+[Switch](#switch) 			|        |        |       |         |        | *       |      |          |      |          |      |      |      |      |
+[CheckList](#checklist)		| *      |        |       |         |        |         |      |          |      |          |      |      |      |      |
+[Option](#option)      		| *      |        |       |         |        | *       |      |          |      |          |      |      |      |      |
+[OptionList](#optionlist)	|        |        |       |         |        |         |      |          |      |          |      |      |      |      |
+[Select](#select) 			|        |        |       |         |        |         |      |          |      |          | *    |      |      |      |
+[Suggester](#suggester)		|        |        |       |         |        |         |      |          | *    | *        | *    |      |      |      |
+[Label](#label) 			| *      | *      | *     | *       | *      | *       | *    | *        | *    | *        | *    | *     |      |      |
+[Hidden](#hidden) 			| *      | *      |       | *       | *      | *       | *    |          | *    | *        | *    | *     |      |      |
+[Anchor](#anchor) 			| *      | *      |       |         |        |         |      |          |      |          | *    |      |      |      |
+[File](#file)   			| *      |        |       |         |        |         |      |          |      |          |      | *    |      |      |
+[Image](#image) 			| *      | *      |       |         |        |         |      |          |      |          |      | *    |      |      |
+[Picture](#picture) 			| *      |        |       |         |        |         |      |          |      |          |      | *    |      |      |
+[Help](#help)  				| *      |        |       |         |        |         |      |          |      |          |      |      |      |      |
+[Button](#button)			| *      |        |       |         |        |         |      |          |      |          |      |      |      |      |
+[LinkButton](#linkbutton)	| *      |        |       |         |        |         |      |          |      |          |      |      |      |      |
+[CheckButton](#checkbutton)		|        |        |       |         |        | *       |      |          |      |          | *    |      |      |      |
+[IFrame](#iframe)	|        | *       |       |         |        |         |      |          |      |          |      |      |      |      |
+[Thing](#thing)	|        |         |       |         |        |         |      |          |      |          |      |      | *      |      |
+[Map](#map)	|        |         |       |         |        |         |      |          |      |          |      |      |      | *     |
 
 ### 控件通用属性
 所有控件所支持的通用属性如下
