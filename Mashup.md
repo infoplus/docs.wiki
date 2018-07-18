@@ -50,6 +50,6 @@
 | locale  | string  | - | 同上，但会持久化，影响当前浏览器所有表单    
 | release | boolean | - | 仅【a1】，是否发起正式版 
 | preview | boolean | false | 仅【a1】，是否强制显示预览页  
-| task    | enum    | ? | 仅【e6】，可选值：none、all、done 
+| task    | enum    | ? | 仅【e1】，可选值：none、all、done，用于无管理权限时检查是否转跳到待办/已办 
 | cc      | boolean | false | 仅【s6】自动标记为已读   
 | expire  | long | null | 仅【e5】【s5】，超时Unix时间戳   
