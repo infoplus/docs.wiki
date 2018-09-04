@@ -263,7 +263,7 @@ Task API 提供工作流、任务相关的查询接口
     "rating":{int},             // 评价星级，1-5
     "review":{string},          // 评价内容
     "pendingTasks":{string},    // 当前的待办
-    "priority":{string},        // 优先级：normal、important，可为空默认normal
+    "priority":{string},         // 优先级：normal、important，可为空默认normal
     "tasks":[{task}]            // 任务列表，仅当GET /process/{id} 时有效
     // TYPE {milestone}
     "milestone":{               // 本流程经到达的最后一个里程碑
