@@ -263,7 +263,7 @@ Task API 提供工作流、任务相关的查询接口
     "rating":{int},             // 评价星级，1-5
     "review":{string},          // 评价内容
     "pendingTasks":{string},    // 当前的待办
-    "priority":{string},         // 优先级：normal、important，可为空默认normal
+    "priority":{string},        // 优先级：normal、important，可为空默认normal
     "tasks":[{task}]            // 任务列表，仅当GET /process/{id} 时有效
     // TYPE {milestone}
     "milestone":{               // 本流程经到达的最后一个里程碑
@@ -302,8 +302,8 @@ Task API 提供工作流、任务相关的查询接口
     "actionName":{string},        // 办理时选择的步骤名称
     "expireTime":{long},          // 承诺办理时间
     "remark":{string},            // 办理用户填写的备注信息
+    "review":{string},            // 办理用户填写的批注信息
     "status":{int},               // 状态：1.待做，2.已做 
-    "":{string},        // 优先级：normal、important，可为空默认normal
     "thing": {                    // 任务物品
         "id":{uuid},              // 物品Id
         "code":{string},          // 物品条形码
@@ -315,8 +315,10 @@ Task API 提供工作流、任务相关的查询接口
          "code":{string},            // action code
          "remarkRequired":{boolean}, // 是否备注必填
     }],
+    "actioners": {profile},       // 可办理人列表，仅用于GraphQL查询，2018/09新增
+    "reviewers": {profile},       // 被抄送人列表，仅用于GraphQL查询，2018/09新增  
     "permission": {
-        "print":{boolean}         // 该步骤是否支持打印
+        "print":{boolean}         // 该步骤是否支持打印，尚未支持
     }
 }
 ```
