@@ -21,8 +21,8 @@
 {
   "secure" : {boolean},     // 是否验证token，默认false
   "token" : {string},       // token内容
-  "tokenExpire" : {long},   // token超时时间，Unix时间戳，仅适用与自管token
-  "tokenDisposable" : {boolean}, // 是否一次性，默认false，仅适用与自管token
+  "tokenExpire" : {long},   // token超时时间，Unix时间戳，仅适用于自管token
+  "tokenDisposable" : {boolean}, // 是否一次性，默认false，仅适用于自管token
 }
 ```
 
