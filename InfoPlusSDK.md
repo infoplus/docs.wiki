@@ -1,4 +1,5 @@
 # Introduction
+* InfoPlus SDK分为服务端SDK和[客户端JS-SDK](#infoplus-js-sdk)，后面如无特殊说明，均指服务端SDK。
 * 本文皆在介绍InfoPlus SDK的所需的Messenger API的接口标准  
 * 对于Workflow开发人员来说，您一般无须关注此细节，使用我们提供的SDK即可 
 * 我们已经开源 InfoPlus [.NET SDK](https://github.com/infoplus/sdk_net) 和 [Java SDK](https://maven.dev.sjtu.edu.cn/#nexus-search;quick~com.quantangle)  
@@ -177,3 +178,12 @@ public enum EventTypes {
     }
 
 ```
+
+
+# InfoPlus-JS-SDK
+* 引用方式：
+```html
+<script src="http://example.com/infoplus/static/js/sdk/infoplus.sdk.js?v=153812"></script>
+```
+
+
