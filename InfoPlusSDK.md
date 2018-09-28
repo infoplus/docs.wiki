@@ -183,7 +183,7 @@ public enum EventTypes {
 # InfoPlus-JS-SDK
 ## 引用方式（请把example.com/infoplus/ 换成您的部署位置）
 ```html
-<script src="http://example.com/infoplus/static/js/sdk/infoplus.sdk.js?v=153812"></script>
+<script src="http://example.com/infoplus/static/js/sdk/infoplus.sdk.js"></script>
 ```
 ## 主要功能（尚待完善）
 1. 跨站通讯（开发IFrame控件）
