@@ -80,6 +80,8 @@ public enum EventTypes {
     {
         // *who*, sometimes can also be found in Step.AssignUser
         public InfoPlusUser User { get; set; }
+        // *who* actually made this move. in other words, the *Entruster*
+        public InfoPlusUser ActualUser { get; set; }
         // *when*, unix timestamp
         public long When { get; set; }
 
