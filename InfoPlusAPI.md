@@ -238,7 +238,8 @@ Task API 提供工作流、任务相关的查询接口
     "visible":{boolean},       // 是否可见
     "ready":{boolean},         // 是否可发起
     "system":{string},         // 所属系统。工作流应用的此字段为空；用于区分管理企业内其他系统提供的“可办“
-    "currentVersion":{version} // 当前版本的详细配置，仅 API 4.1 含有此信息。
+    "currentVersion":{version},// 当前版本的详细配置，仅 API 4.1/4.2 含有此信息
+    "versions":[{version}]     // 所有版本列表，仅 API 4.1 可指定返回此信息
 }
 ```
 * Process：工作流应用的实例。一个App可以被发起多个Process
@@ -480,8 +481,8 @@ d）3为完整的第一步Task数据结构的JSON
 
 | Id         | Method | EndPoint   |  Scope   | Token  | Description    |
 |:-----------|:-------|:-----------|:---------|:-------|:---------------|
-| 4.1 | GET   | /app/{idc}             | sys_app       |sys| 获取app的meta信息（如字段等）
-| 4.2 | POST  | /app/{idc}             | sys_app_edit  |sys| 保留
+| 4.1 | GET   | /app/{idc}             | sys_app       |u/s| 获取app的meta信息（含表单字段、版本）
+| 4.2 | POST  | /app/{idc}             | sys_app_edit  |u/s| 修改app的meta信息、上下线
 | 4.3 | GET   | /me/apps/{access}      | app           |u/s| 按权限获取当前用户的应用列表
 | 4.4 | GET   | /me/processes/{access} | process       |u/s| 按权限获取当前用户的实例列表
 | 4.5 | POST  | /process/{id}          | sys_process_edit  |sys| 可对实例执行终止挂起等多种动作
@@ -498,7 +499,15 @@ d）3为完整的第一步Task数据结构的JSON
 
 ```php
 [4.1] GET "/app/{idc}" @returns Response<App>   
-```
+``` 
+
+* 参数：
+
+| Parameter | Type  |  Description   | 
+|----------:|:------|:---------------|
+|version    |string | 可选，用于查询指定版本的schema信息 |
+|includeVersions    |boolean | 可选，默认false。是否返回该应用的版本列表信息 |
+
 * Version对象：表示一个工作流版本的所有配置，定义如下：
 ```javascript
 // TYPE {version} 
@@ -508,9 +517,30 @@ d）3为完整的第一步Task数据结构的JSON
     "current":{boolean},    // 是否当前版本
     "schema":{schema},      // 数据表、字段定义
     "graph":{graph},        // 流程图节点、边的定义
-    "events":[{event}]      // 回调事件
+    "events":[{event}]      // 回调事件 
 }
 ```
+
+
+```php
+[4.2] POST "/app/{idc}" @returns Response<App>  
+```
+* 修改该app的meta信息、对该流程上下线等。
+
+* 参数：
+
+| Parameter | Type  |  Description   | 
+|----------:|:------|:---------------|
+|online     |string | 可选，要上线的流程版本的id |
+|offline    |string | 可选，要下线的流程版本的id |
+|beta       |boolean | 可选，指定是正式还是测试发布，对于调试版api强制为true |
+|recommendation      |integer | 修改应用的推荐度 |
+|ready      |boolean | 修改应用的ready属性 |
+|visible    |boolean | 修改应用的visible属性 |
+|department |string | 修改应用的主管部门属性 |
+|contact    |string | 修改应用的联系方式属性 |
+
+
 
 ```php
 [4.3] GET "/me/apps/{access}" @returns Response<App>  
