@@ -237,7 +237,7 @@ Task API 提供工作流、任务相关的查询接口
     "rated":{integer},         // 评价次数
     "visible":{boolean},       // 是否可见
     "ready":{boolean},         // 是否可发起
-    "system":{string},         // 所属系统。工作流应用的此字段为空；用于区分管理企业内其他系统提供的“可办“
+    "system":{string},         // 所属系统。“工作流应用”的system为空。 
     "currentVersion":{version},// 当前版本的详细配置，仅 API 4.1/4.2 含有此信息
     "versions":[{version}]     // 所有版本列表，仅 API 4.1 可指定返回此信息
 }
@@ -527,13 +527,13 @@ d）3为完整的第一步Task数据结构的JSON
 ```
 * 修改该app的meta信息、对该流程上下线等。
 
-* 参数：
+* 参数（所有参数均为可选，默认为null/false）：
 
 | Parameter | Type  |  Description   | 
 |----------:|:------|:---------------|
-|online     |string | 可选，要上线的流程版本的id |
-|offline    |string | 可选，要下线的流程版本的id |
-|beta       |boolean | 可选，指定是正式还是测试发布，对于调试版api强制为true |
+|online     |string | 要上线的流程版本的id |
+|offline    |string | 要下线的流程版本的id |
+|beta       |boolean | 指定是正式还是测试发布，对于调试版api强制为true |
 |recommendation      |integer | 修改应用的推荐度 |
 |ready      |boolean | 修改应用的ready属性 |
 |visible    |boolean | 修改应用的visible属性 |
