@@ -255,4 +255,11 @@
 $$.addingRepeat(function(repeatControl,newRow){});<br>
 $$.addedRepeat(function(repeatControl,newRow){});<br>
 两个参数分别为重复节表控件以及新增出来的行
+
+* 相关用户查询完成事件
+
+触发时机：在相关用户查询完成后触发<br>
+调用语法：$$.candidatesQueried(function(ul){});
+ul参数是相关用户查询完后弹出的用户列表元素，可以修改其中的li子元素改变外观，所需的用户数据存在$(li).data("user")中
+
          
