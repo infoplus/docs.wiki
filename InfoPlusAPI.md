@@ -426,11 +426,10 @@ b）需对"步骤"勾选"允许系统用户办理"，而API 3.1则不需要。�
 | thing     | string  | 物品码，收取物品时必须
 | pickup    | string  | 取件码，取件步骤给出，会验证此码并标记为已使用
 
-* 注(*)：userId='[INFER]'，可推断办理用户，推断逻辑是： 
-   * 前提是：pickup不为空、且token不含用户信息  
-   * 系统用户可办时，使用系统用户  
-   * 否则，如只有一个可办用户，使用该用户，系统用户会被记录为委托人  
-   * 否则，报 ACCESS_DENIED 错误  
+* 注(*)：userId为空或者和pickup.user不一致时，逻辑是：
+   * 如果userId为空，且系统用户可办，则会使用系统用户 
+   * 如果pickup.user存在，则作为userId；参数的userId或者系统用户会被记录为委托人 
+
 
 ```php
 [3.2] PUT "/process" @returns Response<String>
