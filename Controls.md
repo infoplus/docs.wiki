@@ -502,6 +502,13 @@ flyout窗口中的页面同样需要引用[infoplus.sdk.js](https://github.com/i
 	9 chineseAmount(value) 小写金额转化为中文大写金额<br>
 	10 数学函数parseInt parseFloat abs acos asin atan atan2 ceil cos exp floor log max min pow random round sin sqrt tan 其中parseInt和parseFloat和javascript中原生的两个解析int float类型的函数作用相同，其余函数和Math类里的同名方法作用相同，详细请参考javascript文档。<br>
 
+#### 表单字段的值与对象
+
+　　表达式中用到表单字段时，可以直接用其值也可以用其对象，多数情况下用值就可以满足需求，例如$fieldA表示字段fieldA的值，如果想用表单对象，那么需要在字段名后面跟上Ref表示引用对象，例如$fieldARef表示引用fieldA字段对应的控件对象，这个控件对象中会封装一些属性供表达式中使用。
+
+　　目前可以使用以下对象属性
+
+* permission 字段权限，和流程编辑器中勾选的权限相一致
 
 
 #### 公式
