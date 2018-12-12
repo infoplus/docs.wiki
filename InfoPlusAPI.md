@@ -749,10 +749,10 @@ d）3为完整的第一步Task数据结构的JSON
 
 | Id         | Method | EndPoint   |  Scope   | Token  | Description    |
 |:-----------|:-------|:-----------|:---------|:-------|:---------------|
-| 8.1 | GET   | /stats/apps              | stats       |user| 按应用、分类的统计
-| 8.2 | GET   | /stats/app/{id}/processes/status            | stats  |user| 按时间区间的实例状态统计
-| 8.3 | GET   | /stats/app/{id}/processes/recent       | stats           |user| 按时间轴的实例行为统计
-| 8.4 | GET   | /stats/app/{id}/tasks/todo | stats       |user| 按任务的等待时间统计
+| 8.1 | GET   | /stats/apps              | stats       |u/s| 按应用、分类的统计
+| 8.2 | GET   | /stats/app/{id}/processes/status            | stats  |u/s| 按时间区间的实例状态统计
+| 8.3 | GET   | /stats/app/{id}/processes/recent       | stats           |u/s| 按时间轴的实例行为统计
+| 8.4 | GET   | /stats/app/{id}/tasks/todo | stats       |u/s| 按任务的等待时间统计
 
 
 ```php
@@ -776,6 +776,7 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 |start     |long | 时间区间：开始时间Unix时间戳 |
 |finish     |long    | 时间区间：结束时间Unix时间戳 
 
+* app的id可以为"*"，表示不限应用 
 * 实例的状态有4种，进行/挂起/终止/结束
 * 在给出的时间范围（start, finish）内对所有“发起时间”在这个范围内的实例
 * 返回示例：
@@ -799,6 +800,7 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 |----------:|:------|:---------------|  
 |cycle     |string | 统计周期，[hour|day|week|month|year] 
 
+* app的id可以为"*"，表示不限应用 
 * cycle取不同值时默认对应的周期数是：hour/24, day/7, week/52, month/3, year/5  
 
 * RecentCounters定义：  
@@ -814,7 +816,9 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 /* 按任务的等待时间统计 */
 [8.4] GET "/stats/app/{id}/tasks/todo" @returns Response<Timestamp, Integer>  
 ```
-* 参数同8.3, cycle
+
+* app的id可以为"*"，表示不限应用 
+* 参数同8.3, cycle 
 
 ## 9.x Tenant API  
 * 查询企业内（租户）的设置或实体（membership|tag|setting）
