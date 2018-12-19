@@ -523,6 +523,7 @@ flyout窗口中的页面同样需要引用[infoplus.sdk.js](https://github.com/i
 4 如果fieldA具有属性attrC，fieldB想根据该属性变化，则设置fieldB公式为$fieldA.attrC<br>
 5 如果fieldB也同样为Code、User、Organize且想根据fieldA的属性（例如teacher）变化，那么引起其变化的属性值必须有相应的_name字段支持，即必须fieldA同时具有属性teacher,teacher_name,设置fieldB公式为fieldA.teacher，则fieldB的显示值和实际值都根据fieldA的teacher变化，如果fieldA只有teacher属性，但是没有teacher_name属性，那么在上例中fieldB只会改变其值，但是显示值会为空<br>
 * 对于重复节表里的字段支持显示当前行号,用变量$INDEX即可（注意该行号以0为起始）
+* 对于重复节表里的字段支持显示所在重复节表（最里面的那层）当前行数,用变量$COUNT表示
 　　
 
 #### 公式实例
