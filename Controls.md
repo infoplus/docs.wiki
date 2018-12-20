@@ -303,7 +303,7 @@ Location   | 位置类型,采用WGS84坐标系  |
 
 * AllowExt 是否允许外部输入，如果为true，那么可以输入一个不在感知结果之中的值 
 * IndepDeptOnly 是否只显示顶级部门（仅对Organize数据类型有效，true|false）
-* UserFilters 用户限定条件(仅对User数据类型有效) 格式dept1[:post1],dept2[:post2]，用部门和岗位来限定用户，其中post可以为*,*代表所有岗，如果不限定岗位，表示所有正式岗(formal==true)
+* UserFilters 用户限定条件(仅对User数据类型有效) 格式[dept1][:post1],[dept2][:post2]，用部门和岗位来限定用户，其中post可以为*,*代表所有岗，如果不限定岗位，表示所有正式岗(formal==true)
 * UserPosts 已废弃，请使用UserFilters
 
 备注：<br>
