@@ -19,6 +19,18 @@ GET "/file/{id}" @returns <文件流>
 * 默认情况下可免token，此链接可直接提供给浏览器使用（用于下载、图片显示等）
 * 安全方式需要给出access_token，具体请参考后续“安全附件”章节。
 
+## 文件修改 
+```php
+POST/DELETE "/file/{id}" @returns Response<File> 
+```
+* 文件修改，相当于重传但保持id，格式与上传相同 
+
+## 文件删除
+
+```php
+DELETE "/file/{id}" 
+```
+
 ## 文件meta信息查询、管理 
 ```php
 GET/POST "/file/{id}/meta" @returns Response<File>
