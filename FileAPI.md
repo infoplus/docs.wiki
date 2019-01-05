@@ -1,25 +1,25 @@
 # 接口概述
 
-* 用于上传、管理文件，会产生持久化的链接（或也可以认为是文件的唯一id）
+* FileAPI旨在存储、管理文件。上传到FileAPI的文件会产生持久化的链接（或也可以认为是文件的唯一id）
 
+## 文件上传 
 ```php
 PUT "/file" @returns Response<File>  
 ```
-* 上传一个文件
 * 上传协议完全符合HTTP的multipart/form-data的上传方式，可使用如下命令直接测试：
 ```
 curl -XPUT -F file=@local-file.txt "http://example.com/file?access_token={token}"
 ```
-* 可增加 secure={boolean} 参数，来指定下载文件时是否需要token控制，可参考后续安全文件章节
+* 可指定 secure={boolean} 参数，来指定下载文件时是否需要token控制，具体可参考后续安全文件章节说明 
 
+## 文件下载 
 ```php
 GET "/file/{id}" @returns <文件流>
 ```
-* 下载一个文件
 * 默认情况下可免token，此链接可直接提供给浏览器使用（用于下载、图片显示等）
 * 安全方式需要给出access_token，具体请参考后续“安全附件”章节。
 
-
+## 文件meta信息查询、管理 
 ```php
 GET/POST "/file/{id}/meta" @returns Response<File>
 ```
@@ -30,11 +30,13 @@ curl -XPOST -d '{"meta":{"secure":true,"token":"********"}}' "http://example.com
 ```
 * 可在meta中指定需要生成的缩略图尺寸
 
+## 缩略图 
 ```php
 * GET "/file/{id}/thumb/{size}" @returns {文件流}
 ```
 * 下载缩略图，size格式为"NxM"。（如无该尺寸，则就近匹配？）
 
+## 数据结构 
 ```javascript 
 // TYPE {file} 
 {
