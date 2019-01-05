@@ -954,8 +954,8 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 参见： [Notification API](NotificationAPI)
 
 ## File API
-* 非结构化存储  
-* 文档尚待完善  
+* 用于存储文件，生成持久化链接。
+* 参见[非结构化存储](FileAPI)  
 
 ## Task Integration API
 * 集成企业内其他系统的任务，统一呈现于任务中心  
