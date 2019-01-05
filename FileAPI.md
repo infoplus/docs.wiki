@@ -1,5 +1,68 @@
 # 接口概述
-* 参考：http://developer.sjtu.edu.cn/wiki/EnterpriseAPIs#.E9.9D.9E.E7.BB.93.E6.9E.84.E5.8C.96.E5.AD.98.E5.82.A8
+
+* 用于上传、管理文件，会产生持久化的链接（或也可以认为是文件的唯一id）
+
+```php
+PUT "/file" @returns Response<File>  
+```
+* 上传一个文件
+* 上传协议完全符合HTTP的multipart/form-data的上传方式，可使用如下命令直接测试：
+```
+curl -XPUT -F file=@local-file.txt "http://example.com/file?access_token={token}"
+```
+* 可增加 secure={boolean} 参数，来指定下载文件时是否需要token控制，可参考后续安全文件章节
+
+```php
+GET "/file/{id}" @returns <文件流>
+```
+* 下载一个文件
+* 默认情况下可免token，此链接可直接提供给浏览器使用（用于下载、图片显示等）
+* 安全方式需要给出access_token，具体请参考后续“安全附件”章节。
+
+
+```php
+GET/POST "/file/{id}/meta" @returns Response<File>
+```
+* 获取或修改该文件的meta数据，包含文件名、创建日期、修改日期、文件大小等
+* 举例：
+```
+curl -XPOST -d '{"meta":{"secure":true,"token":"********"}}' "http://example.com/file?access_token={token}"
+```
+* 可在meta中指定需要生成的缩略图尺寸
+
+```php
+* GET "/file/{id}/thumb/{size}" @returns {文件流}
+```
+* 下载缩略图，size格式为"NxM"。（如无该尺寸，则就近匹配？）
+
+```javascript 
+// TYPE {file} 
+{
+    "mime":{string},                      // 文件类型，未知二进制类型为"application/octet-stream", 参见MIME types定义。
+    "size":{integer},                     // 文件大小，单位byte
+    "createTime":{long},                  // 创建日期
+    "lastModified":{long},                // 最后修改日期
+    "thumbsizes":["n1*m1","n2*m2",...],   // 获取或指定上传的文件需要生成以下规格的缩略图，最多允许5张，如果比例和原比例不同，则会拉伸。缩略图大小不会超过原图，同时不会超过1024x768
+    "sha1Hash":{String}
+    "tags":{string},                      // 逗号分隔的字符串
+    "meta":{
+       "secure":{boolean},
+       "token" : {string},               // token内容
+       "tokenExpire" : {long},           // token超时时间，Unix时间戳
+       "tokenDisposable" : {boolean},    // 是否一次性，默认false
+       ...
+    },
+    "id":{guid},
+    "name":{string},                      // 文件名
+    "kind":"canvas.file",                 // 常量
+    "uri":{uri},                          //文件下载地址
+
+}
+```
+
+* 其他参考：
+1. http://en.wikipedia.org/wiki/Internet_media_type
+2. http://www.ietf.org/rfc/rfc2046.txt
 
 # 安全文件  
 
