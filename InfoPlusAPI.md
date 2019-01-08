@@ -900,9 +900,8 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 | Parameter | Type  |  Description   |  
 |----------:|:------|:---------------| 
 |app        |string | 委托的应用。委托仅支持办理，不支持发起。|
-|start      |long   | 时间区间：委托生效的Unix时间戳 |
-|finish     |long   | 时间区间：委托失效的Unix时间戳 |
-
+|from       |long   | 时间区间：委托生效的Unix时间戳。注：20190107版之前参数名是start   |
+|to         |long   | 时间区间：委托失效的Unix时间戳。注：20190107版之前参数名是finish  |
 
 
 ## 11.x Thing API  
