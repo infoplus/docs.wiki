@@ -356,8 +356,8 @@ Task API 提供工作流、任务相关的查询接口
   * admin|guest|operator：参考 API 4.4  
 * 获取当前用户在办（用户已经参与过，但流程为结束）、已办（用户已经参与过的已结束的流程）实例
 * 排序可通过order参数指定，可选值：[update|create|action]，默认update(最后修改时间）   
-  * action仅支持 doing|done|completed，含义是：该用户参与过的步骤的办理时间，如果参与过多步按最新的计算。2019年1月新增 
-  * 可使用 desc|asc 指定排序方向 
+  * action仅支持 doing|done|completed，含义是：该用户参与过的步骤的办理时间，如参与过多步按最新的计算。2019/01新增 
+  * 可使用 desc|asc 指定排序方向，可选，默认 desc 
 * 已完成(completed) = doing + done  
 * 待评级，返回由用户发起的、已经结束当尚未评价的Process
 * 上述接口均支持搜索、分页，参数为：
@@ -376,7 +376,7 @@ Task API 提供工作流、任务相关的查询接口
 | sep        | boolean  | 是否是"别人的事情（[somebody else's problem](https://en.wikipedia.org/wiki/Somebody_else%27s_problem)）"
 | thing      | boolean  | 代收物品还是待办任务；null表示全部  
 | unread     | boolean  | 是否未读，仅支持查询抄送流程，2018/06新增 
-| order      | string   | 格式"field [desc|asc]"，2018/10新增 
+| order      | string   | 格式 **"{field} \[desc\|asc\]"**，2018/10新增 
 
 * 搜索逻辑（keyword参数）详述  
   * keyword的分词逻辑是"空格或逗号分隔"  
