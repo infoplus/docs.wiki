@@ -739,12 +739,34 @@ d）3为完整的第一步Task数据结构的JSON
     "object":{string},          // 权限对象，具体含义因scope而异
     "position": {position}      // 仅当scope为position时，object的详情
 }
-```
+``` 
 
 * scope: 可选值: [position|engine|enterprise|workflow|instance|code]
   * 注：API 7.2/7.3/7.4 目前仅支持position  
 * object: 因scope而异，当scope为position时，object为[Position格式](#general)。  
-* permission: R（读）、W（写）、X（特殊），具体解释因scope而异  
+
+
+```php
+[7.2] GET "/access/{scope}/{object}/users" @returns Response<User+Position>  
+```
+
+| Parameter | Type  |  Description   |  
+|----------:|:------|:---------------| 
+|includePositions     |boolean | 可选，是否也返回该权限对象的管理岗，false（默认）只返回管理员 | 
+
+
+```php
+[7.3] PUT "/access/{scope}/{object}/users" @returns Response<Void>  
+```
+
+| Parameter | Type  |  Description   |  
+|----------:|:------|:---------------| 
+|code       |string | 授权到的用户账号或用户Id |
+|position   |string | 授权到的部门、岗位，即 [Position](#general)  | 
+|permission |string | R（读）、W（写）、X（特殊），具体解释因scope而异  |
+
+* code 和 position 二选一，至少也只能给出一种 
+* API-7.4 的参数也是 code 或 position 二选一 
 
 ## 8.x Stats API  
 
