@@ -1,7 +1,10 @@
 # Overview 
 * InfoPlus Messenger System: Event-Driven Integration 
 ## What's Messenger? 
-* “Messenger”是InfoPlus平台和第三方系统之间的事件驱动的互操作机制，简而言之，就是流程的钩子/回调。这些回调包括流程处理的全生命期，包括从流程创建终止、到各步骤办理、打印、草稿、甚至到界面的每个控件的变化和感知提示。开发者可以在这些回调中控制界面显示、检查操作的合法性、以及实现对自身业务系统的数据存取和接口调用等。
+* “Messenger”是InfoPlus平台和第三方系统之间的事件驱动的互操作机制，简而言之，就是流程的钩子/回调。
+* [事件](#events)涵盖流程处理的全生命期，包括从流程创建/结束/终止、各步骤办理/打印/草稿/撤回、界面的每个控件的变化/感知等。
+* 开发者可以在这些回调中控制界面显示、检查操作的合法性、以及实现对自身业务系统的数据存取和接口调用等。
+
 ## 如何使用？
 * 流程开发者可以在流程编辑器中定义Messenger程序的访问地址，并勾选要触发的[事件](#events)，参考：
 <img src="https://raw.githubusercontent.com/infoplus/docs/gh-pages/images/messenger-create.jpg"/>   
