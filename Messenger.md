@@ -4,12 +4,15 @@
 * “Messenger”是InfoPlus平台和第三方系统之间的事件驱动的互操作机制，简而言之，就是流程的钩子/回调。
 * [事件](#events)涵盖流程处理的全生命期，包括从流程创建/结束/终止、各步骤办理/打印/草稿/撤回、界面的每个控件的变化/感知等。
 * 开发者可以在这些回调中控制界面显示、检查操作的合法性、以及实现对自身业务系统的数据存取和接口调用等。
+* Messenger和InfoPlus平台之间可通过REST/WebService等不同方式进行交互，具体实现上并不限制任何技术框架，但建议上请参考/使用我们的[SDK](InfoPlusSDK)来简化开发过程。
 
 ## 如何使用？
 * 流程开发者可以在流程编辑器中定义Messenger程序的访问地址，并勾选要触发的[事件](#events)，参考：
 <img src="https://raw.githubusercontent.com/infoplus/docs/gh-pages/images/messenger-create.jpg"/>   
 
 * 开发者可在messenger中开发各种事件的处理程序，具体实现因[SDK](InfoPlusSDK)而异，请具体参考sdk的开源代码和实现。
+* 开发过程中需要的的数据模型，可通过IDE来生成，参考：
+<img src="https://raw.githubusercontent.com/infoplus/docs/gh-pages/images/messenger-models.jpg"/>   
 
 
 # Events
