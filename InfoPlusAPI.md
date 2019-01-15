@@ -16,7 +16,7 @@
     10. [Entrust API](#10x-entrust-api)   
     11. [Thing API](#11x-thing-api)   
 3. [InfoPlus Push API](#infoplus-push-api-long-polling)   
-4. [InfoPlus Messenger API](#messenger-api)   
+4. [InfoPlus Messenger API](#infoplus-messenger-api)   
 5. [Platform APIs](#platform-apis)  
     1. [Enterprise API](#enterprise-api)   
     2. [Notification API](#notification-api)   
