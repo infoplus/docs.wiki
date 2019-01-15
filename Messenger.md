@@ -12,7 +12,7 @@
 
 * 开发者可在messenger中开发各种事件的处理程序，具体实现因[SDK](InfoPlusSDK)而异，请具体参考sdk的开源代码和实现。
 * 开发过程中需要的的数据模型，可通过IDE来生成，参考：
-<img src="https://raw.githubusercontent.com/infoplus/docs/gh-pages/images/messenger-models.jpg"/>   
+<img src="https://raw.githubusercontent.com/infoplus/docs/gh-pages/images/messenger-models.png"/>   
 
 
 # Events
