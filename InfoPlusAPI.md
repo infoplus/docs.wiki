@@ -96,13 +96,13 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 ```javascript
 {
     "id": "a55a00cc-164f-11e5-b54f-deb2e04cda62"
-    "name": "Jinbo Du",
-    "uri": "http://www.marstone.net/",
-    "account": "marstone",
+    "name": "John Doe",
+    "uri": "http://example.com/",
+    "account": "john-doe",
     "enterprise":
     {
         "id":"a55a2408-164f-11e5-b54f-deb2e04cda62",
-        "name":"Marstone Studio"
+        "name":"Foxhound"
     }
 }
 ```
@@ -564,7 +564,7 @@ d）3为完整的第一步Task数据结构的JSON
 |kill       | 终止此流程实例
 |suspend    | 挂起，挂起后此流程实例所有的待办任务暂时从用户待办中移除
 |resume     | 挂起恢复
-|compensate | 补偿，作用是触发[Messenger API](#messenger-api)的Compensate事件
+|compensate | 补偿，作用是触发[Messenger API](#infoplus-messenger-api)的Compensate事件
 |archive    | 归档，使流程对用户不可见。仅发起人可对无其他人参与过的流程归档。
 |tag        | 保留
 |mark       | 修改优先级  
@@ -959,9 +959,10 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 * 文档尚待完善
 
 
-# InfoPlus Messenger API
-* Messenger API为引擎和Messneger之间传输的标准接口  
-* 其细节一般由SDK封装一般来说开发者无需关注，SDK在[此](https://github.com/infoplus/sdk_net)开源  
+# InfoPlus Messenger API 
+* [Messenger](Messenger)是InfoPlus平台和第三方系统之间的事件驱动的互操作机制 
+* Messenger API为引擎和Messneger之间传输的标准接口 
+* 其细节一般由SDK封装一般来说开发者无需关注，请参考[InfoPlus SDK](InfoPlusSDK)访问开源项目和架构文档  
 * 如果您使用Python、Perl、NodeJS等我们尚未支持的SDK，请阅读Write your own [SDK](InfoPlusSDK)  
 
 # Platform APIs
