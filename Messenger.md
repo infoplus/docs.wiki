@@ -180,9 +180,10 @@ public class FieldChangeDemoMessenger : AbstractMessenger
     cancel : {boolean},
 
     // 仅当cancel时有效，作为告知前台的提示信息
+    // 提示信息支持显示网页链接，语法为[显示的文字](http://xxx.xx.com)
     prompt: {string},
 
-    // 同上，但作为"更新信息"显示
+    // 同上，但作为"详细信息"显示，不支持显示网页链接
     detail: {string},
 
     // 表单数据，具体格式可参见[FormData]词条，可用于：
