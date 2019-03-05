@@ -143,9 +143,9 @@ Location   | 位置类型,采用WGS84坐标系  |
 [Date](#date)				|        |        |       |         |        |         | *    |          |      |          |      |      |      |      |
 [Check](#check) 			|        |        |       |         |        | *       |      |          |      |          |      |      |      |      |
 [Switch](#switch) 			|        |        |       |         |        | *       |      |          |      |          |      |      |      |      |
-[CheckList](#checklist)		| *      |        |       |         |        |         |      |          |      |          |      |      |      |      |
+[CheckList](#checklist)		| *      |        |       |         |        |         |      |          |      |          |  *   |      |      |      |
 [Option](#option)      		| *      |        |       |         |        | *       |      |          |      |          |      |      |      |      |
-[OptionList](#optionlist)	|        |        |       |         |        |         |      |          |      |          |      |      |      |      |
+[OptionList](#optionlist)	|        |        |       |         |        |         |      |          |      |          |  *   |      |      |      |
 [Select](#select) 			|        |        |       |         |        |         |      |          |      |          | *    |      |      |      |
 [Suggester](#suggester)		|        |        |       |         |        |         |      |          | *    | *        | *    |      |      |      |
 [Label](#label) 			| *      | *      | *     | *       | *      | *       | *    | *        | *    | *        | *    | *     |      |      |
