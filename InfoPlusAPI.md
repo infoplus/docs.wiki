@@ -941,22 +941,56 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 * 更详细说明，请参考[ThingAPI](ThingAPI)。
 
 # InfoPlus Push API (Long polling)
-* 文档尚待完善
+* 用于长链接的方式订阅服务端的事件，比如订阅用户的待办、抄送等的变化。
 ## Sub(FrontEnd)  
-* GET /infoplus/message/sub  
+
+```php
+/* 前端js通过长连接方式订阅 */
+GET "https://{平台域名}/infoplus/message/sub" 
+```
+* 参数表：
 
 | Parameter | Type  |  Description   | 
 |----------:|:------|:---------------|
 |uid        |string | 用户id，可以是GUID或 TenantUserId@Domain
-|tid        |string | 事件类型，现在仅支持："task"（待办）
+|tid        |string | 事件类型，多个使用逗号分隔。目前支持："task"（待办）、"cc"（抄送，201810）
 |since      |long   | 时间戳，精确到毫秒，仅sub该时间之后的事件
 |callback   |string | 用于JSONP的回调函数
 
-## Sub(BackEnd)  
-* redis pub/sub，TASK_DIRTY，文档尚待完善
+* 注：此接口不建议直接。建议通过 [infoplus的jssdk](InfoPlusSDK) 来使用此功能  
 
-## Pub
-* 文档尚待完善
+## Sub(BackEnd)  
+* 尚不支持。
+
+## Pub(BackEnd)
+* 
+```php
+/* 发布一个消息，平台会通知所有符合条件的订阅者 */
+[0.2] POST "/message" @returns MessageResult   
+```
+* 参数表：
+
+| Parameter | Type  |  Description   | 
+|----------:|:------|:---------------|
+|uid        |string | 用户id，可以是GUID或 TenantUserId@Domain
+|tid        |string | 消息类型。目前支持："task"（待办）、"cc"（抄送，201810）
+|eid        |string | 事件id，具体视消息类型而定。
+
+```javascript
+// TYPE {MessageResult} 
+{
+    "error":{string},         // 错误信息
+    "time":{long},            // 时间戳。注意是单位为"毫秒数"的Unix时间戳  
+    "message":{               // Message数据结构，仅当pub时有效 
+        "uid":{string},           // 用户的GUID
+        "type":{string},          // 消息类型
+        "eid":{string},           // 事件id（如有）
+        "time":{long},            // 该消息的产生时间戳，单位是毫秒 
+        "payload":{string}        // 尚不支持
+     },       
+    "messages":[{Message}],   // Message数据结构的数组，仅当sub时有效   
+}
+```
 
 
 # InfoPlus Messenger API 
