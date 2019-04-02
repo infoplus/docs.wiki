@@ -963,11 +963,14 @@ GET "https://{平台域名}/infoplus/message/sub"
 * 尚不支持。
 
 ## Pub(BackEnd)
-* 
+* 后台调用接口发布一个消息，平台会通知所有符合条件的订阅者（sub）  
+* 所需scope为：sys_message_edit  
+
 ```php
-/* 发布一个消息，平台会通知所有符合条件的订阅者 */
+/* 发布一个消息 */
 [0.2] POST "/message" @returns MessageResult   
-```
+``` 
+
 * 参数表：
 
 | Parameter | Type  |  Description   | 
