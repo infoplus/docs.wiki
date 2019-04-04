@@ -8,7 +8,7 @@
 * 【e2】管理页：/form/e{entry-id}/admin    
 * 【e3】打印页：/form/e{entry-id}/print   
 * 【e4】导出页：/form/e{entry-id}/export/{format}  
-* 【e5】匿名验真页：/form/e{entry-id or entry-uuid}/view/{digest}  
+* 【e5】匿名验真页：/form/e{entry-id}/view/{digest} 或 /form/{entry-uuid}/view/{digest}
 * 【e6】转跳页：/form/{entry-uuid}/render  
 
 ## 步骤级  
@@ -16,7 +16,7 @@
 * 【s2】回顾页（已办）：/form/{step-id}/render  
 * 【s3】打印页：/form/{step-id}/print  
 * 【s4】导出页：/form/{step-id}/export/{format}  
-* 【s5】匿名验真页：/form/{step-id or step-uuid}/view/{digest}  
+* 【s5】匿名验真页：/form/{step-id}/view/{digest} 或 /form/{step-uuid}/view/{digest} 
 * 【s6】抄送查看页：/form/{step-id}/render?cc=true  
 
 # InfoPlus Form Path Parameters
