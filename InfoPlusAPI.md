@@ -653,7 +653,14 @@ d）3为完整的第一步Task数据结构的JSON
 [5.3] POST "/triple/{type}/{idc}" @returns Response<{type}>  
 ```
 
-* 目前（20170626）参数仅支持tags，type仅支持post/dept，即，给院系或岗位打标签。
+* 对于 type=post或dept 时支持的可修改参数有（20170626版起）：
+
+| Parameter | Type  |  Description   | 
+|----------:|:------|:---------------|
+|description|string | 修改描述信息   
+|tags       |string | 打标签，一般用于分类  
+|meta       |string | JSON的key/value的meta信息，用于存储其他客户端自行解释的信息  
+
 
 ```php
 [5.5] GET "/triple/{type}s" @returns Response<{type}>  
