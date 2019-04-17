@@ -335,7 +335,7 @@ Task API 提供工作流、任务相关的查询接口
 [2.3] GET "/me/tasks/todo" @returns Response<Task> 
 ```
 * 获取当前用户可管理/查看的待办任务
-* 不支持分页
+* 支持分页（2018之后）
 
 | Parameter | Type  |  Description   | 
 |----------:|:------|:---------------|
