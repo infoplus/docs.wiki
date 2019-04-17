@@ -342,6 +342,9 @@ Task API 提供工作流、任务相关的查询接口
 | sep	  | boolean | 是否别人发起的，为空表示全部   
 | thing	  | boolean | 是否是物品待收，为空表示全部   
 | entrust | boolean | 是否是委托待办，为空表示false   
+| start	  | integer | 分页起始条序号，0下标
+| limit	  | integer | 分页返回条数，不给此参数则返回条目数由系统来决定。
+
 
 ```php
 [2.4] GET "/me/processes/doing" @returns Response<Process>  
@@ -364,8 +367,6 @@ Task API 提供工作流、任务相关的查询接口
 
 | Parameter | Type  |  Description   | 
 |----------:|:------|:---------------|
-| start	  | integer | 起始条序号，0下标
-| limit	  | integer | 返回数，不给此参数则返回条目数由系统来决定。
 | app	  | string  | 应用的code，只看该应用processes
 | entry   | integer | 流水号（20170116版新增）
 | keyword | string  | 搜索关键字，搜索范围包括：标题（name）和标签（tags）
@@ -376,6 +377,8 @@ Task API 提供工作流、任务相关的查询接口
 | sep        | boolean  | 是否是"别人的事情（[somebody else's problem](https://en.wikipedia.org/wiki/Somebody_else%27s_problem)）"
 | thing      | boolean  | 代收物品还是待办任务；null表示全部  
 | unread     | boolean  | 是否未读，仅支持查询抄送流程，2018/06新增 
+| start	  | integer | 分页起始条序号，0下标
+| limit	  | integer | 分页返回条数，不给此参数则返回条目数由系统来决定。
 | order      | string   | 格式 **"{field} \[desc\|asc\]"**，2018/10新增 
 
 * 搜索逻辑（keyword参数）详述  
@@ -671,8 +674,8 @@ d）3为完整的第一步Task数据结构的JSON
 
 | Parameter | Type  |  Description   |  
 |----------:|:------|:---------------| 
-|start     |int    | 分页开始下标，零下标 |
-|limit     |int    | 分页结束下标，开区间 | 
+|start     |int    | 分页参数，开始下标，零下标 |
+|limit     |int    | 分页参数，页面大小，不给出时由系统决定 | 
 |keyword   |string | 查询关键字，逗号或空格分割，同User控件使用方式 |
 |positions |string | 岗位、院系限定，同User控件的[UserFilters](Controls#suggester)参数  
 
