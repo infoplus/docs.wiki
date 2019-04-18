@@ -563,7 +563,7 @@ flyout窗口中的页面同样需要引用[infoplus.sdk.js](https://github.com/i
 
 #### visible
 　　visible设置普通控件或者重复节表控件是否可见，目前有三个属性style,rowStyle,itemStyle可以用于设置可见性，其中visible用于设置普通控件或者重复节表控件是否可见，rowVisible用于设置普通控件或者重复节表控件所在tr或者所在重复行是否可见，itemVisible用于设置重复节表每一行是否可见。这三个设置的参数都是一个布尔值，true可见，false不可见。visible与在style里设置display是等价的，例如现在有个字段（fieldA）想根据另一个字段(fieldB，int类型)的值是否大于0决定显示与否，那么可以设置fieldA的visible：第一个参数格子填$fieldB>0，条件格子留空即可；相对应的可以通过设置2条style来达到相同的目的：style1:参数填写display:none，条件填写$fieldB<=0;style2参数填写display:,条件填写$fieldB>0。<br>
-　　使用rowVisible来控制表单部分内容显示或者不显示的时候，请尽量不要使用带rowSpan或者colSpan的Table,如果有rowSpan或者colSpan，可以考虑里面再嵌套一层只有一行内容的table。
+　　使用rowVisible来控制表单部分内容显示或者不显示的时候，请尽量不要使用带rowSpan或者colSpan的Table,如果有rowSpan或者colSpan，可以考虑里面再嵌套一层只有一行内容的table。<br>
 　　colVisible用于在重复表中控制某个字段所在列是否显示或者不显示。
 #### 视图的visible
 　　视图的visible比较特殊，单列一栏说明。可以对视图设置动态，点击所有字段的根对象，可以对视图的动态进行设置，如图：<br>
