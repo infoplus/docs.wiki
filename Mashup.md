@@ -33,7 +33,7 @@
 | token    | string  | 用于验证匿名的摘要，计算方式参考后续说明  
 
 ### 参数digest的计算方式说明  
-* 计算方式：MD5(id|token|expire)，Hex格式，大小写不敏感
+* 计算方式：MD5(id|token|expire) 或 MD5(id|token|expire|template)，Hex格式，大小写不敏感
 * id：为链接中的四种id中的任一种，但必须和链接一致  
 * token：每个流水一个，可在messenger端获得  
 * expire：**如MD5中使用则必须给出** ，[Unix时间戳](https://en.wikipedia.org/wiki/Unix_time)，仅该时间戳前链接有效。 
@@ -52,4 +52,5 @@
 | preview | boolean | false | 仅【a1】，是否强制显示预览页  
 | task    | enum    | ? | 仅【e1】，可选值：none、all、done，用于无管理权限时检查是否转跳到待办/已办 
 | cc      | boolean | false | 仅【s6】自动标记为已读   
-| expire  | long | null | 仅【e5】【s5】，超时Unix时间戳   
+| expire  | long    | null | 仅【e5】【s5】，超时Unix时间戳   
+| template| string  | null | 表单视图id，仅用于匿名验真页，可指定使用哪个视图显示   
