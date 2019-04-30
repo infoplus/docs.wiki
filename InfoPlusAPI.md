@@ -370,6 +370,7 @@ Task API 提供工作流、任务相关的查询接口
 | app	  | string  | 应用的code，只看该应用processes
 | entry   | integer | 流水号（20170116版新增）
 | keyword | string  | 搜索关键字，搜索范围包括：标题（name）和标签（tags）
+| fullText   | boolean | keyword搜索是否使用全文检索。默认false。需数据库支持。  
 | timestamps | string  | 发起时间戳范围，格式："1476000000~1477000000"
 | lastUpdate | string  | 更新时间戳范围，格式同上  
 | milestones | string  | 里程碑范围，格式："60~100"
@@ -380,6 +381,7 @@ Task API 提供工作流、任务相关的查询接口
 | start	  | integer | 分页起始条序号，0下标
 | limit	  | integer | 分页返回条数，不给此参数则返回条目数由系统来决定。
 | order      | string   | 格式 **"{field} \[desc\|asc\]"**，2018/10新增 
+
 
 * 搜索逻辑（keyword参数）详述  
   * keyword的分词逻辑是"空格或逗号分隔"  
