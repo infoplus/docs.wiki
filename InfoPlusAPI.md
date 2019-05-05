@@ -358,7 +358,7 @@ Task API 提供工作流、任务相关的查询接口
   * entrusted：委过给该用户的流程实例（2017/05新增）  
   * admin|guest|operator：参考 API 4.4  
 * 获取当前用户在办（用户已经参与过，但流程为结束）、已办（用户已经参与过的已结束的流程）实例
-* 排序可通过order参数指定，可选值：[update|create|action]，默认update(最后修改时间）   
+* 排序可通过order参数指定，可选值：[update|create|action|auto]，默认update(最后修改时间）   
   * action仅支持 doing|done|completed，含义是：该用户参与过的步骤的办理时间，如参与过多步按最新的计算。2019/01新增 
   * 可使用 desc|asc 指定排序方向，可选，默认 desc 
 * 已完成(completed) = doing + done  
