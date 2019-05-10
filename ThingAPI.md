@@ -66,9 +66,11 @@
 | userId | string | 可指定某用户专用；不指定用户的取件码为默认取件码
 | format | string | \[Numeric8\|AlplabetNumeric8\] 取件码格式，默认8位纯数字  
 | description | string | 描述信息
-| expire | long | 有效期的Unix时间戳，默认30天后
+| expire | long | 有效期的Unix时间戳，默认30天后 
 | quantity | int | 有效数量，比如打印份数。默认NULL
- 
+| state  | string | 可选。适用的流程节点，可支持正则表达式匹配。默认 "box(.+)"
+| action | string | 可选。物品收取时执行的流程动作，默认适用一键办理的动作 
+
 ```php
 [2] GET "/thing/{code}" @returns Response<Thing>
 ``` 
@@ -99,8 +101,11 @@
 | Parameter | Type  |  Description   | 
 |----------:|:------|:---------------|
 | consumed | int | 本次使用掉的次数，详见后面补充说明  
-| description | string | 描述信息
-| meta | string | 描述信息
+| expire   | int | 有效期。参考PUT操作定义 
+| description | string | 描述。参考PUT操作定义 
+| state  | string | 状态。参考PUT操作定义 
+| action | string | 动作。参考PUT操作定义 
+| meta | string | 自定义元数据。参考PUT操作定义 
  
 补充说明：
 * {pickup}参数，请尽量使用pickup.id而不是code，有效code如果产生重复报错：THING_PICKUP_NOT_UNIQUE
