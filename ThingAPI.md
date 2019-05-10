@@ -35,6 +35,8 @@
     "used": {long},         // 被使用时间
     "quantity": {int},      // 可使用次数
     "counter": {int},       // 已使用次数
+    "state": {string},      // 取件码限制使用的状态（流程步骤代码），支持正则表达式 
+    "action": {string},     // 取件时执行的动作（流程按钮代码） 
     "meta": {string},       // 自定义属性集  
 }
 ```
