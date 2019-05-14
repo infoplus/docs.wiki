@@ -296,6 +296,7 @@ Task API 提供工作流、任务相关的查询接口
     "uri":{string},               // 展示表单所需的url
     "description":{string},       // 摘要
     "process":{process},          // 所属流程实例
+    "subProcess":{process},       // 对应的子流程，仅对子流程节点有效
     "assignUser":{profile},       // 指派给的用户，可能为空，表示未指定具体用户
     "actionUser":{profile},       // 办理用户，仅对doing|done有效
     "actualUser":{profile},       // 实际操作的用户，"被委托人"，2017/04/01新增
@@ -650,9 +651,31 @@ d）3为完整的第一步Task数据结构的JSON
 [5.1] GET "/triple/{type}/{idc}" @returns Response<{type}>  
 ```
   
-* type可选值包括：[user|dept|post]，但目前仅支持post  
+* type可选值包括：[user|dept|post] 
 * 返回的post格式中会包含一个apps列表，即使用到该岗位的所有应用。
 * 注意目前idc参数，只能使用code，对于全局应用，需要通过 code@domain，或者额外的domain参数来指定租户   
+
+
+```php
+[5.2] PUT "/triple/{type}" @returns Response<{type}>  
+```
+* type可选值包括：[user|dept|post] 
+
+| Parameter | Type  |  Description   | 
+|----------:|:------|:---------------|
+|code       |string | 实体代码
+|name       |string | 实体名称
+|description|string | 实体描述信息   
+|source     |string | 实体来源，默认PUSH     
+|tags       |string | （仅dept|post）标签，一般用于分类  
+|meta       |string | （仅dept|post）JSON的key/value的自定义信息   
+|email      |string | （仅user）邮件地址 
+|phone      |string | （仅user）手机号码 
+|title      |string | （仅user）称谓，如校长、院士等  
+|express    |string | （仅user）是否外部非sso用户 
+|parent     |string | （仅dept）父组织机构   
+|independent|string | （仅dept）是否独立部门 
+|formal     |string | （仅post）是否身份岗   
 
 
 ```php
