@@ -16,6 +16,7 @@ POST /{format}?template={url}&data={json}&fields={json}&page={integer}
 * 其中key即为下面的fields的name    
 * 具体说明可参考 [FormData](FormData) 的"数据表示"=>"传输数据"   
 * 图片请使用url或InfoPlus的File格式（JSON），如：{ "name":"avatar.png", "uri":"http://example.com/a.png" }
+* 物品类型（Thing，在fields的type中定义）数据，将按条形码图片方式导出  
 
 ### fields:  
 * 给出所有涉及到的字段列表，定义如下：     
