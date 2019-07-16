@@ -1,6 +1,6 @@
 # 0. 概述  
-* 任务中心API，用于任务源头系统和任务中心系统进行集成
-* 任务源头系统通过推或者拉的方式，将任务同步到任务中心系统中  
+* 待办中心API，用于任务源头系统和任务中心系统进行集成
+* 应用（任务源）系统可以选择通过推或者拉的方式，将任务同步到待办中心系统中  
 
 # 1. 技术规范  
 
@@ -23,7 +23,7 @@ type Mutation {
   # Mutation【3】：增量删除一个流程实例的Tasks列表，Tasks列表仅需给出Id即可   
   deleteTasks(process:Process!, timestamp:Long):Process  
   # Mutation【4】：删除一个流程实例，仅需给出Id（或entry+system）即可   
-  deleteProcess(process:Process!, timestamp:Long):Process
+  deleteProcess(process:Process!, timestamp:Long):Process 
 }
 ``` 
 
@@ -62,14 +62,16 @@ type Query {
 
 ### 按实例全量推 
 * 任务源通过调用 Mutation【1】【4】实现  
+* 可同时实现上述“拉模式”接口以提高实时性 
 
 ### 按实例增量推 
 * 任务源通过调用 Mutation【2】【3】【4】实现，为保障数据一致性，需辅助使用Query【1】对比。  
+* 可同时实现上述“拉模式”接口以提高实时性 
 
-# 数据结构定义 
+# 附录：数据结构定义 
 * 本节定义本组API的 GraphQL Schema 
 
-## 类型定义：App
+## 附1. 类型定义：App
 * 指代一类可办事项 
 
 ```javascript
@@ -92,7 +94,7 @@ type Query {
     "system":{string},         // 所属系统 
 }
 ```
-## 类型定义：Process
+## 附2. 类型定义：Process
 * 工作流应用的实例。一个App可以被发起多个Process
 ```javascript
 // TYPE {process} 
@@ -118,7 +120,7 @@ type Query {
     "tasks":[{task}]            // 任务列表 
 }
 ```
-## 类型定义：Task 
+## 附3. 类型定义：Task 
 * 需要用户办理的任务，每个Process由1或多个Task组成。 
 
 ```javascript
@@ -145,7 +147,7 @@ type Query {
 }
 ```
 
-## 类型定义：Profile  
+## 附4. 类型定义：Profile  
 * 表示一个用户  
  
 ```javascript
