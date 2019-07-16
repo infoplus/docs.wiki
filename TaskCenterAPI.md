@@ -1,3 +1,58 @@
+# 概述  
+* 任务中心API，用于任务源头系统和任务中心系统进行集成
+* 任务源头系统通过推或者拉的方式，将任务同步到任务中心系统中  
+
+# 技术规范  
+
+## OAuth2授权 
+* 推送接口需使用 Client Credential方式授权，参考：https://tools.ietf.org/html/rfc6749#section-4.4 
+* 查询接口可使用所有OAuth授权方式  
+
+## GraphQL接口 
+* 协议参考：https://graphql.org/ 
+* App、Process、Task三级类型定义，具体定义参考后面附录。   
+
+### 变更定义：
+
+```graphql
+type Mutation {
+  # Mutation【1】：全量同步一个流程实例，待办中心会最终与传入Process及其Tasks信息保持一致 
+  syncProcess(process:Process!, timestamp:Long):Process
+  # Mutation【2】：增量同步一个流程实例及其的Tasks列表，Tasks列表内容按Id视为新增或更新  
+  pushProcess(process:Process!, timestamp:Long):Process
+  # Mutation【3】：增量删除一个流程实例的Tasks列表，Tasks列表仅需给出Id即可   
+  deleteTasks(process:Process!, timestamp:Long):Process  
+  # Mutation【4】：删除一个流程实例，仅需给出Id（或entry+system）即可   
+  deleteProcess(process:Process!, timestamp:Long):Process
+}
+``` 
+
+* timestamp给出该Process变更的毫秒级Unix时间戳。待办中心按照此时间戳保障任务级的时间箭头的一致性  
+
+### 查询定义： 
+```graphql
+type Query {
+  # Query【1】：根据流程Id或“流水号+系统”查询给定流程实例及其任务详情  
+  process(id:Long, entry:Long, system:String):Process 
+  # Query【2】：查询用户的任务列表，cate可选范围：[todo]，含义：[待办]   
+  tasks(cate:String!, userId:String):[Tasks] 
+  # Query【3】：查询用户的流程实例列表，cate可选范围：[doing|done|completed]，含义：[进行中]已完成|doing+done]
+  processes(cate:String!, userId:String):[Process] 
+}
+```
+* 当不使用 OAuth2 的用户授权方式时，userId必传 
+* Query【2】和【3】的其他参数参考： https://github.com/infoplus/docs/wiki/InfoPlusAPI#2x-task-api 
+
+## 推送接口（WebSocket）
+* 用于实现 Web 页面的实时刷新。尚待完善 
+
+# 方案 
+* 
+
+## 方案比较 
+
+
+
 # 数据结构定义 
 * 本节定义本组API的 GraphQL Schema 
 
@@ -35,7 +90,7 @@
     "tags":{string},            // 该流程实例的标签，可以有多个，以逗号分隔
     "entry":{string},           // 流程实例流水号
     "create":{long},            // 流程实例创建时间
-    "update":{long},            // 流程实例最后操作时间(本用户) 
+    "update":{long},            // 流程实例最后操作时间  
     "sort":{long},              // 排序值，会根据排序方式而不同，可参考order参数，目前均为时间戳。 
     "app":{app},                // 所属应用
     "owner":{profile},          // 流程实例所有者，用于区分是我的事宜还是别人的事宜
@@ -50,7 +105,7 @@
     "tasks":[{task}]            // 任务列表 
 }
 ```
-# 类型定义：Task 
+## 类型定义：Task 
 * 需要用户办理的任务，每个Process由1或多个Task组成。 
 
 ```javascript
@@ -86,6 +141,4 @@
     "id":{guid},                    // 无意义的唯一id
     "name":{string},                // 实名
     "account":{string},             // 租户内的用户id，租户唯一  
-    "email":{string},               // 该用户邮箱  
-    "phone":{string},               // 该用户手机 
 } 
