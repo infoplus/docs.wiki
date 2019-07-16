@@ -158,7 +158,9 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 {
     "id":{guid},                    // 无意义的唯一id
     "name":{string},                // 实名
-    "account":{string},             // 租户内的用户id，租户唯一
+    "account":{string},             // 租户内的用户id，租户唯一  
+    "email":{string},               // 该用户邮箱  
+    "phone":{string},               // 该用户手机     
     "favoriteApps": [ {string} ],   // Favorite的应用code
     "favoriteTasks": [ {integer} ], // Favorite的任务id
     "favoriteTags": [ {string} ],   // Favorite的标签
@@ -222,7 +224,7 @@ Task API 提供工作流、任务相关的查询接口
 // TYPE {app} 
 {
     "id":{guid},               // 无意义的唯一id
-    "name":{string},           // 实名
+    "name":{string},           // 服务事项名称 
     "uri":{string},            // 启动uri
     "code":{string},           // 应用代码，可用于部分api调用，表示该app的发布版
     "abbreviation":{string},   // 缩略名
@@ -232,8 +234,8 @@ Task API 提供工作流、任务相关的查询接口
     "palette":{string},        // 调色板颜色，形如：#ff0000
     "department":{string},     // 负责院系
     "contact":{string},        // 联系人及其方式描述
-    "recommend":{integer},     // 推荐度，0到5星
-    "rating":{integer},        // 评价汇总
+    "recommend":{integer},     // 推荐度 
+    "rating":{integer},        // 评价汇总，0到100分
     "rated":{integer},         // 评价次数
     "visible":{boolean},       // 是否可见
     "ready":{boolean},         // 是否可发起
@@ -261,6 +263,7 @@ Task API 提供工作流、任务相关的查询接口
     "owner":{profile},          // 流程实例所有者，用于区分是我的事宜还是别人的事宜
     "actualUser":{profile},     // 委托发起的流程的实际发起人
     "status":{string},          // 流程状态：doing、suspended、done、killed
+    "stateEx":{string},         // 流程终止节点状态，2019/08新增
     "version":{long},           // 所属工作流的创建时间戳，2016/03/02新增
     "rating":{int},             // 评价星级，1-5
     "review":{string},          // 评价内容
@@ -296,18 +299,18 @@ Task API 提供工作流、任务相关的查询接口
     "uri":{string},               // 展示表单所需的url
     "description":{string},       // 摘要
     "process":{process},          // 所属流程实例
-    "subProcess":{process},       // 对应的子流程，仅对子流程节点有效
+    "subProcess":{process},       // 对应的子流程，仅对子流程任务有效
     "assignUser":{profile},       // 指派给的用户，可能为空，表示未指定具体用户
     "actionUser":{profile},       // 办理用户，仅对doing|done有效
     "actualUser":{profile},       // 实际操作的用户，"被委托人"，2017/04/01新增
     "assignTime":{long},          // 指派时间
     "actionTime":{long},          // 办理时间
-    "actionName":{string},        // 办理时选择的步骤名称
+    "actionName":{string},        // 办理时选择的动作名称
     "expireTime":{long},          // 承诺办理时间
     "renderTime":{long},          // 此任务表单第一次渲染的时间，2018/11/30新增
     "remark":{string},            // 办理用户填写的备注信息
     "review":{string},            // 办理用户填写的批注信息
-    "status":{int},               // 状态：1.待做，2.已做 
+    "status":{int},               // 状态：1.待做，2.已做，3.子流程 
     "thing": {                    // 任务物品
         "id":{uuid},              // 物品Id
         "code":{string},          // 物品条形码
@@ -319,10 +322,10 @@ Task API 提供工作流、任务相关的查询接口
          "code":{string},            // action code
          "remarkRequired":{boolean}, // 是否备注必填
     }],
-    "actioners": {profile},       // 可办理人列表，仅用于GraphQL查询，2018/09新增
-    "reviewers": {profile},       // 被抄送人列表，仅用于GraphQL查询，2018/09新增  
+    "actioners": [{profile}],      // 可办理人列表，仅用于GraphQL查询，2018/09新增
+    "reviewers": [{profile}],      // 被抄送人列表，仅用于GraphQL查询，2018/09新增  
     "permission": {
-        "print":{boolean}         // 该步骤是否支持打印，尚未支持
+        "print":{boolean}          // 该步骤是否支持打印，尚未支持
     }
 }
 ```
