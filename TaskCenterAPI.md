@@ -1,0 +1,91 @@
+# 数据结构定义 
+* 本节定义本组API的 GraphQL Schema 
+
+## 类型定义：App
+* 指代一类可办事项 
+
+```javascript
+// TYPE {app} 
+{
+    "id":{guid},               // 无意义的唯一id
+    "name":{string},           // 可办事项名称
+    "uri":{string},            // 启动uri
+    "code":{string},           // 应用代码，可用于部分api调用，表示该app的发布版
+    "abbreviation":{string},   // 缩略名
+    "description":{string},    // 服务摘要
+    "tags":{string},           // 应用标签，可以有多个，以逗号分隔，第一个作为主分类
+    "icon":{uri},              // 图标uri
+    "palette":{string},        // 调色板颜色，形如：#ff0000
+    "department":{string},     // 负责院系
+    "contact":{string},        // 联系人及其方式描述
+    "recommend":{integer},     // 推荐度，整数 
+    "rating":{integer},        // 评价汇总，0到100分
+    "rated":{integer},         // 评价次数
+    "system":{string},         // 所属系统 
+}
+```
+## 类型定义：Process
+* 工作流应用的实例。一个App可以被发起多个Process
+```javascript
+// TYPE {process} 
+{
+    "id":{guid},                // 无意义的唯一id 
+    "name":{string},            // 流程实例名称
+    "uri":{string},             // 查看流程实例用到的uri 
+    "tags":{string},            // 该流程实例的标签，可以有多个，以逗号分隔
+    "entry":{string},           // 流程实例流水号
+    "create":{long},            // 流程实例创建时间
+    "update":{long},            // 流程实例最后操作时间(本用户) 
+    "sort":{long},              // 排序值，会根据排序方式而不同，可参考order参数，目前均为时间戳。 
+    "app":{app},                // 所属应用
+    "owner":{profile},          // 流程实例所有者，用于区分是我的事宜还是别人的事宜
+    "actualUser":{profile},     // 委托发起的流程的实际发起人
+    "status":{string},          // 流程状态：doing、suspended、done、killed
+    "stateEx":{string},         // 流程终止节点状态 
+    "version":{long},           // 所属App版本的创建时间戳 
+    "rating":{int},             // 评价星级，1-5
+    "review":{string},          // 评价内容 
+    "pendingTasks":{string},    // 当前的待办任务名称列表，逗号分割 
+    "priority":{string},        // 优先级：normal、important，可为空默认normal
+    "tasks":[{task}]            // 任务列表 
+}
+```
+# 类型定义：Task 
+* 需要用户办理的任务，每个Process由1或多个Task组成。 
+
+```javascript
+// Type: {task} 
+{
+    "id":{guid},
+    "name":{string},              // 当前任务名，如："待审核"、"申请单填写"
+    "uri":{string},               // 展示本任务表单所需的url
+    "description":{string},       // 摘要
+    "process":{process},          // 所属流程实例
+    "subProcess":{process},       // 对应的子流程，仅对子流程任务有效
+    "assignUser":{profile},       // 指派给的用户，可能为空，表示未指定具体用户
+    "actionUser":{profile},       // 办理用户，仅对doing|done有效
+    "actualUser":{profile},       // 实际操作的用户，"被委托人" 
+    "assignTime":{long},          // 指派时间
+    "actionTime":{long},          // 办理时间
+    "actionName":{string},        // 办理时选择的动作名称
+    "expireTime":{long},          // 承诺办理时间 
+    "renderTime":{long},          // 此任务表单第一次渲染的时间，用于标记该任务“已读” 
+    "remark":{string},            // 办理用户填写的备注信息 
+    "status":{string},            // 状态：[todo|done|sub]  
+    "actioners": [{profile}],      // 可办理人列表 
+    "reviewers": [{profile}],      // 被抄送人列表 
+}
+```
+
+## 类型定义：Profile  
+* 表示一个用户  
+ 
+```javascript
+// TYPE {profile} 
+{
+    "id":{guid},                    // 无意义的唯一id
+    "name":{string},                // 实名
+    "account":{string},             // 租户内的用户id，租户唯一  
+    "email":{string},               // 该用户邮箱  
+    "phone":{string},               // 该用户手机 
+} 
