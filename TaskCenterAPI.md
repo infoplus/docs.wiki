@@ -1,14 +1,14 @@
-# 概述  
+# 0. 概述  
 * 任务中心API，用于任务源头系统和任务中心系统进行集成
 * 任务源头系统通过推或者拉的方式，将任务同步到任务中心系统中  
 
-# 技术规范  
+# 1. 技术规范  
 
-## OAuth2授权 
-* 推送接口需使用 Client Credential方式授权，参考：https://tools.ietf.org/html/rfc6749#section-4.4 
+## 1.1. OAuth2授权 
+* 推送接口需使用 Client Credential方式授权，参考 [OAuth2 协议 RFC6749 4.4节](https://tools.ietf.org/html/rfc6749#section-4.4)
 * 查询接口可使用所有OAuth授权方式  
 
-## GraphQL接口 
+## 1.2. GraphQL接口 
 * 协议参考：https://graphql.org/ 
 * App、Process、Task三级类型定义，具体定义参考后面附录。   
 
@@ -43,15 +43,28 @@ type Query {
 * 当不使用 OAuth2 的用户授权方式时，userId必传 
 * Query【2】和【3】的其他参数参考： https://github.com/infoplus/docs/wiki/InfoPlusAPI#2x-task-api 
 
-## 推送接口（WebSocket）
+## 1.3. 推送接口（WebSocket）
 * 用于实现 Web 页面的实时刷新。尚待完善 
 
-# 方案 
-* 
+# 2. 方案 
+* 每个应用（任务源）可根据自身的特性，选择推、拉等方式或者其组合。
 
-## 方案比较 
+## 2.1. 方案比较 
+  
+| 方案        | 实现难度 | 实时性   |  页面性能 |  压力  | 统计分析 | 待办通知 |  
+|:--------- -|:--------|:--------|:---------|:------|:--------|:-------|  
+| 拉模式      | 简单     |  实时   |   低     |  低    |  不支持  | 不支持  |  
+| 按实例全量推 | 中等     |  较差   |   高     |  高    |  支持    | 可支持  |  
+| 按实例增量推 | 复杂     |  中等   |   高     |  中    |  支持    | 可支持  |    
 
+### 拉模式
+* 任务源需实现“任务集成API”，技术规范参考：[TaskIntegrationAPI](https://github.com/infoplus/docs/wiki/TaskIntegrationAPI) 
 
+### 按实例全量推 
+* 任务源通过调用 Mutation【1】【4】实现  
+
+### 按实例增量推 
+* 任务源通过调用 Mutation【2】【3】【4】实现，为保障数据一致性，需辅助使用Query【1】对比。  
 
 # 数据结构定义 
 * 本节定义本组API的 GraphQL Schema 
