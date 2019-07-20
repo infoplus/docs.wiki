@@ -25,6 +25,7 @@
     * [Hidden](#hidden)
     * [Anchor](#anchor)
     * [File](#file)
+    * [Doc](#doc)
     * [Image](#image)
     * [Picture](#picture)
     * [Help](#help)
@@ -350,12 +351,20 @@ Location   | 位置类型,采用WGS84坐标系  |
 名称：文件上传控件<br>
 用途：上传文件<br>
 推荐使用infopath控件：文本框<br>
-支持的数据类型：string,File ({id:id,name:name,size:size,uri:uri}) 如果是string类型，那么其值是File对象的JSON格式<br>
+支持的数据类型：string,File ({id:id,name:name,size:size,uri:uri}),Doc 如果是string类型，那么其值是File对象的JSON格式,Doc类型和File类型其数据结构目前是一致的<br>
 支持的属性:
 
 * PlaceHolder 上传提示文字
 * FileTypes 上传文件后缀限制，比如pdf或者xls,如果允许多种后缀的文件上传，那么文件名之间用逗号分隔，比如doc,docx
 * MaxLength 上传文件最大字节数限制
+
+#### Doc
+名称：Doc文件在线编辑控件<br>
+用途：在线编辑office文件（限文件后缀为docx,xlsx）<br>
+推荐使用infopath控件：文本框<br>
+支持的数据类型：Doc({id:id,name:name,size:size,uri:uri})<br>
+备注：<br>
+File控件和Doc控件都支持在线编辑office文件，区别在于File文件上传后编辑是在新窗口打开，Doc控件文件上传后就在本页面编辑。
 
 #### Image
 名称：图片显示控件<br>
