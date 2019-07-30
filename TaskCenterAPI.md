@@ -43,11 +43,17 @@ type Query {
 * 当不使用 OAuth2 的用户授权方式时，userId必传 
 * Query【2】和【3】的其他参数参考： https://github.com/infoplus/docs/wiki/InfoPlusAPI#2x-task-api 
 
-## 1.3. 推送接口（WebSocket）
-* 用于实现 Web 页面的实时刷新。尚待完善 
+### 订阅定义（pubsub）： 
+type Subscription {
+  # Subscription【1】
+  tasks(cate:String!, userId:String!, timestamp:Long!):[Tasks] 
+} 
+* 格式同 Query【2】，增加 timestamp：Long 参数用于指定订阅消息开始的时间。
+* 通过 WebSocket 实现，用于 Web 页面的实时刷新
 
 # 2. 方案 
 * 每个应用（任务源）可根据自身的特性，选择推、拉等方式或者其组合。
+* 在此基础上建立的办事大厅需使用Query【2】、【3】和 Subscription【1】来实现。
 
 ## 2.1. 方案比较 
   
