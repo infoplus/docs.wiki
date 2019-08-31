@@ -121,6 +121,8 @@ type Subscription {
     "version":{long},           // 所属App版本的创建时间戳 
     "rating":{int},             // 评价星级，1-5
     "review":{string},          // 评价内容 
+    "screen":{string},          // 发起人使用的终端：desktop/mobile/ios/android/wechat 之一 
+    "ip":{string},              // 发起人IP，仅需Mutation提供，考虑到隐私Query不给出此信息    
     "pendingTasks":{string},    // 当前的待办任务名称列表，逗号分割 
     "priority":{string},        // 优先级：normal、important，可为空默认normal
     "tasks":[{task}]            // 任务列表 
@@ -147,6 +149,8 @@ type Subscription {
     "expireTime":{long},          // 承诺办理时间 
     "renderTime":{long},          // 此任务表单第一次渲染的时间，用于标记该任务“已读” 
     "remark":{string},            // 办理用户填写的备注信息 
+    "screen":{string},            // 办理用户使用的终端：desktop/mobile/ios/android/wechat 之一 
+    "ip":{string},                // 办理用户IP，仅需Mutation提供，考虑到隐私Query不给出此信息    
     "status":{string},            // 状态：[todo|done|sub]  
     "actioners": [{profile}],      // 可办理人列表 
     "reviewers": [{profile}],      // 被抄送人列表 
