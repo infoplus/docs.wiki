@@ -267,6 +267,7 @@ Task API 提供工作流、任务相关的查询接口
     "version":{long},           // 所属工作流的创建时间戳，2016/03/02新增
     "rating":{int},             // 评价星级，1-5
     "review":{string},          // 评价内容
+    "screen":{string},          // 发起人使用的终端：desktop/mobile/ios/android/wechat 之一 
     "pendingTasks":{string},    // 当前的待办
     "priority":{string},        // 优先级：normal、important，可为空默认normal
     "tasks":[{task}]            // 任务列表，仅当GET /process/{id} 时有效
@@ -310,6 +311,7 @@ Task API 提供工作流、任务相关的查询接口
     "renderTime":{long},          // 此任务表单第一次渲染的时间，2018/11/30新增
     "remark":{string},            // 办理用户填写的备注信息
     "review":{string},            // 办理用户填写的批注信息
+    "screen":{string},            // 办理用户使用的终端：desktop/mobile/ios/android/wechat 之一 
     "status":{int},               // 状态：1.待做，2.已做，3.子流程 
     "thing": {                    // 任务物品
         "id":{uuid},              // 物品Id
