@@ -44,10 +44,13 @@ type Query {
 * Query【2】和【3】的其他参数参考： https://github.com/infoplus/docs/wiki/InfoPlusAPI#2x-task-api 
 
 ### 订阅定义（pubsub）： 
+```graphql
 type Subscription {
   # Subscription【1】
   tasks(cate:String!, userId:String!, timestamp:Long!):[Tasks] 
 } 
+```
+
 * 格式同 Query【2】，增加 timestamp：Long 参数用于指定订阅消息开始的时间。
 * 通过 WebSocket 实现，用于 Web 页面的实时刷新
 
@@ -57,11 +60,13 @@ type Subscription {
 
 ## 2.1. 方案比较 
   
-| 方案        | 实现难度 | 实时性   |  页面性能 |  压力  | 统计分析 | 待办通知 |  
-|:--------- -|:--------|:--------|:---------|:------|:--------|:-------|  
+
+| 方案        | 实现难度 | 实时性   |  页面性能 |  压力  | 统计分析 | 待办通知 |    
+|:----------|:--------|:--------|:---------|:------|:--------|:-------|    
 | 拉模式      | 简单     |  实时   |   低     |  低    |  不支持  | 不支持  |  
 | 按实例全量推 | 中等     |  较差   |   高     |  高    |  支持    | 可支持  |  
-| 按实例增量推 | 复杂     |  中等   |   高     |  中    |  支持    | 可支持  |    
+| 按实例增量推 | 复杂     |  中等   |   高     |  中    |  支持    | 可支持  |     
+
 
 ### 拉模式
 * 任务源需实现“任务集成API”，技术规范参考：[TaskIntegrationAPI](https://github.com/infoplus/docs/wiki/TaskIntegrationAPI) 
