@@ -48,23 +48,25 @@
 
 	3.3 [表达式](#表达式)
 	
-	3.4 [公式](#公式)
+	3.4 [内置函数](#内置函数)
+        
+	3.5 [公式](#公式)
 	
-	3.5 [公式实例](#公式实例)
+	3.6 [公式实例](#公式实例)
 
-	3.6 [样式](#样式)
+	3.7 [样式](#样式)
 	
-	3.7 [样式实例](#样式实例)
+	3.8 [样式实例](#样式实例)
 	
-	3.8 [visible](#visible)
+	3.9 [visible](#visible)
 	
-	3.9 [readonly](#readonly)
+	3.10 [readonly](#readonly)
 	
-	3.10 [datasource](#datasource)
+	3.11 [datasource](#datasource)
 
-	3.11 [tooltip](#tooltip)
+	3.12 [tooltip](#tooltip)
 
-	3.12 [validation](#validation)
+	3.13 [validation](#validation)
 		
 4. [fieldChange](#fieldchange) 
 
@@ -501,17 +503,20 @@ flyout窗口中的页面同样需要引用[infoplus.sdk.js](https://github.com/i
 * 支持的比较运算符 > >= < <= == !=
 * 支持的常量包括 字符串(以单引号括起来)，数字(由0-9.组成)，布尔值(true和false)
 * 支持变量的属性，数组值以及变量中的函数值，其中数组下标可以用表达式计算，例如a={c:1,d:[1,2,3],e:function(){return true;}} 则$a.c==1 ， $a.d[$c]==2 ， $a.e()返回true
-* 支持的内置函数包括如下(有待扩展)<br>
-	1 sum(value,condition) 对value数组进行求和,condition是和value长度一致的一个数组，可以不填，如果填了就统计condition为true的value之和<br>
-	2 avg(value,condition) 对value数组进行求平均,condition处理如同sum<br>
-	3 count(value,condition) 对value数组求数量,condition处理如同sum<br>
+
+#### 内置函数
+表达式支持的内置函数包括如下(有待扩展)<br>
+	1 sum(value[,condition]) 对value数组进行求和,condition是和value长度一致的一个数组，可以不填，如果填了就统计condition为true的value之和<br>
+	2 avg(value[,condition]) 对value数组进行求平均,condition处理如同sum<br>
+	3 count(value[,condition]) 对value数组求数量,condition处理如同sum<br>
 	4 toFixed(number,fix) 对number的第fix位进行四舍五入<br>
 	5 getBirthday(id) 根据身份证号取生日<br>
 	6 dateSpan(dateFrom, dateTo) 计算dateFrom和dateTo之间的天数<br>
-	7 concat(value, gapString, property) 拼接value，以gapString为间隔，如果value不是string而是一个对象，那么可以用property指定拼接对象的某个属性<br>
-	8 length(value) 计算value的长度(字符串长度或者数组长度)<br>
-	9 chineseAmount(value) 小写金额转化为中文大写金额<br>
-	10 数学函数parseInt parseFloat abs acos asin atan atan2 ceil cos exp floor log max min pow random round sin sqrt tan 其中parseInt和parseFloat和javascript中原生的两个解析int float类型的函数作用相同，其余函数和Math类里的同名方法作用相同，详细请参考javascript文档。<br>
+	7 concat(value[, gapString, property]) 拼接value，以gapString为间隔，如果value不是string而是一个对象，那么可以用property指定拼接对象的某个属性，拼接的如果是一个数字就转换成string，如果是布尔则true转换成字串‘1’，false转换成字串‘0’<br>
+	8 reduce(value[,repeat,gapString]) 拼接value,repeat为重复次数，gapString为间隔，目的是将重复节表中的字段拼接一个隐藏字段供公式使用，对于数据的转换规则和concat一致
+        9 length(value) 计算value的长度(字符串长度或者数组长度)<br>
+	10 chineseAmount(value) 小写金额转化为中文大写金额<br>
+	11 数学函数isNaN parseInt parseFloat abs acos asin atan atan2 ceil cos exp floor log max min pow random round sin sqrt tan 其中isNaN是对js原生函数isNaN的封装，parseInt和parseFloat和javascript中原生的两个解析int float类型的函数作用相同，其余函数和Math类里的同名方法作用相同，详细请参考javascript文档。<br>
 
 #### 表单字段的值与对象
 
