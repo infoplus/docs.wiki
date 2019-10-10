@@ -192,7 +192,7 @@ Location   | 位置类型,采用WGS84坐标系  |
 　　PlaceHolder还在[Button](#button)，[LinkButton](#linkbutton)，[Check](#check)这三个控件中有特殊的用途，可以作为button的click触发前或者checkbox的click触发前的提示信息，如果这三种控件在placeholder属性里填写了内容，那么点击时会弹出一个确认对话框，此时如果选择“是”，那么才认为点击有效，如果选择了否，那么就认为没有点击过。
 　　
 #### 初值
-　　InitialValue,InitialR+,InitialCond三个属性用于设置字段初值。首先InitialValue只能设置非重复字段的初值，这个初值可以使用[内置变量](../FormData/#categories--数据分类)。InitialR+属性确定了这个初值在前端是否可以修改，如果为true，那么前端这个字段是只读的。InitialCond有两种选择，Blank或Always，前者表示当该字段为空值时候就用InitialValue中的内容作为初值，如果不为空值，那么久不做替换；后者表示无论该字段原先值是什么内容，都用InitialValue中的内容替换作为初值。
+　　InitialValue,InitialR+,InitialCond三个属性用于设置字段初值。首先InitialValue只能设置非重复字段的初值，这个初值可以使用[内置变量](./FormData/#categories--数据分类),使用内置变量时请用${}将变量包起来，例如${_VAR_ACTION_REALNAME}。InitialR+属性确定了这个初值在前端是否可以修改，如果为true，那么前端这个字段是只读的。InitialCond有两种选择，Blank或Always，前者表示当该字段为空值时候就用InitialValue中的内容作为初值，如果不为空值，那么久不做替换；后者表示无论该字段原先值是什么内容，都用InitialValue中的内容替换作为初值。
 
 #### 验证
 　　ValidateNotNull,ValidatePrompt,ValidateRegEx三个属性用于设置字段的验证。ValidateNotNull设置成true，那么在提交时候前端会验证非空。另外前端可以用正则表达式的方式验证输入是否符合要求，正则表达式填在ValidateRegEx中，在验证不通过时候，前端会出填在ValidatePrompt里的提示信息。存盘时候不会验证非空，只验证正则，提交时候则两种都验证。<br>
