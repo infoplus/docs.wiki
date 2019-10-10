@@ -513,7 +513,7 @@ flyout窗口中的页面同样需要引用[infoplus.sdk.js](https://github.com/i
 	5 getBirthday(id) 根据身份证号取生日<br>
 	6 dateSpan(dateFrom, dateTo) 计算dateFrom和dateTo之间的天数<br>
 	7 concat(value[, gapString, property]) 拼接value，以gapString为间隔，如果value不是string而是一个对象，那么可以用property指定拼接对象的某个属性，拼接的如果是一个数字就转换成string，如果是布尔则true转换成字串‘1’，false转换成字串‘0’<br>
-	8 reduce(value[,repeat,gapString]) 拼接value,repeat为重复次数，gapString为间隔，目的是将重复节表中的字段拼接一个隐藏字段供公式使用，对于数据的转换规则和concat一致
+	8 reduce(value[,repeat,gapString]) 拼接value,repeat为重复次数，gapString为间隔，目的是将重复节表中的字段拼接一个隐藏字段供公式使用，对于数据的转换规则和concat一致<br>
         9 length(value) 计算value的长度(字符串长度或者数组长度)<br>
 	10 chineseAmount(value) 小写金额转化为中文大写金额<br>
 	11 数学函数isNaN parseInt parseFloat abs acos asin atan atan2 ceil cos exp floor log max min pow random round sin sqrt tan 其中isNaN是对js原生函数isNaN的封装，parseInt和parseFloat和javascript中原生的两个解析int float类型的函数作用相同，其余函数和Math类里的同名方法作用相同，详细请参考javascript文档。<br>
