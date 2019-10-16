@@ -383,7 +383,7 @@ Task API 提供工作流、任务相关的查询接口
 | lastUpdate | string  | 更新时间戳范围，格式同上  
 | milestones | string  | 里程碑范围，格式："60~100"
 | statuses   | string  | 流程运行状态范围，格式："draft,doing,suspended,done,killed"
-| states     | string  | 流程完成状态范围，即逗号分割的自动机终止态（201901新增）
+| states     | string  | 流程完成状态范围，即逗号分割的自动机终止态（201901新增，仅支持2.7）
 | sep        | boolean  | 是否是"别人的事情（[somebody else's problem](https://en.wikipedia.org/wiki/Somebody_else%27s_problem)）"
 | thing      | boolean  | 代收物品还是待办任务；null表示全部  
 | unread     | boolean  | 是否未读，仅支持查询抄送流程，2018/06新增 
