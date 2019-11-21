@@ -264,7 +264,10 @@ Task API 提供工作流、任务相关的查询接口
     "owner":{profile},          // 流程实例所有者，用于区分是我的事宜还是别人的事宜
     "actualUser":{profile},     // 委托发起的流程的实际发起人
     "status":{string},          // 流程状态：doing、suspended、done、killed
-    "stateEx":{string},         // 流程终止节点状态，2019/08新增
+    "states":[{                 // 流程当前停留节点的状态，2019/11新增 
+      "code": {string},           // 步骤节点code和名称 
+      "nameEx": {string}
+    }],          
     "version":{long},           // 所属工作流的创建时间戳，2016/03/02新增
     "rating":{int},             // 评价星级，1-5
     "review":{string},          // 评价内容
@@ -660,6 +663,7 @@ d）3为完整的第一步Task数据结构的JSON
   
 * type可选值包括：[user|dept|post] 
 * 返回的post格式中会包含一个apps列表，即使用到该岗位的所有应用。
+  * 可增加 verbose=true 参数来返回每个应用下哪些步骤节点用到该岗位。
 * 注意目前idc参数，只能使用code，对于全局应用，需要通过 code@domain，或者额外的domain参数来指定租户   
 
 
