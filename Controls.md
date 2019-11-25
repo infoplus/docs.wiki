@@ -444,6 +444,7 @@ File控件和Doc控件都支持在线编辑office文件，区别在于File文件
  . width:弹出窗口的宽度<br>
  . height:弹出窗口的高度<br>
  . shadow:是否显示阴影<br>
+ . position:窗口显示位置，支持top,bottom,left,right,center,其中center表示当前窗口居中;top,bottom,left,right分别表示flyout窗口和iframe控件的上边缘对齐，下边缘对齐，左边缘对齐，右边缘对齐。如果这个参数不写，系统会根据当前iframe控件的位置自动选择上边缘对齐或者下边缘对齐。<br>
  . onClose:关闭flyout窗口时候的回调函数，在flyout窗口需要将自己关闭时候可以调用InfoPlusSDK.iframe.closeFlyout(data)关闭，该data可以是一个js对象字面量{},flyout窗口关闭后将自动调用onClose函数，data将成为其唯一参数，这个onClose里面可以对flyout窗口传递过来的数据进行处理。<br>
 　　另外iframe主窗口也可以自己调用InfoPlusSDK.iframe.closeFlyout()来关闭flyout窗口。
 flyout窗口中的页面同样需要引用[infoplus.sdk.js](https://github.com/infoplus/docs/wiki/InfoPlusSDK#infoplus-js-sdk)，并且在window.onload中调用InfoPlusSDK.iframe.initFlyout(‘http\://form.sjtu.edu.cn’)初始化,其参数一样可以为'*'
