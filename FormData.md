@@ -33,7 +33,11 @@
 | _VAR_NOW_DAY | 当前时间:日 |
 | _VAR_RELEASE | 当前实例的是否时正式，ture或者false |
 
-  * 自定义变量：通过Messenger或脚本定义的变量
+  * 自定义变量：
+    * 通过Messenger或脚本定义直接返回到FormData中的变量  
+    * 自定义变量的生命期从赋值之后一直有效 
+    * 可用于表单名称、标签替换，以及样式公式  
+
   * 附加属性：Code等类型的字段或一些变量会带有附加属性，通过加后缀表示
     * _Name后缀：作为Code时的显示值
     * _Codes和_Names：作为Datasource使用，每个条目之间回车分割
