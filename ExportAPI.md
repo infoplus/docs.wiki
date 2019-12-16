@@ -74,6 +74,10 @@ POST /{format}?template={url}&data={json}&fields={json}&page={integer}
 * variable可以是可以是任何data中可以查询到的变量，包括表单变量
 * variable的值必须为boolean，默认为true，表明此可选节是否可见  
 
+### 格式4：${fieldXXX:format} 或 ${XXX:format} 
+* 2019/12/16 新增 
+* 仅支持date或datetime类型  
+* format 参数格式参考：[.NET Custom date and time format strings](https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings) 举例：${fieldDate:yyyy-MM-dd HH:mm:ss}，${field1:yyyy} 
 
 # API 1.2 导出到Excel
 * 根据数据直接产生Excel文件，Excel模板可以给出也可不给    
