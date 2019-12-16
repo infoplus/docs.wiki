@@ -112,8 +112,8 @@ POST /xlsx?template={url}&data={object[][]}&fields={json}&label={boolean}&row={i
 ### POST /xlsx
 
 ### 参数：
-* data=\[[1,"hello"],[2,null],[3,"world"]\]
-* fields=[{"name":"index","type":"integer","label":"序号",merge":true},{"name":"index","label":"内容"}]
+* data=[ [1,"hello"], [2,null], [3,"world"] ]
+* fields=[ {"name":"index","type":"integer","label":"序号",merge":true}, {"name":"index","label":"内容"} ]
 * label=true  
 * row=2,column=1   
 
