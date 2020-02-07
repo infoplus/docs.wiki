@@ -21,7 +21,7 @@ GET "/file/{id}" @returns <文件流>
 
 ## 文件修改 
 ```php
-POST/DELETE "/file/{id}" @returns Response<File> 
+POST "/file/{id}" @returns Response<File> 
 ```
 * 文件修改，相当于重传但保持id，格式与上传相同 
 
