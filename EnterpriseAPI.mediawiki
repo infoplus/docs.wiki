@@ -5,7 +5,7 @@
 * GET /posts?timestamp={long}  @returns Response&lt;Post&gt;
 * GET /occupies?timestamp={long}  @returns Response&lt;Occupy&gt;  
 
-  NOTICE: the 4 interface URI could be in any other forms but "users"/"depts"/"posts"/"occupies" must exist and be the only difference. 
+  NOTICE: the 4 URIs could be in any other forms but "users"/"depts"/"posts"/"occupies" must exist and be the only difference. 
   * eg. http://example.com/get_users_since (and /get_depts_since, etc.)
 
 ==Parameters==
