@@ -72,11 +72,13 @@
     "postCode": {string},   // not null
     "deptCode": {string},   // not null 
     "userCode": {string},   // nullable, student number or any other numbers that corresponding to his/her post.
-    "realms": [{            // not required. "null" is not acceptable for "array"(see http://json.org/)
-      "type": {string},     // realm type, better pairs with a code.name
-      "code": {string}      // realm code, better pairs with a code item.code
-    }]
     "timestamp": {long}, 
-    "disabled": {boolean}
+    "disabled": {boolean},
+    // the 4th dimension for triple, added since 2020/03/02 
+    "realms": [{            // not required. "null" is not acceptable for "array"(see http://json.org/)
+      "bizType": {string},     // realm type, better pairs with a code.name
+      "bizCode": {string}      // realm code, better pairs with a code item.code
+    }]
+    
 }
 ```
