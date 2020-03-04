@@ -57,9 +57,10 @@
 
 ```javascript
 { 
-    "postCode": {string},  // not null 
-    "postName": {string},  // not null 
-    "formal": {boolean},   // true for triple of this post to mark a user's "official" dept 
+    "postCode": {string},   // not null 
+    "postName": {string},   // not null 
+    "formal": {boolean},    // true for triple of this post to mark a user's "official" dept  
+    "bizTypes": [{string}], // business types(refer to code.name) that related to this posts
     "timestamp": {long},
     "disabled": {boolean}
 }
@@ -77,8 +78,8 @@
     "disabled": {boolean},
     // the 4th dimension for triple, added since 2020/03/02 
     "realms": [{            // not required. "null" is not acceptable for "array"(see http://json.org/)
-      "bizType": {string},     // realm type, better pairs with a code.name
-      "bizCode": {string}      // realm code, better pairs with a code item.code
+      "bizType": {string},     // business type, better pairs with a code.name
+      "bizCode": {string}      // business code, better pairs with a code item.code
     }]
     
 }
