@@ -331,7 +331,8 @@ Task API 提供工作流、任务相关的查询接口
     "actioners": [{profile}],      // 可办理人列表，仅用于GraphQL查询，2018/09新增
     "reviewers": [{profile}],      // 被抄送人列表，仅用于GraphQL查询，2018/09新增  
     "permission": {
-        "print":{boolean}          // 该步骤是否支持打印，尚未支持
+        "print":{boolean},         // 该步骤是否支持打印
+        "remind":{boolean}         // 该步骤是否允许催办
     }
 }
 ```
