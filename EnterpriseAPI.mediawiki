@@ -77,7 +77,7 @@
     "timestamp": {long}, 
     "disabled": {boolean},
     // the 4th dimension for triple, added since 2020/03/02 
-    "realms": [{            // not required. "null" is not acceptable for "array"(see http://json.org/)
+    "bizes": [{            // not required. NOTICE "null" is not acceptable for "Array"(see http://json.org/)
       "bizType": {string},     // business type, better pairs with a code.name
       "bizCode": {string}      // business code, better pairs with a code item.code
     }]
