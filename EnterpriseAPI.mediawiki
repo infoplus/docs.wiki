@@ -60,7 +60,9 @@
     "postCode": {string},   // not null 
     "postName": {string},   // not null 
     "formal": {boolean},    // true for triple of this post to mark a user's "official" dept  
-    "bizTypes": [{string}], // business types(refer to code.name) that related to this posts
+    "bizTypes": [{          // business types(refer to code.name) that related to this posts 
+       "bizType": {string}
+     }], 
     "timestamp": {long},
     "disabled": {boolean}
 }
