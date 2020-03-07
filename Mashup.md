@@ -6,7 +6,7 @@
 ## 实例级 
 * 【e1】查看页：/form/e{entry-id}/render  
 * 【e2】管理页：/form/e{entry-id}/admin    
-* 【e3】打印页：/form/e{entry-id}/print   
+* 【e3】打印页：/form/e{entry-id}/print[/{digest}]   
 * 【e4】导出页：/form/e{entry-id}/export/{format}  
 * 【e5】匿名验真页：/form/e{entry-id}/view/{digest} 或 /form/{entry-uuid}/view/{digest}
 * 【e6】转跳页：/form/{entry-uuid}/render  
@@ -14,7 +14,7 @@
 ## 步骤级  
 * 【s1】待办页（待办）：/form/{step-id}/render  
 * 【s2】回顾页（已办）：/form/{step-id}/render  
-* 【s3】打印页：/form/{step-id}/print  
+* 【s3】打印页：/form/{step-id}/print[/{digest}]  
 * 【s4】导出页：/form/{step-id}/export/{format}  
 * 【s5】匿名验真页：/form/{step-id}/view/{digest} 或 /form/{step-uuid}/view/{digest} 
 * 【s6】抄送查看页：/form/{step-id}/render?cc=true  
@@ -30,7 +30,7 @@
 | step-id | integer | 步骤号（四种id之三） 
 | step-uuid | UUID | 步骤UUID（四种id之四）  
 | format    | enum    | pdf、docx、png 
-| token    | string  | 用于验证匿名的摘要，计算方式参考后续说明  
+| digest    | string  | 用于验证匿名的摘要，计算方式参考后续说明  
 
 ### 参数digest的计算方式说明  
 * 计算方式：MD5(id|token|expire) 或 MD5(id|token|expire|template)，Hex格式，大小写不敏感
