@@ -159,6 +159,11 @@ type Subscription {
     "status":{string},            // 状态：[todo|done|sub]  
     "actioners": [{profile}],      // 可办理人列表 
     "reviewers": [{profile}],      // 被抄送人列表 
+    "actionDepts": [{              // 任务所属部门列表，2020/03新增    
+       "code": {string},
+       "name": {string},
+    }],   
+
 }
 ```
 
