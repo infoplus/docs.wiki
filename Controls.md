@@ -518,6 +518,7 @@ flyout窗口中的页面同样需要引用[infoplus.sdk.js](https://github.com/i
         9 length(value) 计算value的长度(字符串长度或者数组长度)<br>
 	10 chineseAmount(value) 小写金额转化为中文大写金额<br>
 	11 数学函数isNaN parseInt parseFloat abs acos asin atan atan2 ceil cos exp floor log max min pow random round sin sqrt tan 其中isNaN是对js原生函数isNaN的封装，parseInt和parseFloat和javascript中原生的两个解析int float类型的函数作用相同，其余函数和Math类里的同名方法作用相同，详细请参考javascript文档。<br>
+	12 params 可以将传递给这个函数的参数传递给动态动作，用于支持动态动作的多参数。
 
 #### 表单字段的值与对象
 
