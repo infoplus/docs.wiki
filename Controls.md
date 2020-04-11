@@ -595,7 +595,7 @@ flyout窗口中的页面同样需要引用[infoplus.sdk.js](https://github.com/i
 #### itemReadOnly
 　　重复节表控件可以通过设置itemReadOnly，使某些行数据不能删除，参数为一个布尔类型，true不可删除，false可删除。
 #### dataSource
-　　dataSource可以为CheckList,OptionList,Select设置数据源。对于CheckList可以直接设置一个字符串代表选项，不同的选项之间用,或者回车(\n)间隔，例如可以填写'A\nB\nC'，这样就会产生3个checkbox，值分别是A、B、C。对于Select或OptionList，可以用其它字段的属性值来设置数据源，例如有个用户字段（fieldUser），该字段有属性departments,里面会带有该用户所有隶属的部门，那么可以用其作为下拉框的数据源，在dataSource里填写$fieldUser.departments即可。
+　　dataSource可以为CheckList,OptionList,Select设置数据源。对于CheckList可以直接设置一个字符串代表选项，不同的选项之间用,或者回车(\n)间隔，例如可以填写'A\nB\nC'，这样就会产生3个checkbox，值分别是A、B、C。对于Select或OptionList，可以用其它字段的属性值来设置数据源，例如有个用户字段（fieldUser），该字段有属性departments,里面会带有该用户所有隶属的部门，那么可以用其作为下拉框的数据源，在dataSource里填写$fieldUser.departments即可。<br>
 　　dataSource支持第二个参数，布尔变量，表示是否用数据源中的第一个值作为缺省值，在Select和OptionList中支持，需要配合params函数使用，例如dataSource里填写params($fieldUser.departments,true)。　　 　　
 #### tooltip
 　　tooltip用于在控件获得焦点的时候显示一个浮动的提示信息，当控件失去焦点时提示信息消失。目前除了label,hidden,iframe,help不支持tooltip，其它控件都支持。tooltip支持warning,info,success,danger四种类型，缺省是info。<br>
