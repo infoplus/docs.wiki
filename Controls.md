@@ -518,7 +518,7 @@ flyout窗口中的页面同样需要引用[infoplus.sdk.js](https://github.com/i
         9 length(value) 计算value的长度(字符串长度或者数组长度)<br>
 	10 chineseAmount(value) 小写金额转化为中文大写金额<br>
 	11 数学函数isNaN parseInt parseFloat abs acos asin atan atan2 ceil cos exp floor log max min pow random round sin sqrt tan 其中isNaN是对js原生函数isNaN的封装，parseInt和parseFloat和javascript中原生的两个解析int float类型的函数作用相同，其余函数和Math类里的同名方法作用相同，详细请参考javascript文档。<br>
-	12 params 可以将传递给这个函数的参数传递给动态动作，用于支持动态动作的多参数。
+	12 params 可以将传递给这个函数的参数传递给动态动作，用于支持动态动作的多参数。params函数可以省略函数名，即只用一对小括号将参数括起来即可，例如params($fieldUser.organize,true)和($fieldUser.organize,true)是等价的。
 
 #### 表单字段的值与对象
 
@@ -596,7 +596,7 @@ flyout窗口中的页面同样需要引用[infoplus.sdk.js](https://github.com/i
 　　重复节表控件可以通过设置itemReadOnly，使某些行数据不能删除，参数为一个布尔类型，true不可删除，false可删除。
 #### dataSource
 　　dataSource可以为CheckList,OptionList,Select设置数据源。对于CheckList可以直接设置一个字符串代表选项，不同的选项之间用,或者回车(\n)间隔，例如可以填写'A\nB\nC'，这样就会产生3个checkbox，值分别是A、B、C。对于Select或OptionList，可以用其它字段的属性值来设置数据源，例如有个用户字段（fieldUser），该字段有属性departments,里面会带有该用户所有隶属的部门，那么可以用其作为下拉框的数据源，在dataSource里填写$fieldUser.departments即可。<br>
-　　dataSource支持第二个参数，布尔变量，表示是否用数据源中的第一个值作为缺省值，在Select和OptionList中支持，需要配合params函数使用，例如dataSource里填写params($fieldUser.departments,true)。　　 　　
+　　dataSource支持第二个参数，布尔变量，表示是否用数据源中的第一个值作为缺省值，在Select和OptionList中支持，需要配合params函数使用，例如dataSource里填写params($fieldUser.departments,true)，也可以用params的语法糖，直接用括号将参数括起来，dataSource里直接填写($fieldUser.departments,true)即可。　　 　　
 #### tooltip
 　　tooltip用于在控件获得焦点的时候显示一个浮动的提示信息，当控件失去焦点时提示信息消失。目前除了label,hidden,iframe,help不支持tooltip，其它控件都支持。tooltip支持warning,info,success,danger四种类型，缺省是info。<br>
 　　如果是info类型，tooltip栏位可以填写如：'这是我的提示'。如果是其它类型，可以填写一个json串，例如：'{"tip":"这是提示","type":"warning"}'。
