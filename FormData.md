@@ -5,33 +5,7 @@
 # Introduction / 简介  
 ## Categories / 数据分类  
   * 字段数据：主表单画的字段
-  * 内部变量：参见下表
-
-| Var         | Explain     | 
-|:------------|:------------|
-| _VAR_ACTION_ACCOUNT  | 当前办理用户的账号 |
-| _VAR_ACTION_REALNAME | 当前办理用户名字   |
-| _VAR_ACTION_ORGANIZE | 当前办理用户的部门，如有多个不保障顺序   |
-| _VAR_ACTION_ORGANIZES | 当前办理用户的部门列表，可作Datasource |
-| _VAR_ACTION_INDEP_ORGANIZE  | 当前办理用户的独立部门，多个不保障顺序           |
-| _VAR_ACTION_INDEP_ORGANIZES | 当前办理用户独立部门列表，可作Datasource |
-| _VAR_ACTION_USERCODES | 当前办理用户的学工号列表 |
-| _VAR_EXECUTE_ORGANIZES | 当前办理用户在该步骤有权限的岗位对应的部门列表，可作Datasource |
-| _VAR_EXECUTE_INDEP_ORGANIZES | 同上，但是是其独立部门列表 |
-| _VAR_POSITIONS | 当前办理用户的身份，符合[UserFilter](UserFilter)格式 |
-| _VAR_OWNER_ACCOUNT | 实例所有者的账号 |
-| _VAR_OWNER_REALNAME | 实例所有者的姓名 |
-| _VAR_OWNER_ORGANIZES | 实例所有者部门列表 |
-| _VAR_OWNER_USERCODES | 实例所有者学工号列表 |
-| _VAR_PARTICIPANTS | 实例的参与人列表 |
-| _VAR_ENTRY_NUMBER | 当前流程实例的流水号 |
-| _VAR_STEP_CODE | 当前步骤代码 |
-| _VAR_ADDR | 当前用户IP地址 |
-| _VAR_NOW | 当前时间 |
-| _VAR_NOW_YEAR | 当前时间:年 |
-| _VAR_NOW_MONTH | 当前时间:月 |
-| _VAR_NOW_DAY | 当前时间:日 |
-| _VAR_RELEASE | 当前实例的是否时正式，ture或者false |
+  * 内部变量：比如 _VAR_ACTION_ACCOUNT（当前办理用户的账号）。点[此处查看完整列表](Variable)
 
   * 自定义变量：
     * 通过Messenger或脚本定义直接返回到FormData中的变量  
