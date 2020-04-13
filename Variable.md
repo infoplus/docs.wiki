@@ -13,6 +13,56 @@
 | $变量名.属性           | *No*  |**Yes**| *No* | *No* |*No* | *No* | 公式样式
 | ${"变量名"}           | *No*  | *No* |**Yes**|  *No* | *No* | *No* | 工作流脚本
 
+# 表单内置变量
+
+| Var         | Explain     | 
+|:------------|:------------|
+| _VAR_ACTION_ACCOUNT  | 当前办理用户的账号 |
+| _VAR_ACTION_REALNAME | 当前办理用户名字   |
+| _VAR_ACTION_ORGANIZE | 当前办理用户的部门，如有多个不保障顺序   |
+| _VAR_ACTION_ORGANIZES | 当前办理用户的部门列表，可作Datasource |
+| _VAR_ACTION_INDEP_ORGANIZE  | 当前办理用户的独立部门，多个不保障顺序           |
+| _VAR_ACTION_INDEP_ORGANIZES | 当前办理用户独立部门列表，可作Datasource |
+| _VAR_ACTION_USERCODES | 当前办理用户的学工号列表 |
+| _VAR_EXECUTE_ORGANIZES | 当前办理用户在该步骤有权限的岗位对应的部门列表，可作Datasource |
+| _VAR_EXECUTE_INDEP_ORGANIZES | 同上，但是是其独立部门列表 |
+| _VAR_POSITIONS | 当前办理用户的身份，符合[UserFilter](UserFilter)格式 |
+| _VAR_OWNER_ACCOUNT | 实例所有者的账号 |
+| _VAR_OWNER_REALNAME | 实例所有者的姓名 |
+| _VAR_OWNER_ORGANIZES | 实例所有者部门列表 |
+| _VAR_OWNER_USERCODES | 实例所有者学工号列表 |
+| _VAR_PARTICIPANTS | 实例的参与人列表 |
+| _VAR_ENTRY_NUMBER | 当前流程实例的流水号 |
+| _VAR_STEP_CODE | 当前步骤代码 |
+| _VAR_ADDR | 当前用户IP地址 |
+| _VAR_NOW | 当前时间 |
+| _VAR_NOW_YEAR | 当前时间:年 |
+| _VAR_NOW_MONTH | 当前时间:月 |
+| _VAR_NOW_DAY | 当前时间:日 |
+| _VAR_RELEASE | 当前实例的是否时正式，ture或者false |
+
+# User类型的属性 
+* Type说明：
+  * 键值对：表示该属性存在 _Code/_Name 对应的属性，可对Code等键值对类型的字段赋值 
+  * 数据源：表示该属性存在 _Codes/_Names 对应属性，且内容是数组（回车分割的字符串），可用于数据源。
+
+| Var         |   Type    |  Explain     | 
+|:------------|:----------|:------------|
+| email  | string | 邮箱  |
+| phone  | string | 手机号 |
+| userCode  | string | 学工号（所有三元组中索引最高的） |
+| userCodes | 数据源 | 学工号列表（所有三元组） |
+| userCodesFiltered | 数据源 | 学工号列表（[UserFilter](Controls#suggester)过滤后的三元组）|
+| organizeCode | string | 所在部门代码（所有三元组中索引最高的） |
+| organizeName | string | 所在部门名称（与organizeCode对应） |
+| organize ｜ 数据源 | 所在部门列表（所有三元组） | 
+| organizeFiltered | 数据源 | 所在部门列表（[UserFilter](Controls#suggester)过滤后的三元组） | 
+| indepOrganize| 键值对/数据源 | 所在独立部门/列表（所有三元组中索引最高的） |
+| indepOrganizeFiltered | 数据源 | 所在独立部门/列表（[UserFilter](Controls#suggester)过滤后的三元组） |
+| positions | string | 用户完整三元组，[UserFilters](Controls#suggester)格式 |
+| formalPositions | string | 用户身份三元组，[UserFilters](Controls#suggester)格式 |
+
+
 # Beanshell类型的格式示例 
 
 ```java
