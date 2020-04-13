@@ -392,6 +392,7 @@ Task API 提供工作流、任务相关的查询接口
 | sep        | boolean  | 是否是"别人的事情（[somebody else's problem](https://en.wikipedia.org/wiki/Somebody_else%27s_problem)）"
 | thing      | boolean  | 代收物品还是待办任务；null表示全部  
 | unread     | boolean  | 是否未读，仅支持查询抄送流程，2018/06新增 
+| archive     | boolean  | 是否查询已删除（归档）的流程，默认false。2020/04新增 
 | start	  | integer | 分页起始条序号，0下标
 | limit	  | integer | 分页返回条数，不给此参数则返回条目数由系统来决定。
 | order      | string   | 格式 **"{field} \[desc\|asc\]"**，2018/10新增 
