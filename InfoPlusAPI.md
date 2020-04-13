@@ -590,15 +590,17 @@ d）3为完整的第一步Task数据结构的JSON
 |mark       | 修改优先级  
 |read       | 标记抄送的流程实例为“已读”（2018/06新增） 
 |unread     | 标记抄送的流程实例为“为读”（2018/06新增） 
+|dismiss    | 删除该流水的抄送，可指定用户（2020/04新增）
+
 
 * 参数：
 
 | Parameter | Type  |  Description   | 
 |----------:|:------|:---------------|
 |action     |string | 可选，具体含义参见上面表格 |
+|userId     |string | [系统token](#oauth2)时可给出作为操作人，并需保障该用户有权限。不给出则使用系统用户。此外，对于dismiss动作，userId为要删除的用户的抄送；userId=* 可删除此流水所有用户的抄送。
 |rating     |int    | 评价星等，0-5 
 |remark     |string | 评价内容、挂起理由、办理备注
-|userId     |string | 仅当[token类型为User](#oauth2)时给出作为操作人，并需保障该用户有权限
 |stepCode   |string | 仅用于submit动作。指定要办理的任务所在步骤代码(*)
 |actionCode |string | 仅用于submit动作。指定要办理的任务的动作代码
 |nextSteps  |string | 仅用于submit动作。可选。逗号分割的后续步骤代码列表(*)
