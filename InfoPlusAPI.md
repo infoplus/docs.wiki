@@ -569,7 +569,7 @@ d）3为完整的第一步Task数据结构的JSON
 [4.3] GET "/me/apps/{access}" @returns Response<App>  
 [4.4] GET "/me/processes/{access}" @returns Response<Process>  
 ```
-* 其中access可以为：admin或guest，分别表示"可管理的"和"可查看的"
+* 其中access可以为：admin或guest，分别表示"可管理的"和"可查看的"。具体参数参考 API-2.7
 
 
 ```php
