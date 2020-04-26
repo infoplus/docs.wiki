@@ -683,8 +683,8 @@ d）3为完整的第一步Task数据结构的JSON
 |name       |string | 实体名称
 |description|string | 实体描述信息   
 |source     |string | 实体来源，默认PUSH     
-|tags       |string | （仅dept|post）标签，一般用于分类  
-|meta       |string | （仅dept|post）JSON的key/value的自定义信息   
+|tags       |string | （仅dept、post）标签，一般用于分类  
+|meta       |string | （仅dept、post）JSON的key/value的自定义信息   
 |email      |string | （仅user）邮件地址 
 |phone      |string | （仅user）手机号码 
 |title      |string | （仅user）称谓，如校长、院士等  
