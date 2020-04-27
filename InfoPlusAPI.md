@@ -291,7 +291,8 @@ Task API 提供工作流、任务相关的查询接口
         "level": {string},      // 级别：[VERBOSE|INFO|WARNING|ERROR]
         "timestamp": {long},    // 时间戳
         "tags": {string}        // 动态的类型：[INSTANCE_ADMIN|INSTANCE_KILL|INSTANCE_WITHDRAW]
-    }]
+    }],
+    "ancestors": [{process}]    // 祖先流程，近当前流程为“子流程”时有效
 }
 ```
 * Task：需要用户办理的任务。不存在并发的Process最多只有一个当前任务；并发后可有多个。
@@ -304,7 +305,7 @@ Task API 提供工作流、任务相关的查询接口
     "uri":{string},               // 展示表单所需的url
     "description":{string},       // 摘要
     "process":{process},          // 所属流程实例
-    "subProcess":{process},       // 对应的子流程，仅对子流程任务有效
+    "sub":{process},              // 对应的子流程，仅对子流程任务有效。2020/04新增
     "assignUser":{profile},       // 指派给的用户，可能为空，表示未指定具体用户
     "actionUser":{profile},       // 办理用户，仅对doing|done有效
     "actualUser":{profile},       // 实际操作的用户，"被委托人"，2017/04/01新增
@@ -407,7 +408,15 @@ Task API 提供工作流、任务相关的查询接口
 ```php
 [2.8] GET "/process/{id}" @returns Response<Process>
 ```
-* 获取指定Process的详细信息，包括其Task列表
+* 获取指定Process的详细信息，包括其Task列表  
+
+| Parameter | Type  |  Description   | 
+|----------:|:------|:---------------|
+| visibility | string  | 如果为"all"，不隐藏步骤。要起应用token或者管理员token   |
+| entryRef   | int     | 用户参与过的流水号，用于子流程查询的权限判断（2020/04新增）  |
+| includeAncestors   | boolean | 如果为true且为子流程，额外返回ancestors结构*（2020/04新增）  |
+
+* 注：由于某些步骤可能对用户不可见，ancestors不一定连续，且最大返回16层。
 
 ```php
 [2.10] GET "/process/{id}/data/{format}" @returns bytes[]
