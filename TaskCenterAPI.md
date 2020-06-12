@@ -36,8 +36,8 @@ type Query {
   process(id:Long, entry:Long, system:String):Process 
   # Query【2】：查询用户的任务列表，cate可选范围：[todo]，含义：[待办]   
   tasks(cate:String!, userId:String):[Tasks] 
-  # Query【3】：查询用户的流程实例列表，cate可选范围：[doing|done|completed]，含义：[进行中]已完成|doing+done]
-  processes(cate:String!, userId:String):[Process] 
+  # Query【3】：查询用户的流程实例列表，cate可选范围：[doing|done|completed]，含义：[进行中]已完成|doing+done];keyword：[流水号|来源名称|实例名称|发起人账号|发起人姓名]
+  processes(cate:String!, userId:String, keyword:String):[Process] 
 }
 ```
 * 当不使用 OAuth2 的用户授权方式时，userId必传 
