@@ -72,12 +72,18 @@ POST /{format}?template={url}&data={json}&fields={json}&page={integer}
 ### 格式3：==${variable}==
 * 表明此处是一个可选节的开始，到下一个同样标记结束，必须成对出现  
 * variable可以是可以是任何data中可以查询到的变量，包括表单变量
-* variable的值必须为boolean，默认为true，表明此可选节是否可见  
+* variable的值必须为boolean，默认为true，表明此可选节是否可见（true是可见）  
+* 此语法不支持重复节、表 
 
 ### 格式4：${fieldXXX:format} 或 ${XXX:format} 
 * 2019/12/16 新增 
 * 仅支持date或datetime类型  
 * format 参数格式参考：[.NET Custom date and time format strings](https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings) 举例：${fieldDate:yyyy-MM-dd HH:mm:ss}，${field1:yyyy} 
+
+### 格式5：--${variable}-- 与 ---${variable}---
+* 2020/07/02 新增 
+* 分别表示单元格隐藏和行隐藏，即，当variable为false时，存在此标记的单元格(行)将被隐藏 
+* 此语法支持重复节、表 
 
 # API 1.2 导出到Excel
 * 根据数据直接产生Excel文件，Excel模板可以给出也可不给    
