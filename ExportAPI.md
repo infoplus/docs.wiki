@@ -73,7 +73,10 @@ POST /{format}?template={url}&data={json}&fields={json}&page={integer}
 * 表明此处是一个可选节的开始，到下一个同样标记结束，必须成对出现  
 * variable可以是可以是任何data中可以查询到的变量，包括表单变量
 * variable的值必须为boolean，默认为true，表明此可选节是否可见（true是可见）  
-* 此语法不支持重复节、表 
+* variable不支持使用重复节、表中的变量（数组），必须是单值boolean 
+* 如果在表单单元格中未成对出现，则隐藏掉其所在整个表格（包括级联向上所有表格，都将隐藏）
+* 如果此“标记对”支持在正文中使用，也支持在某个单元格内使用，但不支持跨单元格 
+* 不支持任何形式的 隐藏标签嵌套（包括不同标签间（ABBA），同一标签间（AaaA）
 
 ### 格式4：${fieldXXX:format} 或 ${XXX:format} 
 * 2019/12/16 新增 
@@ -83,7 +86,7 @@ POST /{format}?template={url}&data={json}&fields={json}&page={integer}
 ### 格式5：--${variable}-- 与 ---${variable}---
 * 2020/07/02 新增 
 * 分别表示单元格隐藏和行隐藏，即，当variable为false时，存在此标记的单元格(行)将被隐藏 
-* 此语法支持重复节、表 
+* 注意：和格式3不同，无需也不支持成对使用；支持重复节表内的数组变量 
 
 # API 1.2 导出到Excel
 * 根据数据直接产生Excel文件，Excel模板可以给出也可不给    
