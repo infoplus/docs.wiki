@@ -787,7 +787,7 @@ d）3为完整的第一步Task数据结构的JSON
 
 | Id         | Method | EndPoint   |  Scope   | Token  | Description    |
 |:-----------|:-------|:-----------|:---------|:-------|:---------------|
-| 7.1(1.6)  | GET   | /user/{id}/accesses            | sys_access | sys   |
+| 7.1(1.7u)  | GET   | /user/{id}/accesses            | sys_access | sys   |
 | 7.2       | GET   | /access/{scope}/{object}/users | sys_access | user  |
 | 7.3       | PUT   | /access/{scope}/{object}/users | access_edit | user  |
 | 7.4       | DEL   | /access/{scope}/{object}/users | access_edit | user  |
