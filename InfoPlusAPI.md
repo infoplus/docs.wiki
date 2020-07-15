@@ -718,6 +718,14 @@ d）3为完整的第一步Task数据结构的JSON
 
 
 ```php
+[5.3] DELETE "/triple/{type}/{idc}" @returns Response<{type}>  
+```
+
+* 删除一个三元组实体，type参考5.1节介绍  
+* 可选参数source：如果要删除的实体的source不是PUSH，则需指定要删除的实体的source，用于验证客户端的合法性防止误删除其他来源的三元组信息。参数source支持使用*或者逗号分割的多个，含义是不限来源或者限制多个来源。
+
+
+```php
 [5.5] GET "/triple/{type}s" @returns Response<{type}>  
 ```
   
