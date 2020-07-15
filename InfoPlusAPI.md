@@ -718,7 +718,7 @@ d）3为完整的第一步Task数据结构的JSON
 
 
 ```php
-[5.3] DELETE "/triple/{type}/{idc}" @returns Response<{type}>  
+[5.4] DELETE "/triple/{type}/{idc}" @returns Response<{type}>  
 ```
 
 * 删除一个三元组实体，type参考5.1节介绍  
