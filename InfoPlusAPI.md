@@ -804,7 +804,7 @@ d）3为完整的第一步Task数据结构的JSON
 ```javascript
 // TYPE {access}
 {
-    "scope":{guid},             // 对象类型，参见后续解释
+    "scope":{enum},             // 对象类型，参见后续解释
     "permission":{string},      // 权限字，可选：[RWX]
     "object":{string},          // 权限对象，具体含义因scope而异
     "position": {position}      // 仅当scope为position时，object的详情
