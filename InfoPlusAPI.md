@@ -240,7 +240,7 @@ Task API 提供工作流、任务相关的查询接口
     "rated":{integer},         // 评价次数
     "visible":{boolean},       // 是否可见
     "ready":{boolean},         // 是否可发起
-    "release":{boolean},       // 流程是否上线，仅 API 4.3 含有此信息，2020/08/25新增  
+    "release":{boolean},       // 是否上线（v2d检查beta标志），仅 API 4.3 有效，仅检查有权限的版本，2020/08/25新增  
     "system":{string},         // 所属系统。“工作流应用”的system为空。 
     "currentVersion":{version},// 当前版本的详细配置，仅 API 4.1/4.2 含有此信息
     "versions":[{version}]     // 所有版本列表，仅 API 4.1 可指定返回此信息
