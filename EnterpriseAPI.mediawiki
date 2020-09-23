@@ -76,6 +76,7 @@
     "postCode": {string},   // not null
     "deptCode": {string},   // not null 
     "userCode": {string},   // nullable, student number or any other numbers that corresponding to his/her post.
+    "index": {integer},     // used by sorting, in DESC order, "NULL == 0". since 2018/07
     "timestamp": {long}, 
     "disabled": {boolean},
     // the 4th dimension for triple, added since 2020/03/02 
