@@ -1,20 +1,30 @@
 ==Interface==
 
 ```python
-GET /users?timestamp={long}  @returns Response<User>
-GET /depts?timestamp={long}  @returns Response<Dept>
-GET /posts?timestamp={long}  @returns Response<Post>
-GET /occupies?timestamp={long}  @returns Response<Occupy>  
+GET /users  @returns Response<User>
+GET /depts  @returns Response<Dept>
+GET /posts  @returns Response<Post>
+GET /occupies  @returns Response<Occupy>  
 ```
 
   NOTICE: the 4 URIs could be in any other forms but "users"/"depts"/"posts"/"occupies" must exist and be the only difference. 
   * eg. http://example.com/get_users_since (and /get_depts_since, etc.)
 
-== Parameters ==
-* timestamp: optional.
+== Parameters == 
+{| class="wikitable"
+|-
+! Name !! Type !! Explained
+|-
+| timestamp || long || incremental unix timestamp(*)
+|-
+| verbose || boolean || default to false, returns more fields (marked as 'verbose-field' in each data struct) 
+|}
+
+==== (*)timestamp ====
 ** unix timestamp(seconds from 1970/01/01), only return entities that last update &gt;= timestamp  
 ** each interface could be incremental or not  
 ** if implementation can't return incremental results, just bypass the parameter, and please make sure all returned entities[i].timestamp is null
+
 
 ==Data struct== 
 
@@ -48,6 +58,8 @@ GET /occupies?timestamp={long}  @returns Response<Occupy>
     "name": {string},       // not null 
     "email": {string},
     "phone": {string},
+    "cardType": {string},   // verbose-field. (cardType:cardCode) identifies an unique person
+    "cardCode": {String},   // verbose-field, as above
 }
 ```
 
@@ -58,7 +70,7 @@ GET /occupies?timestamp={long}  @returns Response<Occupy>
     "organizeId": {string},       // not null 
     "organizeName": {string},     // not null 
     "parentOrganizeId": {string}, // nullable    
-    "independent": {boolean}, // true for top-level depts. sometimes parent=null is only adequate
+    "independent": {boolean},      // true for top-level depts. sometimes parent=null is only adequate
 }
 ```
 
