@@ -1006,9 +1006,13 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 
 | Id         | Method | EndPoint   |  Scope   | Token  | Description    |
 |:-----------|:-------|:-----------|:---------|:-------|:---------------|
-| 11.1s  | PUT | /thing/{code}/pickup | sys_thing_edit | sys | 创建一个收件码
+| 11.1s  | PUT | /thing/{code}/pickup | sys_thing_edit | sys | 创建一个取件码
 | 11.2s  | GET | /thing/{code}      | sys_thing      | sys   | 查询物品详情
 | 11.3s  | GET | /pickup/{pickup}/things | sys_thing | sys   | 查询指定收件码的可收物品
+| 11.4s  | GET | /pickup/{pickup}  | sys_thing | sys   | 查询取件码信息
+| 11.5s  | POST| /pickup/{pickup}  | sys_thing_edit      | sys   | 修改取件码信息
+| 11.6s  | GET | /me/pickups       | thing     | u/s   | 查询当前用户（或指定用户）有效的取件码，2020/10/20
+
 
 * 更详细说明，请参考[ThingAPI](ThingAPI)。
 
