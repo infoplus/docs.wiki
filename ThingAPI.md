@@ -50,6 +50,7 @@
 | 11.3s  | GET | /pickup/{pickup}/things | sys_thing | sys   | 查询指定收件码的可收物品
 | 11.4s  | GET | /pickup/{pickup}  | sys_thing | sys   | 查询指定收件码详情
 | 11.5s  | POST | /pickup/{pickup}  | sys_thing_edit | sys   | 修改收件码次数、描述、meta
+| 11.6s  | GET | /me/pickups       | thing     | u/s   | 查询当前用户（或指定用户）有效的取件码，2020/10/20
 
 
 ```php
@@ -107,6 +108,20 @@
 | action | string | 动作。参考PUT操作定义 
 | meta | string | 自定义元数据。参考PUT操作定义 
  
+
+```php
+[6u] GET "/me/pickups" @returns Response<Pickup>
+[6s] GET "/user/{code}/pickups" @returns Response<Pickup>
+``` 
+* 功能：获取当前用户（指定用户）的取件码列表。客户端授权的token可以指定用户id或用户帐号。
+
+* 参数表：
+
+| Parameter | Type  |  Description   | 
+|----------:|:------|:---------------|
+| includeConsumed | boolean | 可选，默认false，是否包括已使用的  
+| includeExpired | boolean | 可选，默认false，是否包括已过期的 
+
 补充说明：
 * {pickup}参数，请尽量使用pickup.id而不是code，有效code如果产生重复报错：THING_PICKUP_NOT_UNIQUE
 * consumed 参数，是本次使用掉的次数，比如满足 pickup.counter + consumed < pickup.quantity，否则会到报 THING_PICKUP_INSUFFICIENT ；如果 pickup.quantity 未设置，会报 THING_PICKUP_NOT_UNIQUE 。调用成功后，其结果是 pickup.counter += consumed，不会影响 pickup.quantity 
