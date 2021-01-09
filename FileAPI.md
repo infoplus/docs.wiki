@@ -10,7 +10,12 @@ PUT "/file" @returns Response<File>
 ```
 curl -XPUT -F file=@local-file.txt "http://example.com/file?access_token={token}"
 ```
-* 可指定 secure={boolean} 参数，来指定下载文件时是否需要token控制，具体可参考后续安全文件章节说明 
+
+| Parameter | Type  |  Description   | 
+|----------:|:------|:---------------|
+| secure  | boolean | 指定下载文件时是否需要token控制，参考 [安全文件](#安全文件）  | 
+| download | boolean | 浏览器访问时是否强制下载（通过 Content-Disposition:attachment 头）  |
+
 
 ## 文件下载 
 ```php
@@ -18,6 +23,10 @@ GET "/file/{id}" @returns <文件流>
 ```
 * 默认情况下可免token，此链接可直接提供给浏览器使用（用于下载、图片显示等）
 * 安全方式需要给出access_token，具体请参考后续“安全附件”章节。
+
+| Parameter | Type  |  Description   | 
+|----------:|:------|:---------------|
+| download | boolean | 浏览器访问时是否强制下载，优先于上传时download参数  | 
 
 ## 文件修改 
 ```php
@@ -40,7 +49,8 @@ GET/POST "/file/{id}/meta" @returns Response<File>
 ```
 curl -XPOST -d '{"meta":{"secure":true,"token":"********"}}' "http://example.com/file?access_token={token}"
 ```
-* 可在meta中指定需要生成的缩略图尺寸
+* 可在meta中指定需要生成的缩略图尺寸  
+* 可在meta中制定download参数修改“强制下载”的开关 
 
 ## 缩略图 
 ```php
