@@ -526,7 +526,7 @@ d）3为完整的第一步Task数据结构的JSON
 | 4.10| GET   | /apps/recommended      | sys_app       |sys| 获取推荐应用列表（请参考后面**注释）；  
 | 4.11| GET   | /app/{idc}/ratings     | sys_app       |sys| 获取应用下所有带评价的实例 
 | 4.12| GET   | /process/{id}/{cate}   | process       |u/s| 获取指定实例的管理员列表,cate:[admin|guest] 
-| 4.13| GET   | /process/{id}/activities | process     |u/s| 获取此实例日志，id可为*
+| 4.13| GET   | /process/{id}/activities | process     |u/s| 获取此实例日志，id可为*或__ALL__，视为不限流水号
 
 * idc 表示id或code均可
 * ** 对于 API 4.10: 会返回所有可见的app列表，需调用端；Global类型的App需指定domain参数。
