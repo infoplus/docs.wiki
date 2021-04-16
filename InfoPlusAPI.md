@@ -1033,7 +1033,7 @@ GET "https://{平台域名}/infoplus/message/sub"
 |since      |long   | 时间戳，精确到毫秒，仅sub该时间之后的事件
 |callback   |string | 用于JSONP的回调函数
 
-* 注：此接口不建议直接。建议通过 [infoplus的jssdk](InfoPlusSDK) 来使用此功能  
+* 注：此接口不建议直接使用。通过 [infoplus的jssdk](InfoPlusSDK) 来使用此功能，对断线重连等有更好的支持。 
 
 ## Sub(BackEnd)  
 * 尚不支持。
