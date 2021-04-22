@@ -52,5 +52,7 @@
 | preview | boolean | false | 仅【a1】，是否强制显示预览页  
 | task    | enum    | ? | 仅【e1】，可选值：none、all、done，用于无管理权限时检查是否转跳到待办/已办 
 | cc      | boolean | false | 仅【s6】自动标记为已读   
-| expire  | long    | null | 仅【e5】【s5】，超时Unix时间戳   
-| template| string  | null | 表单视图id，仅用于匿名验真页，可指定使用哪个视图显示   
+| expire  | long    | - | 仅【e5】【s5】，超时Unix时间戳   
+| template| string  | - | 表单视图id，仅用于匿名验真页，可指定使用哪个视图显示   
+| back    | uri/int  | - | 办理成功后的返回地址uri; 如为int则视为按历史栈会跳，即，history.go(-back)   
+
