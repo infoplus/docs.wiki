@@ -11,6 +11,7 @@
 ## 1.2. GraphQL接口 
 * 协议参考：https://graphql.org/ 
 * App、Process、Task三级类型定义，具体定义参考后面附录。   
+* 接口中部分功能对 GraphQL 协议做了扩展，参考 [Provider](https://github.com/infoplus/canvas-docs/wiki/Provider)
 
 ### 变更定义：
 
@@ -49,6 +50,7 @@ type Query {
 * 当不使用 OAuth2 的用户授权方式时，userId必传 
 * Query【2】和【3】的其他参数参考： https://github.com/infoplus/docs/wiki/InfoPlusAPI#2x-task-api 
 * ProcessConnection 定义参考：[GraphQL Pagination](https://graphql.org/learn/pagination/)
+* ProcessFilter 参考：[Filter](https://github.com/infoplus/canvas-docs/wiki/Filter) 
 
 ### 订阅定义（pubsub）： 
 ```graphql
