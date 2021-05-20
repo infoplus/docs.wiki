@@ -44,6 +44,7 @@ type Query {
 ```
 * 当不使用 OAuth2 的用户授权方式时，userId必传 
 * Query【2】和【3】的其他参数参考： https://github.com/infoplus/docs/wiki/InfoPlusAPI#2x-task-api 
+* ProcessConnection 定义参考：[GraphQL Pagination](https://graphql.org/learn/pagination/)
 
 ### 订阅定义（pubsub）： 
 ```graphql
