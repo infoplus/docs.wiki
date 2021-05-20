@@ -35,7 +35,7 @@ InfoPlus official APIs for Workflow & InfoPlus Apps developers.
 * Triple (User, Dept, Post): 企业实体（用户、院系、岗位）构成的一组三元关系
   * Triple作为权限信息，标记用户在企业中的位置（Position）  
   * Position表示三元组中，院系和部门的交点，支持通配符表示一行或一列  
-  * Position的格式为: {dept}:{post}，例如：CS:Students, CS:*, *:Faculty；与[UserFilters](Controls#suggester)格式相同。   
+  * Position的格式为: {dept}:{post}，例如：CS:Students, CS:*, *:Faculty；与[UserFilters](UserFilter)格式相同。   
 
 ## OAuth2
 
@@ -738,7 +738,7 @@ d）3为完整的第一步Task数据结构的JSON
 |start     |int    | 分页参数，开始下标，零下标 |
 |limit     |int    | 分页参数，页面大小，不给出时由系统决定 | 
 |keyword   |string | 查询关键字，逗号或空格分割，同User控件使用方式 |
-|positions |string | 岗位、院系限定，同User控件的[UserFilters](Controls#suggester)参数  
+|positions |string | 岗位、院系限定，同User控件的[UserFilters](UserFilter)参数  
 
 
 ## 6.x Triple Grant API  
