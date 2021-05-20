@@ -38,6 +38,8 @@ type Query {
   tasks(cate:String!, userId:String):[Tasks] 
   # Query【3】：查询用户的流程实例列表，cate可选范围：[doing|done|completed]，含义：[进行中]已完成|doing+done];keyword：[流水号|来源名称|实例名称|发起人账号|发起人姓名]
   processes(cate:String!, userId:String, keyword:String):[Process] 
+  # Query【4】：查询应用自身的流程 
+  processesAdmin(cate:String!): ProcessConnection 
 }
 ```
 * 当不使用 OAuth2 的用户授权方式时，userId必传 
