@@ -6,8 +6,8 @@
 
 说明
 
-1. put和post都支持，url建议为/Notification，但不是必须的，通知api上可以配置任意url
-2. 返回值是Response数据类型（见下方定义）json序列化的字串
+1. put和post都支持，url建议为/Notification，但不是必须的，通知api上可以配置任意url.
+2. 返回值是Response数据类型（见下方定义）json序列化的字串.
 
 # Parameter
 参数在body里，是以下格式的json字串，从body里取出后需要解析一下使用
