@@ -1,1 +1,0 @@
-infoplus docs, powered by [marstone](mailto:i@marstone.net)
