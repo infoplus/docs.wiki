@@ -940,7 +940,7 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 | Id         | Method | EndPoint   |  Scope   | Token  | Description    |
 |:-----------|:-------|:-----------|:---------|:-------|:---------------|
 | 9.1s      | GET   | /enterprise/{type}/{id}    | sys_enterprise | sys   | 查询（membership）详情
-| 9.3s      | POST   | /enterprise/{type}/{id}    | sys_enterprise_edit | sys   | 触发缓存同步
+| 9.3s      | POST   | /enterprise/{type}/{id}    | sys_enterprise_edit | sys   | 触发缓存同步，2021/06新增
 | 9.5s      | GET   | /enterprise/{type}s     | sys_enterprise  | sys   | 查询列表（tag）
 | 9.6s      | CRUD  | /code/{cid}/item/{iid}  | sys_code        | sys   | code items
 
@@ -963,7 +963,7 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 
 
 ```php
-/* 触发缓存同步 */
+/* 触发缓存同步，2021/06新增 */
 [9.3s] POST "/enterprise/{type}/{id}" @returns Response<>  
 ```
 * 参数：
