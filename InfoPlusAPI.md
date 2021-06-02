@@ -754,7 +754,8 @@ d）3为完整的第一步Task数据结构的JSON
 |start     |int    | 分页参数，开始下标，零下标 |
 |limit     |int    | 分页参数，页面大小，不给出时由系统决定 | 
 |keyword   |string | 查询关键字，逗号或空格分割，同User控件使用方式 |
-|positions |string | 岗位、院系限定，同User控件的[UserFilters](UserFilter)参数  
+|positions |string | 岗位、院系限定，同User控件的[UserFilters](UserFilter)参数  |
+|accounts  |string | 逗号分隔的账号列表，2021/06新增 |
 
 
 ## 6.x Triple Grant API  
