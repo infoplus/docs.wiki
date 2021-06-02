@@ -625,9 +625,25 @@ d）3为完整的第一步Task数据结构的JSON
 * nextSteps/nextUsers共同指定后续步骤(s)的可办理用户，必须同时给出或同时不给出  
 * splitPath：对于重复节嵌套情况，按第x节（0下标）中的第y节并行，应该出路径为："x/y"  
 
-[4.11] GET "/app/{idc}/ratings" @returns Response<Process>  
 
+```php
+/* 修改指定任务的可办理用户 */
+[4.7] POST "/task/{id}/candidates" @returns Response<>  
+```
+
+* 参数：
+
+| Parameter | Type  |  Description   | 
+|----------:|:------|:---------------|
+| userIds   |string | 逗号分隔的用户id列表 |
+
+```php
+[4.11] GET "/app/{idc}/ratings" @returns Response<Process>  
+```
+
+```php
 [4.13] GET "/process/{id}/activities" @returns Response<Activity>
+```
 
 * Activity对象：表示一次操作、事件等活动的日志记录，定义如下：
 ```javascript
@@ -924,6 +940,7 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 | Id         | Method | EndPoint   |  Scope   | Token  | Description    |
 |:-----------|:-------|:-----------|:---------|:-------|:---------------|
 | 9.1s      | GET   | /enterprise/{type}/{id}    | sys_enterprise | sys   | 查询（membership）详情
+| 9.3s      | POST   | /enterprise/{type}/{id}    | sys_enterprise_edit | sys   | 触发缓存同步
 | 9.5s      | GET   | /enterprise/{type}s     | sys_enterprise  | sys   | 查询列表（tag）
 | 9.6s      | CRUD  | /code/{cid}/item/{iid}  | sys_code        | sys   | code items
 
@@ -943,6 +960,20 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
     "visible":{boolean}             // 可见性
 }
 ```
+
+
+```php
+/* 触发缓存同步 */
+[9.3s] POST "/enterprise/{type}/{id}" @returns Response<>  
+```
+* 参数：
+
+| Parameter | Type  |  Description   |  
+|----------:|:------|:---------------|  
+|type      | string | 仅支持 `cache` |
+|id       |string | `TRIPLE_REMOTE`：外部三元组数据到infoplus数据库；`TRIPLE_MEMORY`：内部数据库到缓存的同步 |
+|timestmap|long   | 可选。用于调整上cache次同步成功的增量时间戳。0表示重制，触发全量同步。负数表示相对向前调整的秒数 |
+
 
 ```php
 /* CodeAPI，代码表项及其属性做CURD（增删改查）操作 */
