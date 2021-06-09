@@ -1,4 +1,5 @@
 # Abstract/概述
+* 最新：本API规范由`2020/07`编写，`2021/06`废弃。未实现。参见新版[SignatureAPI](SignatureAPI)
 * 签章功能由InfoPlus引擎及其依赖的 Signature Service（签章服务）两方面配合完成 
 * InfoPlus 作为签章服务的客户端，提供 SignatureAPI，供 Signature Service 回调 
 * Signature Service 需实现与不同第三方签章提供商的对接 
