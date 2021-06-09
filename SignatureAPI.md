@@ -15,9 +15,8 @@
 * 签章API，需由 `签章管理系统` 实现。
 * 签章API包括两部分：
   * 前端部分：提供用户选章页面
-  * 后端部分，提供PDF签署能力。采用 `GraphQL` 协议。可注册到 [数据网关](https://github.com/infoplus/canvas-docs/wiki/Gateway)（参考[QService服务发现](https://github.com/ketanyun/docs/wiki/QService)）
-
-
+  * 后端部分，提供PDF签署能力。采用 `GraphQL` 协议。可注册到 [数据网关](https://github.com/infoplus/canvas-docs/wiki/Gateway) 
+* 签章API[服务注册地址](https://github.com/ketanyun/docs/wiki/QService)为 `GraphQL` 内省地址（$ep）。
 
 ## 前端部分
 
@@ -26,10 +25,14 @@
 
 ```
 type Query {
-
+  # 服务发现，查询跳转地址 
+  discovery() : SignatureConfiguration
+  # 查询签章列表 
+  seals(): [Seal!]
 }
 type Mutation {
-
+  # 对PDF文件签名
+  sign(file:URL!, seal:String!, x:Integer, y:Integer, keyword:String, comment:String) : Signature
 }
 ```
 
