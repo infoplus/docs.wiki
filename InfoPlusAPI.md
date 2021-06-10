@@ -143,9 +143,10 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 | 1.6(6.1s)| GET    | /me/positions | triple       |user| 获取用户岗位
 | 1.7(7.1s)| GET    | /me/accesses  | access       |user| 获取用户权限
 
-* 注意：形如1.1(s)格式的Id表示此API可同时支持user和sys两种token，但事实上有两点不同：  
+* 注意：形如1.1(s)格式的Id表示此API可同时支持user和sys两种token，但有两点不同：  
   * /me/profile仅支持user类型的token，相应的sys版的接口需要换成 /user/{userId}/profile  
-  * sys版本的scope需要前缀sys_，本例中应该申请 sys_profile   
+    * 如果 u/s 类型的API，并非 /me/ 开头的，那么可在API参数中使用 userId 参数指定用户，该参数可使用用户的uuid，或者用户account，或者 account@domain（仅当全局应用时需要）
+  * sys版本的scope需要前缀sys_，本例中应该申请 sys_profile 
 
 ```php
 [1.1] GET "/me/profile" @returns Response<Profile>  
@@ -440,7 +441,7 @@ Task API 提供工作流、任务相关的查询接口
 | 3.2        | PUT    | /process      | start        |u/s| 发起一个新流程
 | 3.3u(4.5s) | POST   | /process/{id} | process_edit |u/s| 评价(等)一个流程
 | 3.4        | POST   | /app/{code}   | app_edit     |u/s| 推荐一个应用
-| 3.5        | GET    | /thing/{code}/tasks | task   |user| 查询待收物品去向
+| 3.5        | GET    | /thing/{code}/tasks | task   |u/s| 查询待收物品去向
 
 ```php
 [3.1] POST "/task/{id}" @returns Response<>
