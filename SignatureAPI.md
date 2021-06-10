@@ -1,5 +1,6 @@
 # Abstract/概述
 * 本文旨在描述流程平台PDF数字签章的工作原理和接入要求。
+* 老版本参考：[SignatureAPI(已废弃)](SignatureAPI(Deprecated))。
 
 #  模块关系
 
@@ -36,6 +37,18 @@ type Mutation {
 }
 ```
 
+
+
+
+
+
+
+
+
+
+
+
+# 后续内容待完善。
 
 # Signature Type（签章类型）
 ```javascript
