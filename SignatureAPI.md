@@ -12,7 +12,7 @@
 |【D】| SSO | 负责实现多因子认证（MFA）  |
 |【E】| 导出API | 负责将Word导出为未盖章的PDF |
 
-# SignatureAPI
+# Signature API
 * 签章API，需由 `签章管理系统` 实现。
 * 签章API包括两部分：
   * 后端API部分，提供PDF签署能力。采用 `GraphQL` 协议。可注册到 [数据网关](https://github.com/infoplus/canvas-docs/wiki/Gateway) 
@@ -21,7 +21,7 @@
 
 ## 后端API部分 
 
-```
+```graphql
 type Query {
   # 服务发现，查询跳转地址 
   discovery() : SignatureConfiguration
