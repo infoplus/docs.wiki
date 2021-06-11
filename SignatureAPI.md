@@ -15,124 +15,108 @@
 # SignatureAPI
 * 签章API，需由 `签章管理系统` 实现。
 * 签章API包括两部分：
-  * 前端部分：提供用户选章页面
-  * 后端部分，提供PDF签署能力。采用 `GraphQL` 协议。可注册到 [数据网关](https://github.com/infoplus/canvas-docs/wiki/Gateway) 
+  * 后端API部分，提供PDF签署能力。采用 `GraphQL` 协议。可注册到 [数据网关](https://github.com/infoplus/canvas-docs/wiki/Gateway) 
+  * 前端URL部分：提供用户选章页面，通过后端 discovery 接口给出 
 * 签章API[服务注册地址](https://github.com/ketanyun/docs/wiki/QService)为 `GraphQL` 内省地址（$ep）。
 
-## 前端部分
-
-
-## 后端部分 
+## 后端API部分 
 
 ```
 type Query {
   # 服务发现，查询跳转地址 
   discovery() : SignatureConfiguration
   # 查询签章列表 
-  seals(): [Seal!]
+  userSeals(user:String, tenant:String): [Seal!]
 }
 type Mutation {
   # 对PDF文件签名
-  sign(file:URL!, seal:String!, x:Integer, y:Integer, keyword:String, comment:String) : Signature
-}
-```
-
-
-
-
-
-#
-#
-#
-#
-#
-#
-#
-#
-#
-#
-#
-#
-#
-#
-#
-
-
-
-
-
-
-# 后续内容待完善。
-
-# Signature Type（签章类型）
-```javascript
-// TYPE: Signature
-{
-  // 继承自 File 类型的属性 
-  id: {uuid},         // FileAPI的文件Id
-  name: {string},     // 文件名
-  size: {int},        // 文件大小
-  uri: {uri},         // 文件访问地址 
-  mime: {string},     // 文件类型，仅支持 "application/pdf"
-  createTime: {long}, // 文件创建时间 
-
-  // 签章所需信息 
-  seals: [ { 
-    x: {int},              // 盖章位置横坐标
-    y: {int},              // 盖章位置纵坐标 
-    placeHolder: {string}, // 盖章位置占位符 
-    signer: {
-      account: {string},   // 签署人账号  
-      name: {string},      // 签署人姓名
-    }, 
-    permission: {
-      sealTypes: [{string}],   // 允许使用的签章类型列表
-      sealIds: [{string}],     // 允许使用的签章Id列表
-      signers: [{string}],   // 允许签名的用户账号列表
-    }
-    template: {uri},        // 签章Word模版链接
-    image: {uri},           // 印章图片
-    description: {string},  // 印章描述 
-    algorithm: {string},    // 印章的签名算法
-    signature: {string},    // 印章的签名
-    privateKey: {string},   // 印章的公钥
-  } ]
+  sign(file:URL!, seal:String!, x:Integer, y:Integer, keyword:String, comment:String) : SignatureFile
 }
 
+type SignatureConfiguration {
+  # 签章选择器URI地址 
+  sealSelector: String 
+}
+
+# 一个电子印章 
+type Seal {
+  # 机读唯一编码
+  name: ID
+  # 显示名
+  text: String
+  # 印章图标的URI地址 
+  image: String
+  # 印章类型，可选值为："personal", "corporate"
+  kind: String
+}
+
+# 一个用户
+type User {
+   # 统一身份认证中的用户OpenID
+   openid: ID
+   # 用户账号，企业内唯一
+   account: String!
+   # 姓名
+   name: String
+}
+
+# 使用电子印章的一次签名
+type Signature {
+  # 盖签用户
+  signer: User
+  # 签名时用户通过的多因子认证列表，空格分隔
+  mfa: String 
+  # 所盖章信息
+  seal: Seal
+  # 印章的签名算法
+  algorithm: String
+  # 印章的签名
+  signature: String
+  # 签名时间，Unix时间戳（精确到秒）
+  timestamp: Int
+  # 签署意见 
+  comment: String 
+}
+
+# 使用电子印章签署过的一个PDF文件 
+type SignatureFile {
+    # FileAPI生成的文件ID 
+    id: ID
+    # 文件下载地址
+    uri: String 
+    # 文件名 
+    text: String 
+    # 文件大小
+    size: Int        
+    # 文件类型，仅支持 "application/pdf"
+    mime: String
+    # 最后更新时间，Unix时间戳（精确到秒）
+    updated: Int
+    # 所盖的签章列表 
+    signatures: [Signature!]
+}
+
 ```
 
-# Signature Control（签章控件） 
-* Signature 控件承载签章类型的数据结构，并且有以下状态：
-## 未盖章状态 
-* 判定条件为：uri 为空，或某个 seals[i].signature 为空 
-* 此控件的界面将引导用户完成盖章过程  
-* 如有 seals 有多个，则每个印章具有独立的已签/未签状态；用户需逐个触发点击盖章
-## 已签章状态 
-* 显示已盖的章的信息（seals[i].image & description) 
-* 用户可删除盖章、验证盖章有效性（验证签名）  
+## 前端URL部分：签章选择器
 
-# Signature API（签章接口）
+* 参数列表
 
-```php
-[S1] GET "/signature/{id}" @returns Response<Signature>
-``` 
-* 根据要签章的文件id，获取Signature数据结构  
+| Parameter | Type  |  Explained   | 
+|----------:|:------|:---------------|
+| token	    | String | 回调时所需的凭证 |
+| file	    | URL    | 要签署的文件地址 |
+| mfa       | String | 可选。所需mfa级别。空格分隔。默认不需额外验证 |
+| sealKinds | String | 可选。支持的签章类型列表。空格分隔。默认不限制 |
+| sealIds   | String | 可选。允许使用的签章Id列表。默认不限制  |
+| signers   | String | 可选。允许签名的用户账号列表。默认不限制 | 
 
-```php
-[S2] POST "/signature/{id}" @returns Response<Signature>
-``` 
-* 签章完成之后，回填签章信息给引擎，引擎再将签章信息推送到表单 
+* 返回值 
+  * 通过Hash返回所选的章。具体方式参考 [InfoPlus IFrame 控件](https://github.com/infoplus/docs/wiki/Controls#iframe) 
+  * 数据结构为 #seal=encodeURIComponent(JSON.stringify({Seal对象})) 
 
 
-# Signature Logic（盖章逻辑）
-* 未签章状态下，签章控件会提示用户点击对表单进行盖章
-* 用户点击盖章后，调用引擎接口，引擎通过[ExportAPI](ExportAPI)根据表单数据和Word模版，生成PDF文件并存入[FileAPI](FileAPI)得到要盖章的文件信息存回控件
-* 签章控件将用户导向到 SignatureService（签章服务，参考后续章节）的签名地址，并传递要盖章的文件id 
-* 签章服务调用API S1，获取要签章的信息后，将这些信息传递给真正的第三方签章工具进行盖章 
-* 签章服务在第三方签章服务盖章成功后，调用 API S2，回填盖章信息到InfoPlus引擎 
-* InfoPlus引擎将信息推送给签章控件，签章控件完成盖章过程，状态变为“已盖章” 
-
-其他说明：
-* 流程开发这需设法通过代码或公式，填充Signature结构所需的permission和模版等信息 
-* 如果 Signature整个结构为空，则默认为只需要盖一个章，盖章的Word模版为该步骤导出的Word模版 
-
+# Signature Control/签章控件
+* 支持数据类型：Signature 
+* `签章控件` 通过 `SignatureAPI` 前端部分规范，打开 `签章选择器`
+* `签章控件` 在检测到 seal 返回值后，负责关闭`签章选择器`
