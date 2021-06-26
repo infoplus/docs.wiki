@@ -43,16 +43,11 @@ type Mutation {
   signText(text:String!, seal:String!, sealLoc: SignatureLocation) : Signature
 }
 
-# 盖章位置 
-type SignatureLocation {
-  x: Integer
-  y: Integer
-  keyword:String
-}
-
 type SignatureConfiguration {
   # 签章选择器URI地址 
   sealSelector: String 
+  # 是否支持文本签名 
+  sealText: Boolean 
 }
 
 # 一个电子印章 
@@ -113,6 +108,13 @@ type SignatureFile {
     updated: Int
     # 所盖的签章列表 
     signatures: [Signature!]
+}
+
+# 盖章位置 
+type SignatureLocation {
+  x: Integer
+  y: Integer
+  keyword:String
 }
 
 ```
