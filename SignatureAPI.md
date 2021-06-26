@@ -138,7 +138,13 @@ type SignatureLocation {
   * 通过Hash返回所选的章。具体方式参考 [InfoPlus IFrame 控件](https://github.com/infoplus/docs/wiki/Controls#iframe) 
   * 数据结构为 #seal=encodeURIComponent(JSON.stringify({Seal对象})) 
 
-# Signature Control/签章控件
+# Seal Control/印章控件
 * 支持数据类型：Signature 
 * `签章控件` 通过 `SignatureAPI` 前端部分规范，打开 `签章选择器`
 * `签章控件` 在检测到 seal 返回值后，负责关闭`签章选择器`
+
+# Signature Control/签名控件
+* 支持数据类型：Signature 
+* 除了支持外 `签章选择` 功能外：
+  * 如可写，表单提交时，根据 format 生成文本数据 
+  * 如只读，显示时根据 format 生成文本数据对比验证，以及可调用后端接口进行服务端验证（待定） 
