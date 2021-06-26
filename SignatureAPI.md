@@ -1,5 +1,7 @@
 # Abstract/概述
-* 本文旨在描述流程平台PDF数字签章的工作原理和接入要求。
+* 本文旨在描述流程平台数字签章的工作原理和接入要求，其中内容包括两部分：
+  * PDF数字签章：用于离线文件(PDF)的`第三方公信`
+  * 网页文本签章：用于`防篡改`（保障文本内容变更后可检测）、`防抵赖`（保障签名文本来自可信的签名者）
 * 老版本参考：[SignatureAPI(已废弃)](SignatureAPI(Deprecated))。
 
 #  模块关系
@@ -30,7 +32,16 @@ type Query {
 }
 type Mutation {
   # 对PDF文件签名
-  sign(file:URL!, seal:String!, x:Integer, y:Integer, keyword:String, comment:String) : SignatureFile
+  signFile(file:URL!, seal:String!, sealLoc: SignatureLocation, comment:String, commentLoc: SignatureLocation) : SignatureFile
+  # 对文本进行签名
+  signText(text:String!, seal:String!, x:Integer, y:Integer, keyword:String, comment:String) : Signature
+}
+
+# 盖章位置 
+type SignatureLocation {
+  x: Integer
+  y: Integer
+  keyword:String
 }
 
 type SignatureConfiguration {
@@ -74,6 +85,8 @@ type Signature {
   signature: String
   # 签名时间，Unix时间戳（精确到秒）
   timestamp: Int
+  # 签署内容，可选，仅当签署文本时需要
+  text: String 
   # 签署意见 
   comment: String 
 }
@@ -114,7 +127,6 @@ type SignatureFile {
 * 返回值 
   * 通过Hash返回所选的章。具体方式参考 [InfoPlus IFrame 控件](https://github.com/infoplus/docs/wiki/Controls#iframe) 
   * 数据结构为 #seal=encodeURIComponent(JSON.stringify({Seal对象})) 
-
 
 # Signature Control/签章控件
 * 支持数据类型：Signature 
