@@ -60,6 +60,8 @@ type Seal {
   image: String
   # 印章类型，可选值为："personal", "corporate"
   kind: String
+  # 证书
+  certificate: Certificate 
 }
 
 # 一个用户
