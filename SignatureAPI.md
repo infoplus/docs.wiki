@@ -32,9 +32,15 @@ type Query {
 }
 type Mutation {
   # 对PDF文件签名
-  signFile(file:URL!, seal:String!, sealLoc: SignatureLocation, comment:String, commentLoc: SignatureLocation) : SignatureFile
+  signFile(file:URL!, 
+           # 印章ID 和 盖章位置 
+           seal:String!, sealLoc: SignatureLocation, 
+           # 盖章意见 和 盖章意见位置 
+           comment:String, commentLoc: SignatureLocation
+           # 是否归档、归档流水号
+           archive: Boolean, entry: String) : SignatureFile
   # 对文本进行签名
-  signText(text:String!, seal:String!, x:Integer, y:Integer, keyword:String, comment:String) : Signature
+  signText(text:String!, seal:String!, sealLoc: SignatureLocation) : Signature
 }
 
 # 盖章位置 
