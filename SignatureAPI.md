@@ -40,7 +40,7 @@ type Mutation {
            # 是否归档、归档流水号
            archive: Boolean, entry: String) : SignatureFile
   # 对文本进行签名
-  signText(text:String!, seal:String!, sealLoc: SignatureLocation) : Signature
+  signText(signer:String!, mfa:String!, text:String!, seal:String!) : Signature
 }
 
 type SignatureConfiguration {
@@ -88,10 +88,14 @@ type Signature {
   signature: String
   # 签名时间，Unix时间戳（精确到秒）
   timestamp: Int
-  # 签署内容，可选，仅当签署文本时需要
-  text: String 
   # 签署意见 
   comment: String 
+  # 签署内容，可选，仅当签署文本时需要 
+  text: String 
+  # 文本摘要，格式 {MD5}XXXX 
+  textHash: String 
+  # 验签链接 
+  uri: URI
 }
 
 # 使用电子印章签署过的一个PDF文件 
