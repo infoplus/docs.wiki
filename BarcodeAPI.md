@@ -36,7 +36,7 @@ GET /v1/barcode/{type}/{value}.{imageType}
 |-----|-----|----|
 |width|int| 条形码宽度像素值，默认为250|
 |height| int| 条形码高度像素值，默认为100|
-|isTextDrawn| boolean|| 是否显示文字内容，默认是false|
+|isTextDrawn| boolean| 是否显示文字内容，默认是false|
 |textSize| int| 文字大小， 默认为5|
 |color| string| 条形码颜色，默认黑色。格式举例：0xff0000 |
 
