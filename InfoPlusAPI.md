@@ -515,15 +515,15 @@ d）3为完整的第一步Task数据结构的JSON
 
 | Id         | Method | EndPoint   |  Scope   | Token  | Description    |
 |:-----------|:-------|:-----------|:---------|:-------|:---------------|
-| 4.1 | GET   | /app/{idc}             | sys_app       |u/s| 获取app的meta信息（含表单字段、版本）
-| 4.2 | POST  | /app/{idc}             | sys_app_edit  |u/s| 修改app的meta信息、上下线
+| 4.1 | GET   | /app/{idc}             | app           |u/s| 获取app的meta信息（含表单字段、版本）
+| 4.2 | POST  | /app/{idc}             | app_edit      |u/s| 修改app的meta信息、上下线
 | 4.3 | GET   | /me/apps/{access}      | app           |u/s| 按权限获取当前用户的应用列表
 | 4.4 | GET   | /me/processes/{access} | process       |u/s| 按权限获取当前用户的实例列表
 | 4.5 | POST  | /process/{id}          | sys_process_edit  |sys| 可对实例执行终止挂起等多种动作
-| 4.6 | GET   | /task/{id}/candidates  | task          |sys| 获取指定任务的可办理用户列表
-| 4.7 | POST  | /task/{id}/candidates  | task_edit     |sys| 修改指定任务的可办理用户
+| 4.6 | GET   | /task/{id}/candidates  | task          |u/s| 获取指定任务的可办理用户列表
+| 4.7 | POST  | /task/{id}/candidates  | task_edit     |u/s| 修改指定任务的可办理用户
 | 4.8 | DEL   | /task/{id}             | task_edit     |u/s| 撤回指定任务，应用token暂不支持
-| 4.9 | PUT   | /task/{id}/notification| task_edit     |sys| 对指定任务的可办理用户发督办通知
+| 4.9 | PUT   | /task/{id}/notification| sys_task_edit     |sys| 对指定任务的可办理用户发督办通知
 | 4.10| GET   | /apps/recommended      | sys_app       |sys| 获取推荐应用列表（请参考后面**注释）；  
 | 4.11| GET   | /app/{idc}/ratings     | sys_app       |sys| 获取应用下所有带评价的实例 
 | 4.12| GET   | /process/{id}/{cate}   | process       |u/s| 获取指定实例的管理员列表,cate:[admin|guest] 
