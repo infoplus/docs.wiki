@@ -64,11 +64,11 @@ type Seal {
   certificate: Certificate 
 }
 
-# 一个用户
+# 一个人员
 type User {
-   # 统一身份认证中的用户OpenID
+   # 统一身份认证中的人员OpenID
    openid: ID
-   # 用户账号，企业内唯一
+   # 人员账号，企业内唯一
    account: String!
    # 姓名
    name: String
@@ -76,9 +76,9 @@ type User {
 
 # 使用电子印章的一次签名
 type Signature {
-  # 盖签用户
+  # 签署人
   signer: User
-  # 签名时用户通过的多因子认证列表，空格分隔
+  # 签署人选章时通过的多因子认证列表，空格分隔
   mfa: String 
   # 所盖章信息
   seal: Seal
