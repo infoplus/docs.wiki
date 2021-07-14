@@ -50,6 +50,7 @@
 | locale  | string  | - | 同上，但会持久化，影响当前浏览器所有表单    
 | release | boolean | - | 仅【a1】，是否发起正式版 
 | preview | boolean | false | 仅【a1】，是否强制显示预览页  
+| express | boolean | false | 仅【a1】，是否匿名访问。使用租户 ANONYMOUS_USER_ID 登录 
 | task    | enum    | ? | 仅【e1】，可选值：none、all、done，用于无管理权限时检查是否转跳到待办/已办 
 | cc      | boolean | false | 仅【s6】自动标记为已读   
 | expire  | long    | - | 仅【e5】【s5】，超时Unix时间戳   
@@ -59,3 +60,4 @@
 * 进一步的back参数解释：
   * 如果uri跨域，会提醒用户并给出倒计时。可通过主题修改此行为 
   * 对于int类型，在办理成功前如果进行了其他转跳，转跳次数会被自动累加  
+
