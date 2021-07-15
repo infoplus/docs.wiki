@@ -37,7 +37,7 @@ type Mutation {
            # 签署人ID 和 需满足的多因子认证 
            signer:String, mfa:String,
            # 印章ID 和 盖章位置 
-           seal:String!, sealLoc: SignatureLocation, 
+           seal:String!, sealAttr: String, sealLoc: SignatureLocation, 
            # 盖章意见 和 盖章意见位置 
            comment:String, commentLoc: SignatureLocation
            # 是否归档、归档流水号
@@ -99,6 +99,8 @@ type Signature {
   textHash: String 
   # 验签链接 
   uri: URI
+  # 扩展属性，由签章选择器提供、保存 
+  attributes: JSON 
 }
 
 # 使用电子印章签署过的一个PDF文件 
@@ -127,6 +129,13 @@ type SignatureLocation {
 }
 
 ```
+
+* 报错信息。格式参考 [Provider错误扩展](https://github.com/infoplus/canvas-docs/wiki/Provider)
+
+| 错误码 | |  Explained   | 
+|----------:|:---------------|
+| token	    |  回调时所需的凭证 |
+
 
 ## 前端URL部分：签章选择器
 
