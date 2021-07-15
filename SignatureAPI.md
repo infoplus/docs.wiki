@@ -37,15 +37,15 @@ type Mutation {
            # 签署人ID 和 需满足的多因子认证 
            signer:String, mfa:String,
            # 印章ID 和 盖章位置 
-           seal:String!, sealAttr: String, sealLoc: SignatureLocation, 
+           seal:String!, sealAttr:String, sealLoc: SignatureLocation, 
            # 盖章意见 和 盖章意见位置 
            comment:String, commentLoc: SignatureLocation
            # 是否归档、归档流水号
            archive: Boolean, entry: String) : SignatureFile
   # 对文本进行签名
-  signText(signer:String!, mfa:String!, text:String!, seal:String!) : Signature
+  signText(text:String!, signer:String!, mfa:String!, seal:String!, sealAttr:String) : Signature
 }
-
+ 
 type SignatureConfiguration {
   # 签章选择器URI地址 
   sealSelector: String 
