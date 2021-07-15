@@ -32,7 +32,10 @@ type Query {
 }
 type Mutation {
   # 对PDF文件签名
-  signFile(file:URL!, 
+  signFile(# 等签署文件类型
+           file:URL!, 
+           # 签署人ID 和 需满足的多因子认证 
+           signer:String, mfa:String,
            # 印章ID 和 盖章位置 
            seal:String!, sealLoc: SignatureLocation, 
            # 盖章意见 和 盖章意见位置 
