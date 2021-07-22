@@ -384,6 +384,7 @@ Task API 提供工作流、任务相关的查询接口
 |----------:|:------|:---------------|
 | app	  | string  | 应用的code，只看该应用processes
 | entry   | integer | 流水号（20170116版新增）
+| owner   | string  | 发起人用户标识（20210716版新增）
 | keyword | string  | 搜索关键字，搜索范围包括：标题（name）和标签（tags）
 | fullText   | boolean | keyword搜索是否使用全文检索。默认false。需数据库支持。  
 | timestamps | string  | 发起时间戳范围，格式："1476000000~1477000000"
@@ -530,6 +531,7 @@ d）3为完整的第一步Task数据结构的JSON
 | 4.13| GET   | /process/{id}/activities | process     |u/s| 获取此实例日志，id可为*或__ALL__，视为不限流水号
 
 * idc 表示id或code均可
+* ** 对于 API 4.3：access 可选值：`admin`（管理） `guest`（查询） `operator`（运维） `devel`（开发） `completed`（参与）
 * ** 对于 API 4.10: 会返回所有可见的app列表，需调用端；Global类型的App需指定domain参数。
 
 ```php
