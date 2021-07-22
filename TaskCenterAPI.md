@@ -38,15 +38,13 @@ type Query {
   # Query【2】：查询用户的任务列表，cate可选范围：[todo]，含义：[待办]   
   tasks(cate:String!, userId:String):[Task!] 
   # Query【2P】：同上，但支持分页
-  tasksPaged(cate:String!, userId:String):TaskConnection 
+  tasksPaged(cate:String!, userId:String, first: Int, offset: Int, filter:TaskFilter):TaskConnection 
   ###
   # Query【3】：查询用户的流程实例列表
   #   cate可选范围：[doing|done|completed]，含义：[进行中]已完成|doing+done]
   #   keyword：[流水号|来源名称|实例名称|发起人账号|发起人姓名]
   ###
-  processes(cate:String!, userId:String, keyword:String, filter: ProcessFilter):[Process!] 
-  # Query【3P】：同上，但支持分页
-  processesPaged(cate:String!, userId:String, keyword:String, filter: ProcessFilter):ProcessConnection
+  processes(cate:String!, userId:String, keyword:String, first: Int, offset: Int, filter: ProcessFilter):ProcessConnection
   # Query【4】：查询应用自身的流程 
   processesAdmin(cate:String, first: Int, offset: Int, filter: ProcessFilter): ProcessConnection 
 }
