@@ -130,7 +130,7 @@ type SignatureLocation {
 
 # 盖章流程步骤信息  
 # 可参考类比 https://github.com/infoplus/docs/wiki/TaskCenterAPI 定义
-type Task {
+type SignatureTask {
   # 任务UUID 
   id: ID  
   # 任务所在的流程节点编码
@@ -144,19 +144,21 @@ type Task {
   # 导出PDF时使用的Word模版ID
   wordTemplate: String
   # 所属流程的流水信息 
-  process: Process 
+  process: SignatureProcess 
 }
 
 # 盖章流水信息 
-type Process {
+type SignatureProcess {
   # 流程实例流水号
   entry: String
   # 流程实例名称
   name: String 
+  # 所属App
+  app: SignatureApp
 }
 
 # 盖章流程应用的信息
-type App {
+type SignatureApp {
   # 流程应用UUID
   id: ID
   # 流程应用编码
