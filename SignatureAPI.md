@@ -152,7 +152,7 @@ type SignatureProcess {
   # 流程实例流水号
   entry: String
   # 流程实例名称
-  name: String 
+  text: String 
   # 所属App
   app: SignatureApp
 }
@@ -164,7 +164,7 @@ type SignatureApp {
   # 流程应用编码
   code: String 
   # 流程应用名称
-  name: String 
+  text: String 
 }
 
 ```
