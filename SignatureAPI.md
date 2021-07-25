@@ -128,7 +128,7 @@ type SignatureLocation {
   keyword:String
 }
 
-# 盖章流程步骤信息  
+# 盖章流程的任务信息，对于非任务级签章，此级别信息可能不完整 
 # 可参考类比 https://github.com/infoplus/docs/wiki/TaskCenterAPI 定义
 type SignatureTask {
   # 任务UUID 
