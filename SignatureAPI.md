@@ -171,9 +171,10 @@ type SignatureApp {
 
 * 报错信息。格式参考 [Provider错误扩展](https://github.com/infoplus/canvas-docs/wiki/Provider)
 
-| 错误码 | |  Explained   | 
+| 错误码  |  Explained   | 
 |----------:|:---------------|
-| token	    |  回调时所需的凭证 |
+| MFA_INSUFFICIENT |  请求盖章时的mfa参数，不能被用户选择印章时通过的mfa涵盖 | 
+| SEAL_UNAUTHORIZED | 请求盖章时的seal参数，和通过签章选择器选择的印章ID不符或用户无权使用 | 
 
 
 ## 前端URL部分：签章选择器
