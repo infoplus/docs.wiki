@@ -32,7 +32,7 @@ type Query {
 }
 type Mutation {
   # 对PDF文件签名
-  signFile(# 等签署文件类型
+  signFile(# 待签署文件地址
            file:URL!, 
            # 签署人ID 和 需满足的多因子认证 
            signer:String, mfa:String,
@@ -40,8 +40,8 @@ type Mutation {
            seal:String!, sealAttr:String, sealLoc: SignatureLocation, 
            # 盖章意见 和 盖章意见位置 
            comment:String, commentLoc: SignatureLocation
-           # 是否归档、归档流水号
-           archive: Boolean, entry: String) : SignatureFile
+           # 是否归档、归档/签署时的流程 
+           archive: Boolean, task: SignatureTask) : SignatureFile
   # 对文本进行签名
   signText(text:String!, signer:String!, mfa:String!, seal:String!, sealAttr:String) : Signature
 }
@@ -126,6 +126,43 @@ type SignatureLocation {
   x: Integer
   y: Integer
   keyword:String
+}
+
+# 盖章流程步骤信息  
+# 可参考类比 https://github.com/infoplus/docs/wiki/TaskCenterAPI 定义
+type Task {
+  # 任务UUID 
+  id: ID  
+  # 任务所在的流程节点编码
+  code: String 
+  # 办理用户 
+  actionUser: User 
+  # 办理时选择的动作名称
+  actionName: String 
+  # 办理时选择的动作编码
+  actionCode: String 
+  # 导出PDF时使用的Word模版ID
+  wordTemplate: String
+  # 所属流程的流水信息 
+  process: Process 
+}
+
+# 盖章流水信息 
+type Process {
+  # 流程实例流水号
+  entry: String
+  # 流程实例名称
+  name: String 
+}
+
+# 盖章流程应用的信息
+type App {
+  # 流程应用UUID
+  id: ID
+  # 流程应用编码
+  code: String 
+  # 流程应用名称
+  name: String 
 }
 
 ```
