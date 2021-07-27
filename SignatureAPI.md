@@ -143,6 +143,8 @@ type SignatureTask {
   actionCode: String 
   # 导出PDF时使用的Word模版ID
   wordTemplate: String
+  # 导出PDF时使用的Word模版文件名
+  wordTemplateName: String
   # 签署文件的ID，用于连续签署
   signFileId: String 
   # 所属流程的流水信息 
