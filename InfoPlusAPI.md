@@ -95,7 +95,7 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
   * 所有传入参数，均采用 "multipart/form-data" 格式或 [QueryString](https://datatracker.ietf.org/doc/html/rfc3986#section-3.4) 格式 
   * 所有返回参数，均采用 "application/json" 格式
 
-* 复杂对象的返回值格式使用JSON表示。比如：
+* 复杂对象的返回值格式使用[JSON](https://json.org/)表示。比如：
 
 ```javascript
 {
