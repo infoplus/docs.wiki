@@ -90,8 +90,12 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 
 ## Data Types
 
-* Object
-如无特殊说明，所有调用采用RESTful风格；复杂对象的数据格式使用JSON表示。比如：
+* 如无特殊说明，
+  * 所有调用采用 [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer) 风格
+  * 所有传入参数，均采用 "multipart/form-data" 格式或 [QueryString](https://datatracker.ietf.org/doc/html/rfc3986#section-3.4) 格式 
+  * 所有返回参数，均采用 "application/json" 格式
+
+* 复杂对象的返回值格式使用JSON表示。比如：
 
 ```javascript
 {
