@@ -2,13 +2,22 @@
 * 通过岗位、部门来表示一组用户的范围 
 
 # Syntax
+
+```Lex
+UserFilters    <UserFilter> ("," <UserFilter> )*
+UserFilter     <User> | <DeptPost> 
+User           "::" <UserID> 
+DeptPost       <Dept> ":" <Post>
+Dept           <DeptID> | <Wildcard> ( <DeptSuffix> )*
+Post           <PostID> | <Wildcard> 
+DeptSuffix     "=" | "*" | "#" 
+Wildcard       "*" | "#" 
 ```
-(DEPT1|*|#)[=|*|#]:(POST1|*|#),(DEPT2|*|#)[=|*|#]:(POST2|*|#),... 
-```
-* 通配符：
+
+* Wildcard/通配符：
   * `#`：正式岗
   * `*`：所有部门或所有岗位
-* 部门后缀：
+* DeptSuffix/部门后缀：
   * `*`：含所有子部门（递归、默认）
   * `=`：仅当前部门
   * `+`：含所有非独立子部门（递归）
@@ -38,4 +47,5 @@
 | :Teacher | 所有`教师` | 
 | *:Teacher | 同上 | 
 | SW:Teacher,Computer:Teacher | `计算机系`及其所有下属部门的所有`教师` | 
+| ::007 | 用户ID为007的用户 | 
 
