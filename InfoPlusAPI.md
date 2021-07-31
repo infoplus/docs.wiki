@@ -260,6 +260,7 @@ Task API 提供工作流、任务相关的查询接口
     "uri":{string},             // 查看流程用到的uri 
     "tags":{string},            // 该流程实例的标签，可以有多个，以逗号分隔
     "entry":{string},           // 流程实例流水号
+    "entryTop":{string},        // 主流程流水号。2020/04新增
     "create":{long},            // 流程实例创建时间
     "update":{long},            // 流程实例最后操作时间(本用户) 
     "read":{long},              // 最后一次阅读时间，仅支持抄送，2018/06新增 
