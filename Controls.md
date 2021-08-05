@@ -81,27 +81,27 @@
 ## 数据类型
 目前支持的数据类型： string anyURI XHTML integer double boolean date datetime time User Organize Code File Thing
 
-  数据类型   | 说明 |
- --------- | ---  |
-string     | 字符 |
-anyURI     | URI链接地址 |
-XHTML      | 富文本 |
-integer    | 整型 |
-double     | 浮点型 |
-boolean    | 布尔型 |
-date       | 日期，Unix时间戳,记录了1970年1月1日（00:00:00 GMT）以来的秒数 |
-datetime   | 时间，Unix时间戳,记录了1970年1月1日（00:00:00 GMT）以来的秒数 |
-time       | 时间，记录了从00:00:00到该时刻以来的秒数 ｜
-User       | jaccount用户 |
-Organize   | 组织机构 |
-Code       | 代码表 |
-File       | 文件(JSON格式) |
-Thing      | 物品(JSON格式) |
-Location   | 位置类型,采用WGS84坐标系  |
+  数据类型   | 缩写 | 说明 |
+ --------- |  | ---  |
+string     | str | 字符 |
+anyURI     | URI | URI链接地址 |
+XHTML      | XHT | 富文本 |
+integer    | int | 整型 |
+double     | dbl | 浮点型 |
+boolean    | bool | 布尔型 |
+date       | date | 日期，Unix时间戳,记录了1970年1月1日（00:00:00 GMT）以来的秒数 |
+datetime   | dt | 时间，Unix时间戳,记录了1970年1月1日（00:00:00 GMT）以来的秒数 |
+time       | time | 时间，记录了从00:00:00到该时刻以来的秒数 ｜
+User       | User | 用户账号 |
+Organize   | Org | 组织机构 |
+Code       | Code | 代码表 |
+File       | File | 文件(JSON格式) |
+Thing      | Th | 物品(JSON格式) |
+Location   | Loc | 位置类型,采用WGS84坐标系  |
+Signature  | Sig | 数字签章 | 
 
 ## 控件类型
 目前支持的控件类型: 
-  
 
 | 类型 | 名称 | 用途描述 |
 | --- | ---  | --- |
@@ -130,41 +130,47 @@ Location   | 位置类型,采用WGS84坐标系  |
 | [CheckButton](#checkbutton) 			| check按钮     	| 显示一个按钮，有选中和不选中两种状态 |
 | [Thing](#thing) 		| 物品   | 输入物品 |
 | [IFrame](#iframe) 		| iframe   | 用于设计第三方控件 |  
-| [Map](#map) 		| 地图   | 用于显示位置或者让用户选取位置 |  
+| [Map](#map) 			| 地图   | 用于显示位置或者让用户选取位置 |   
+| [Seal](#seal) 		| 印章   | 数字印章的选取和显示 |   
+| [Signature](#signature) 	| 签名   | 对指定表单数据进行签名和验证 |  
 
 另有2个重复控件: RepeatSection（重复节） RepeatTable（重复表），这两个控件可以是其它控件的容器，重复节和重复表的内容都由多行组成，可以进行行的增、删、上下移功能
 
 ### 控件支持的数据类型
 所有控件所支持的数据类型如下
 
- 控件类型\数据类型				 			| string | anyURI | XHTML | integer | double | boolean | date | datetime | User | Organize | Code | File | Doc	| Thing| Location 	| 
- ------						| :--:   | :--:   | :--:  | :--:    | :--:   | :--:    | :--: | :--:     | :--: | :--:     | :--: | :--: | :--: | :--: | :--: 		|
-[Edit](#edit)  				| *      |        |       | *       | *      |         |      |          |      |          |      |      |      |      |      		|
-[TextArea](#textarea)		| *      |        |       |         |        |         |      |          |      |          |      |      |      |      |      		|
-[RichText](#richtext)		|        |        | *     |         |        |         |      |          |      |          |      |      |      |      |      		|
-[Remark](#remark)			| *      |        |       |         |        |         |      |          |      |          |      |      |      |      |      		|
-[Date](#date)				|        |        |       |         |        |         | *    |          |      |          |      |      |      |      |      		|
-[Check](#check) 			|        |        |       |         |        | *       |      |          |      |          |      |      |      |      |      		|
-[Switch](#switch) 			|        |        |       |         |        | *       |      |          |      |          |      |      |      |      |      		|
-[CheckList](#checklist)		| *      |        |       |         |        |         |      |          |      |          |  [1]   |      |      |      |      		|
-[Option](#option)      		| *      |        |       |         |        | *       |      |          |      |          |      |      |      |      |      		|
-[OptionList](#optionlist)	|        |        |       |         |        |         |      |          |      |          |  *   |      |      |      |      		|
-[Select](#select) 			|        |        |       |         |        |         |      |          |      |          |  *   |      |      |      |      		|
-[Suggester](#suggester)		|        |        |       |         |        |         |      |          | *    | *        |  *   |      |      |      |      		|
-[Label](#label) 			| *      | *      | *     | *       | *      | *       | *    | *        | *    | *        |  *   | *    |      |      |      		|
-[Hidden](#hidden) 			| *      | *      |       | *       | *      | *       | *    |          | *    | *        |  *   | *    |      |      |      		|
-[Anchor](#anchor) 			| *      | *      |       |         |        |         |      |          |      |          |  *   |      |      |      |      		|
-[File](#file)   			| *      |        |       |         |        |         |      |          |      |          |      | *    | *    |      |      		|
-[Doc](#doc) 	  			|        |        |       |         |        |         |      |          |      |          |      |      | *    |      |      		|
-[Image](#image) 			| *      | *      |       |         |        |         |      |          |      |          |      | *    |      |      |      		|
-[Picture](#picture) 		| *      |        |       |         |        |         |      |          |      |          |      | *    |      |      |      		|
-[Help](#help)  				| *      |        |       |         |        |         |      |          |      |          |      |      |      |      |      		|
-[Button](#button)			| *      |        |       |         |        |         |      |          |      |          |      |      |      |      |      		|
-[LinkButton](#linkbutton)	| *      |        |       |         |        |         |      |          |      |          |      |      |      |      |      		|
-[CheckButton](#checkbutton)	|        |        |       |         |        | *       |      |          |      |          | *    |      |      |      |      		|
-[IFrame](#iframe)			|        | *      |       |         |        |         |      |          |      |          |      |      |      |      |      		|
-[Thing](#thing)				|        |        |       |         |        |         |      |          |      |          |      |      |      | *    |      		|
-[Map](#map)					|        |        |       |         |        |         |      |          |      |          |      |      |      |      | *    		|
+* table 
+
+|控件类型\数据类型	|str|URI|XHT|int|dbl|bool|date|dt|User|Org|Code|File|Doc|Th|Loc|Sig|
+|----|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+[Edit](#edit)  	    |*|||*|*|||||||||||||
+[TextArea](#textarea)   |*||||||||||||||||
+[RichText](#richtext)   |||*||||||||||||||
+[Remark](#remark)	    |*||||||||||||||||
+[Date](#date)		    |||||||*||||||||||
+[Check](#check) 	    ||||||*|||||||||||
+[Switch](#switch) 	    ||||||*|||||||||||
+[CheckList](#checklist) |*||||||||||[1]||||||
+[Option](#option)       |*|||||*|||||||||||
+[OptionList](#optionlist)	|||||||||||*||||||
+[Select](#select) 	    |||||||||||*||||||
+[Suggester](#suggester) |||||||||*|*|*||||||
+[Label](#label) 	    |*|*|*|*|*|*|*|*|*|*|*|*|||||
+[Hidden](#hidden) 	    |*|*||*|*|*|*||*|*|*|*|||||
+[Anchor](#anchor) 	    |*|*|||||||||*||||||
+[File](#file)   	    |*|||||||||||*|*||||
+[Doc](#doc) 	  	    |||||||||||||*||||
+[Image](#image) 	    |*|*||||||||||*|||||
+[Picture](#picture)     |*|||||||||||*|||||
+[Help](#help)  		    |*||||||||||||||||
+[Button](#button)	    |*||||||||||||||||
+[LinkButton](#linkbutton)	|*||||||||||||||||
+[CheckButton](#checkbutton)	||||||*|||||*||||||
+[IFrame](#iframe)	    ||*|||||||||||||||
+[Thing](#thing)		    ||||||||||||||*|||
+[Map](#map)			    |||||||||||||||*||
+[Seal](#seal)		    ||||||||||||||||*|
+[Signature](#signature)	    ||||||||||||||||*|
 
 * [1] CheckList 不支持Code类型作为数据类型，但支持选择Code作为数据源。
 
