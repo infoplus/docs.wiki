@@ -88,14 +88,14 @@ anyURI     | URI | URI链接地址 |
 XHTML      | XHT | 富文本 |
 integer    | int | 整型 |
 double     | dbl | 浮点型 |
-boolean    | bool | 布尔型 |
-date       | date | 日期，Unix时间戳,记录了1970年1月1日（00:00:00 GMT）以来的秒数 |
-datetime   | dt | 时间，Unix时间戳,记录了1970年1月1日（00:00:00 GMT）以来的秒数 |
-time       | time | 时间，记录了从00:00:00到该时刻以来的秒数 ｜
-User       | User | 用户账号 |
+boolean    | bln | 布尔型 |
+date       | dte | 日期，Unix时间戳,记录了1970年1月1日（00:00:00 GMT）以来的秒数 |
+datetime   | dtm | 时间，Unix时间戳,记录了1970年1月1日（00:00:00 GMT）以来的秒数 |
+time       | tm | 时间，记录了从00:00:00到该时刻以来的秒数 ｜
+User       | Usr | 用户账号 |
 Organize   | Org | 组织机构 |
-Code       | Code | 代码表 |
-File       | File | 文件(JSON格式) |
+Code       | Cod | 代码表 |
+File       | Fil | 文件(JSON格式) |
 Thing      | Th | 物品(JSON格式) |
 Location   | Loc | 位置类型,采用WGS84坐标系  |
 Signature  | Sig | 数字签章 | 
@@ -141,7 +141,7 @@ Signature  | Sig | 数字签章 |
 
 * table 
 
-|控件类型\数据类型	|str|URI|XHT|int|dbl|bool|date|dt|User|Org|Code|File|Doc|Th|Loc|Sig|
+|控件类型\数据类型	|str|URI|XHT|int|dbl|bln|dte|dtm|Usr|Org|Cod|Fil|Doc|Th|Loc|Sig|
 |----|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 [Edit](#edit)  	    |*|||*|*|||||||||||||
 [TextArea](#textarea)   |*||||||||||||||||
