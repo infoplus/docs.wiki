@@ -82,7 +82,7 @@
 目前支持的数据类型： string anyURI XHTML integer double boolean date datetime time User Organize Code File Thing
 
   数据类型   | 缩写 | 说明 |
- --------- |  | ---  |
+ --------- | --- | ---  |
 string     | str | 字符 |
 anyURI     | URI | URI链接地址 |
 XHTML      | XH | 富文本 |
