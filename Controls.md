@@ -146,7 +146,7 @@ Location   | 位置类型,采用WGS84坐标系  |
 [Date](#date)				|        |        |       |         |        |         | *    |          |      |          |      |      |      |      |      		|
 [Check](#check) 			|        |        |       |         |        | *       |      |          |      |          |      |      |      |      |      		|
 [Switch](#switch) 			|        |        |       |         |        | *       |      |          |      |          |      |      |      |      |      		|
-[CheckList](#checklist)		| *      |        |       |         |        |         |      |          |      |          |  *   |      |      |      |      		|
+[CheckList](#checklist)		| *      |        |       |         |        |         |      |          |      |          |  [1]   |      |      |      |      		|
 [Option](#option)      		| *      |        |       |         |        | *       |      |          |      |          |      |      |      |      |      		|
 [OptionList](#optionlist)	|        |        |       |         |        |         |      |          |      |          |  *   |      |      |      |      		|
 [Select](#select) 			|        |        |       |         |        |         |      |          |      |          |  *   |      |      |      |      		|
@@ -166,6 +166,7 @@ Location   | 位置类型,采用WGS84坐标系  |
 [Thing](#thing)				|        |        |       |         |        |         |      |          |      |          |      |      |      | *    |      		|
 [Map](#map)					|        |        |       |         |        |         |      |          |      |          |      |      |      |      | *    		|
 
+* [1] CheckList 不支持Code类型作为数据类型，但支持选择Code作为数据源。
 
 ### 控件通用属性
 所有控件所支持的通用属性如下
