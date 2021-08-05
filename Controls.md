@@ -77,9 +77,9 @@
 7. [infopath](#infopath)
 
 
-
 ## 数据类型
-目前支持的数据类型： string anyURI XHTML integer double boolean date datetime time User Organize Code File Thing
+目前支持的数据类型： 
+* string anyURI XHTML integer double boolean date datetime time User Organize Code File Thing Location Signature 
 
   数据类型   | 缩写 | 说明 |
  --------- | --- | ---  |
