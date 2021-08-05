@@ -85,7 +85,7 @@
  --------- |  | ---  |
 string     | str | 字符 |
 anyURI     | URI | URI链接地址 |
-XHTML      | XHT | 富文本 |
+XHTML      | XH | 富文本 |
 integer    | int | 整型 |
 double     | dbl | 浮点型 |
 boolean    | bln | 布尔型 |
@@ -94,8 +94,8 @@ datetime   | dtm | 时间，Unix时间戳,记录了1970年1月1日（00:00:00 GM
 time       | tm | 时间，记录了从00:00:00到该时刻以来的秒数 ｜
 User       | Usr | 用户账号 |
 Organize   | Org | 组织机构 |
-Code       | Cod | 代码表 |
-File       | Fil | 文件(JSON格式) |
+Code       | Co | 代码表 |
+File       | Fi | 文件(JSON格式) |
 Thing      | Th | 物品(JSON格式) |
 Location   | Loc | 位置类型,采用WGS84坐标系  |
 Signature  | Sig | 数字签章 | 
@@ -141,7 +141,7 @@ Signature  | Sig | 数字签章 |
 
 * table 
 
-|控件类型\数据类型	|str|URI|XHT|int|dbl|bln|dte|dtm|Usr|Org|Cod|Fil|Doc|Th|Loc|Sig|
+|控件类型\数据类型	|str|URI|XH|int|dbl|bln|dte|dtm|Usr|Org|Co|Fi|Doc|Th|Loc|Sig|
 |----|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 [Edit](#edit)  	    |*|||*|*|||||||||||||
 [TextArea](#textarea)   |*||||||||||||||||
