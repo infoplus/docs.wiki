@@ -33,10 +33,10 @@
 | digest    | string  | 用于验证匿名的摘要，计算方式参考后续说明  
 
 ### 参数digest的计算方式说明  
-* 计算方式：MD5(id|token|expire) 或 MD5(id|token|expire|template)，Hex格式，大小写不敏感
+* 计算方式：digest=MD5(id|token|expire) 或 MD5(id|token|expire|template)，Hex格式，大小写不敏感
 * id：为链接中的四种id中的任一种，但必须和链接一致  
 * token：每个流水一个，可在messenger端获得  
-* expire：**如MD5中使用则必须给出** ，[Unix时间戳](https://en.wikipedia.org/wiki/Unix_time)，仅该时间戳前链接有效。 
+* expire：如digest中使用则必须`明文通过查询参数`给出 ，[Unix时间戳](https://en.wikipedia.org/wiki/Unix_time)，仅该时间戳前链接有效。 
 
 # InfoPlus Form Query Parameters
 
