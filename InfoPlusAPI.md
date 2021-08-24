@@ -151,7 +151,7 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
   * /me/profile仅支持user类型的token，相应的sys版的接口需要换成 /user/{userId}/profile  
     * 如果 u/s 类型的API，并非 /me/ 开头的，那么可在API参数中使用 userId 参数指定用户，该参数可使用用户的uuid，或者用户account，或者 account@domain（仅当全局应用时需要）
   * sys版本的scope需要前缀 `sys_`，本例中应该申请 sys_profile 
-  * 对于同时支持user和sys两种token的（`u/s`类型）的API，后续列表中均将省略前缀 `sys_`，调用者需根据token授权类型的不同决定是否需要加 `sys_`
+  * 对于同时支持user和sys两种token的（`u/s`类型）的API，后续列表中scope列都会省略前缀 `sys_`，调用者需根据token授权类型的不同决定是否使用带`sys_`前缀的scope
 
 ```php
 [1.1] GET "/me/profile" @returns Response<Profile>  
