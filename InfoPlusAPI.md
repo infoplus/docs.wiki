@@ -878,6 +878,7 @@ d）3为完整的第一步Task数据结构的JSON
 | 8.2 | GET   | /stats/app/{id}/processes/status            | stats  |u/s| 按时间区间的实例状态统计
 | 8.3 | GET   | /stats/app/{id}/processes/recent       | stats           |u/s| 按时间轴的实例行为统计
 | 8.4 | GET   | /stats/app/{id}/tasks/todo | stats       |u/s| 按任务的等待时间统计
+| 8.5 | GET   | /stats/user/{id}/tasks/todo | stats       |u/s| 按用户统计待办任务数量 
 
 
 ```php
@@ -901,7 +902,7 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 |start     |long | 时间区间：开始时间Unix时间戳 |
 |finish     |long    | 时间区间：结束时间Unix时间戳 
 
-* app的id可以为"*"，表示不限应用 
+* app的id可以为"*"（或__ALL__），表示不限应用 
 * 实例的状态有4种，进行/挂起/终止/结束
 * 在给出的时间范围（start, finish）内对所有“发起时间”在这个范围内的实例
 * 返回示例：
@@ -925,7 +926,7 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 |----------:|:------|:---------------|  
 |cycle     |string | 统计周期，[hour|day|week|month|year] 
 
-* app的id可以为"*"，表示不限应用 
+* app的id可以为"*"（或__ALL__），表示不限应用 
 * cycle取不同值时默认对应的周期数是：hour/24, day/7, week/52, month/3, year/5  
 
 * RecentCounters定义：  
@@ -942,7 +943,15 @@ d) 按照release区分是已发布的还是未上线（或已下线的）
 [8.4] GET "/stats/app/{id}/tasks/todo" @returns Response<Timestamp, Integer>  
 ```
 
-* app的id可以为"*"，表示不限应用 
+* app的id可以为"*"（或__ALL__），表示不限应用 
+* 参数同8.3, cycle 
+
+```php
+/* 按任务的等待时间统计 */
+[8.5] GET "/stats/user/{id}/tasks/todo" @returns Response<String, Integer>  
+```
+
+* user的id仅支持"*"（或__ALL__，用来避免某些WAF），表示统计所有用户 
 * 参数同8.3, cycle 
 
 ## 9.x Tenant API  
