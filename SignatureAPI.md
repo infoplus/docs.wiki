@@ -67,6 +67,30 @@ type Seal {
   certificate: Certificate 
 }
 
+# 证书
+type Certificate {
+  # 机读标识（序列号）
+  name: ID!
+  # 版本
+  version: String
+  # 颁发者
+  issuer: String
+  # 使用者
+  subject: String
+  # 描述（含使用范围）
+  description: String 
+  # 有效期 - 开始时间
+  validStart: Int
+  # 有效期 - 结束时间
+  validLimit: Int
+  # 签名算法
+  algorithm: String
+  # 证书签名
+  signature: String
+  # 公钥
+  publicKey: String
+}
+
 # 一个人员
 type User {
    # 统一身份认证中的人员OpenID
@@ -85,10 +109,6 @@ type Signature {
   mfa: String 
   # 所盖章信息
   seal: Seal
-  # 印章的签名算法
-  algorithm: String
-  # 印章的签名
-  signature: String
   # 签名时间，Unix时间戳（精确到秒）
   timestamp: Int
   # 签署意见 
