@@ -109,6 +109,10 @@ type Signature {
   mfa: String 
   # 所盖章信息
   seal: Seal
+  # 印章的签名算法
+  algorithm: String
+  # 印章的签名
+  signature: String
   # 签名时间，Unix时间戳（精确到秒）
   timestamp: Int
   # 签署意见 
