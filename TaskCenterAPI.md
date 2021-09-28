@@ -47,6 +47,8 @@ type Query {
   processes(cate:String!, userId:String, keyword:String, first: Int, offset: Int, filter: ProcessFilter):ProcessConnection
   # Query【4】：查询应用自身的流程 
   processesAdmin(cate:String, first: Int, offset: Int, filter: ProcessFilter): ProcessConnection 
+  # Query【5】：查询系统及其统计
+  systems(userId:String)
 }
 ```
 * 当不使用 OAuth2 的用户授权方式时，userId必传 
@@ -193,3 +195,24 @@ type Subscription {
     "name":{string},                // 实名
     "account":{string},             // 租户内的用户id，租户唯一  
 } 
+
+## 附5. 类型定义：System 
+* 表示一个上游系统  
+ 
+```javascript
+// TYPE {system} 
+{
+    "name":{string},              // 系统编码
+    "text":{string},              // 系统显示名
+    "stats": {                    // 统计
+      "todo": {integer},            // 待办任务数
+      "doing": {integer},           // 进行中流水数
+      "done": {integer},            // 已完成流水数
+      "completed": {integer},       // 进行中 + 已完成，同流水合并
+      "userTodo": {integer},        // 待办任务数（当前用户）
+      "userDoing": {integer},       // 进行中流水数（当前用户）
+      "userDone": {integer},        // 已完成流水数（当前用户）
+      "userCompleted": {integer},   // 进行中 + 已完成，同流水合并（当前用户）
+    }
+} 
+
