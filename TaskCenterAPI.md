@@ -48,7 +48,7 @@ type Query {
   # Query【4】：查询应用自身的流程 
   processesAdmin(cate:String, first: Int, offset: Int, filter: ProcessFilter): ProcessConnection 
   # Query【5】：查询系统及其统计，filter支持 "userId-eq"
-  systems(filter:SystemStatFilter)
+  systems(filter:SystemStatFilter): [System]
 }
 ```
 * 当不使用 OAuth2 的用户授权方式时，userId必传 
@@ -195,6 +195,7 @@ type Subscription {
     "name":{string},                // 实名
     "account":{string},             // 租户内的用户id，租户唯一  
 } 
+```
 
 ## 附5. 类型定义：System 
 * 表示一个上游系统  
@@ -211,4 +212,4 @@ type Subscription {
       "completed": {integer},       // 进行中 + 已完成，同流水合并
     }
 } 
-
+```
