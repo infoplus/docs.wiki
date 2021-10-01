@@ -13,15 +13,18 @@ enum TripleType {
 }
 ```
 
-## 用户: triple:user:{openid}  
+## 1. 用户
+* KEY: `triple:user:{openid}`
 * 类型：string 
 
-## 用户ID转换：triple:user.acs 
+## 2. 用户ID转换
+* KEY: `triple:user.acs` 
 * 类型：hash
   * 哈希key：`用户名@租户ID`
   * 哈希value: `openid`
 
-## 实体立方体：enterprise:{tenant}:cube:{type} 
+## 3. 实体立方体
+* KEY：`enterprise:{tenant}:cube:{type}`
 * 类型：hash 
   * 哈希key：该类型id，`openid` `部门编码` `岗位编码`
   * 哈希value： 对应实体 json 
@@ -30,14 +33,16 @@ enum TripleType {
   * HLEN: 获取数量 
   * HGET：单实体查询
 
-## 关系立方体（切面）：enterprise:{tenant}:cube:plane:{type}:{id} 
+## 4. 关系立方体（切面）
+* KEY: `enterprise:{tenant}:cube:plane:{type}:{id}`
 * 类型：hash
   * 哈希key：三元组标识 `$openid|$dept|$post` 
   * 哈希value：关系json（occupy） 
 * 查询举例
   * HVALS enterprise:{t1}:cube:plane:user:{u1}：用户u1的身份列表 
 
-## 关系立方体（切线）：enterprise:{tenant}:cube:line.yz:{dept}:{post}  
+## 5. 关系立方体（切线）
+* KEY: `enterprise:{tenant}:cube:line.yz:{dept}:{post}` 
 * 类型：hash，解释同切面。
 * 含义：
   * 关系立方体中 x轴为`user`，y轴为`dept`，z轴为`post`
