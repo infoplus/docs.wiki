@@ -2,7 +2,7 @@
 * 定义三元组缓存结构
 
 # Redis缓存 
-## 基础结构  
+## 数据类型  
 
 ```graphql
 enum TripleType {
@@ -11,6 +11,23 @@ enum TripleType {
   post
   occupy
 }
+
+type User {
+  # 待完善
+}
+
+type Dept {
+  # 待完善
+}
+
+type Post {
+  # 待完善
+}
+
+type Occupy {
+  # 待完善
+}
+
 ```
 
 ## 1. 用户
