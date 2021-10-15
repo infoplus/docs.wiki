@@ -48,7 +48,7 @@ type Query {
   # Query【4】：查询应用自身的流程 
   processesAdmin(cate:String, first: Int, offset: Int, filter: ProcessFilter): ProcessConnection 
   # Query【5】：查询系统及其统计，filter支持 "userId-eq"
-  systemStat(filter:SystemStatFilter): [SystemStat]
+  systemStat(filter:SystemStatFilter): [System]
 }
 ```
 * 当不使用 OAuth2 的用户授权方式时，userId必传 
@@ -197,15 +197,15 @@ type Subscription {
 } 
 ```
 
-## 附5. 类型定义：SystemStat
+## 附5. 类型定义：System
 * 表示一个上游系统的统计信息   
  
 ```javascript
-// TYPE {systemStat} 
+// TYPE {system} 
 {
-    "name":{string},              // 系统编码
-    "text":{string},              // 系统显示名
-    "stats": {                    // 统计
+    "id":{string},              // 系统编码
+    "name":{string},              // 系统显示名
+    "stats": {                    // 统计，类型名 {SystemStat}
       "todo": {integer},            // 待办任务数。如果 filter.userId 给出，统计的当前用户的
       "doing": {integer},           // 进行中流水数
       "done": {integer},            // 已完成流水数
