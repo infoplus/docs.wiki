@@ -48,7 +48,7 @@ type Query {
   # Query【4】：查询应用自身的流程 
   processesAdmin(cate:String, first: Int, offset: Int, filter: ProcessFilter): ProcessConnection 
   # Query【5】：查询系统及其统计，filter支持 "userId-eq"
-  systems(filter:SystemStatFilter): [System]
+  systemStat(filter:SystemStatFilter): [SystemStat]
 }
 ```
 * 当不使用 OAuth2 的用户授权方式时，userId必传 
@@ -197,11 +197,11 @@ type Subscription {
 } 
 ```
 
-## 附5. 类型定义：System 
-* 表示一个上游系统  
+## 附5. 类型定义：SystemStat
+* 表示一个上游系统的统计信息   
  
 ```javascript
-// TYPE {system} 
+// TYPE {systemStat} 
 {
     "name":{string},              // 系统编码
     "text":{string},              // 系统显示名
