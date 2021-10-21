@@ -94,7 +94,7 @@ type Certificate {
 # 一个人员
 type User {
    # 统一身份认证中的人员OpenID
-   openid: ID
+   openid: ID 
    # 人员账号，企业内唯一
    account: String!
    # 姓名
@@ -217,6 +217,8 @@ type SignatureApp {
 | sealKinds | String | 可选。支持的签章类型列表。空格分隔。默认不限制 |
 | sealIds   | String | 可选。允许使用的签章Id列表。默认不限制  |
 | signers   | String | 可选。允许签名的用户账号列表。默认不限制 | 
+| tenantUserId   | String | 当前登录用户Principal，用于避免iframe内外用户不一致 | 
+| tenant   | String | 租户编码 | 
 
 * 返回值 
   * 通过Hash返回所选的章。具体方式参考 [InfoPlus IFrame 控件](https://github.com/infoplus/docs/wiki/Controls#iframe) 
