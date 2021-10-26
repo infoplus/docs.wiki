@@ -77,6 +77,8 @@ type Certificate {
   issuer: String
   # 使用者
   subject: String
+  # Common Name
+  commonName: String
   # 描述（含使用范围）
   description: String 
   # 有效期 - 开始时间
