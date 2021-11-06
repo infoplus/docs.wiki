@@ -28,7 +28,7 @@
   * 此方案针对非企业用户，比如应聘者、报名用户等  
   * 可配置此类用户的"初始化（默认）岗位"，保障登录后即可使用流程  
 ## 方式6. 快捷用户登录  
-  * 通过租户secret生成的免登录链接访问系统，具体参数参考[文档](https://github.com/infoplus/docs/wiki/Mashup)  
+  * 通过租户secret生成的免登录链接访问系统，详细使用方式参考[参数说明文档](https://github.com/infoplus/docs/wiki/Mashup)  
   * 通过邮件驱动流程办理  
 ## 方式7. 匿名用户登录
   * 通过配置租户的 ANONYMOUS_USER_ID（要求必须为快捷用户） 和指定 `express=true` 参数，属于6的简化版。
