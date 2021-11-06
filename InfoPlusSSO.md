@@ -39,5 +39,7 @@
   * membership可以为membership的id，或者当Provider唯一时，使用Provider的名字  
 
 # Logout
-* Redirect to:  /infoplus/logout?retUrl=encodeURIComponent({Return_URL})  
+* 遵循OIDC协议 [OpenID Connect RP-Initiated Logout 1.0](https://openid.net/specs/openid-connect-rpinitiated-1_0.html)
+  * 如:  /infoplus/logout?post_logout_redirect_uri=encodeURIComponent({Return_URL})  
+  * 兼容性上，`redirect_uri` 参数和 `post_logout_redirect_uri` 参数等同。
 * InfoPlus will try to logout Enterprise SSO first and then redirect back to you app's {Return_URL}
