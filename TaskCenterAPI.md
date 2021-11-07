@@ -148,9 +148,28 @@ type Subscription {
     "ip":{string},              // 发起人IP，仅需Mutation提供，考虑到隐私Query不给出此信息    
     "pendingTasks":{string},    // 当前的待办任务名称列表，逗号分割 
     "priority":{string},        // 优先级：normal、important，可为空默认normal
-    "tasks":[{task}]            // 任务列表 
+    "milestone":{Milestone},    // 本流程经到达的最后一个里程碑
+    "tasks":[{Task}],           // 任务列表 
+    "ancestors": [{Process}],   // 祖先流程，近当前流程为“子流程”时有效
 }
 ```
+
+```graphql
+# 里程碑（流程进度）
+type Milestone {
+    # 里程碑描述
+    name: String
+    # 里程碑百分比，0-100
+    percent: Int
+    # 里程碑状态：[todo|doing|done]
+    status: String 
+    # 里程碑到达时条件的描述
+    nameIn": {string} 
+    # 里程碑所属分支，层次关系即branch间的前缀关系
+    branch: String 
+}
+```
+
 ## 附3. 类型定义：Task 
 * 需要用户办理的任务，每个Process由1或多个Task组成。 
 
