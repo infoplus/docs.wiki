@@ -2,6 +2,7 @@
 * 通过岗位、部门来表示一组用户的范围 
 
 # Syntax
+* UserFilters由多组UserFiler通过逗号分隔构成，组间为"或"的关系 
 
 ```Lex
 UserFilters    <UserFilter> ("," <UserFilter> )*
@@ -47,5 +48,6 @@ Wildcard       "*" | "#"
 | :Teacher | 所有`教师` | 
 | *:Teacher | 同上 | 
 | SW:Teacher,Computer:Teacher | `计算机系`及其所有下属部门的所有`教师` | 
+| SW:Student,History:Teacher | `软件系`的所有`教师`和`历史学院`的所有`学生` | 
 | ::007 | 用户ID为007的用户 | 
 
