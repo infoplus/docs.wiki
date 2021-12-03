@@ -36,7 +36,7 @@ type Query {
   # Query【1】：根据流程Id或“流水号+系统”查询给定流程实例及其任务详情  
   process(id:Long, entry:Long, system:String):Process 
   # Query【2】：查询用户的任务列表，cate可选范围：[todo]，含义：[待办]   
-  tasks(cate:String!, userId:String):[Task!] 
+  tasks(cate:String!, userId:String, filter:TaskFilter):[Task!] 
   # Query【2P】：同上，但支持分页
   tasksPaged(cate:String!, userId:String, first: Int, offset: Int, filter:TaskFilter):TaskConnection 
   ###
