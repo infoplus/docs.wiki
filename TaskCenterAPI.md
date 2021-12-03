@@ -48,7 +48,9 @@ type Query {
   # Query【4】：查询应用自身的流程 
   processesAdmin(cate:String, first: Int, offset: Int, filter: ProcessFilter): ProcessConnection 
   # Query【5】：查询系统及其统计，filter支持 "userId-eq"
-  systemStat(filter:SystemStatFilter): [System]
+  systemStat(filter:SystemStatFilter): [System!]
+  # Query【6】：查询用户可办理流程（应用）列表，含义：[可办]
+  apps(userId:String):[App!] 
 }
 ```
 * 当不使用 OAuth2 的用户授权方式时，userId必传 
@@ -232,3 +234,20 @@ type Milestone {
     }
 } 
 ```
+
+## 附6. 输入Filter定义 
+
+```graphql
+
+input TaskFilter {
+  # 所属应用的标签（分类）
+  appTags: String
+}
+
+input ProcessFilter {
+  # 所属应用的标签（分类）
+  appTags: String
+}
+
+```
+
