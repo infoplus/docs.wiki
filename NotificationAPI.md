@@ -2,22 +2,22 @@
 
 # Interface
 ```php
-# 发送通知
-API-1: [PUT|POST] /notification @return Response<>
+# API-1: 发送通知
+[PUT|POST] /notification @return Response<>
 
-# 查询支持的通知渠道列表
-API-2: GET /channels @return Response<Channel>
+# API-2: 查询支持的通知渠道列表
+GET /channels @return Response<Channel>
 
-# 查询通知发送状态
-API-3: GET /notification/{ids} @return Response<Notification>
+# API-3: 查询通知发送状态
+GET /notification/{ids} @return Response<Notification>
 
-# 查询用户通知列表
-API-4u: GET /me/notifications @return Response<Notification>
-API-4s: GET /user/{id}/notifications @return Response<Notification>
+# API-4: 查询用户通知列表
+GET /me/notifications @return Response<Notification>
+GET /user/{id}/notifications @return Response<Notification>
 
-# 标记为已读，仅支持Web渠道 
-API-5u: POST /me/notification/{ids}?action=read @return Response<Notification>
-API-5s: POST /user/{id}/notification/{ids}?action=read @return Response<Notification>
+# API-5: 标记为已读，仅支持Web渠道 
+POST /me/notification/{ids}?action=read @return Response<Notification>
+POST /user/{id}/notification/{ids}?action=read @return Response<Notification>
 ```
 
 ## 说明 
@@ -66,10 +66,10 @@ Response&lt;T&gt;
 // TYPE：Response，返回值wrapper 
 
 {
-    "errno": {int},            // 成功返回0，失败返回错误号
-    "error": {string},         // 如果有错，返回错误信息，如果成功返回空字符串
-    "entities": [{T}],         // 总是空数组
-    "total": {int}             // entities总数量，总是0 
+  "errno": {int},            // 成功返回0，失败返回错误号
+  "error": {string},         // 如果有错，返回错误信息，如果成功返回空字符串
+  "entities": [{T}],         // 总是空数组
+  "total": {int}             // entities总数量，总是0 
 }
 ```
 
