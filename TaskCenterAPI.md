@@ -239,14 +239,24 @@ type Milestone {
 
 ```graphql
 
+input StringFilter {
+  eq: String
+}
+
+input BooleanFilter {
+  eq: Boolean
+}
+
 input TaskFilter {
   # 所属应用的标签（分类）
-  appTags: String
+  appTags: StringFilter
+  # 是否包含延迟办理的任务，默认为false（不包含）
+  postponed: BooleanFilter 
 }
 
 input ProcessFilter {
   # 所属应用的标签（分类）
-  appTags: String
+  appTags: StringFilter
 }
 
 ```
