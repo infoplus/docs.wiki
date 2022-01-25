@@ -620,7 +620,7 @@ d）3为完整的第一步Task数据结构的JSON
 | Parameter | Type  |  Description   | 
 |----------:|:------|:---------------|
 |action     |string | 可选，具体含义参见上面表格 |
-|userId     |string | [系统token](#oauth2)时可给出作为操作人，并需保障该用户有权限。不给出则使用系统用户。此外，对于dismiss动作，userId为要删除的用户的抄送；userId=* 可删除此流水所有用户的抄送。
+|userId     |string | [系统token](#oauth2)时可给出作为操作人（submit动作不支持），并需保障该用户有权限。不给出则使用系统用户。此外，对于dismiss动作，userId为要删除的用户的抄送；userId=* 可删除此流水所有用户的抄送。
 |rating     |int    | 评价星等，0-5 
 |remark     |string | 评价内容、挂起理由、办理备注
 |stepCode   |string | 仅用于submit动作。指定要办理的任务所在步骤代码(*)
