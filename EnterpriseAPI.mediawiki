@@ -56,6 +56,8 @@ GET /occupies  @returns Response<Occupy>
 { 
     "account": {string},    // not null 
     "name": {string},       // not null 
+    "userName": {string},   // nullable, used for display only, since 2022/01
+    "openid": {string},     // nullable, used for migration only, since 2022/01 
     "email": {string},
     "phone": {string},
     "cardType": {string},   // verbose-field. (cardType:cardCode) identifies an unique person
@@ -70,7 +72,7 @@ GET /occupies  @returns Response<Occupy>
     "organizeId": {string},       // not null 
     "organizeName": {string},     // not null 
     "parentOrganizeId": {string}, // nullable    
-    "independent": {boolean},      // true for top-level depts. sometimes parent=null is only adequate
+    "independent": {boolean},     // true for top-level depts. sometimes parent=null is only adequate
 }
 ```
 
@@ -80,6 +82,7 @@ GET /occupies  @returns Response<Occupy>
 { 
     "postCode": {string},   // not null 
     "postName": {string},   // not null 
+    "parentCode": {string}, // nullable, parent post code, since 2022/01
     "formal": {boolean},    // true for triple of this post to mark a user's "official" dept  
     "bizTypes": [{          // business types(refer to code.name) that related to this posts 
        "bizType": {string}
