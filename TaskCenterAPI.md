@@ -18,13 +18,14 @@
 ```graphql
 type Mutation {
   # Mutation【1】：全量同步一个流程实例，待办中心会最终与传入Process及其Tasks信息保持一致 
-  syncProcess(process:Process!, timestamp:Long):Process
+  # ProcessInput 数据结构和 Process 一致
+  syncProcess(process:ProcessInput!, timestamp:Long):Process
   # Mutation【2】：增量同步一个流程实例及其的Tasks列表，Tasks列表内容按Id视为新增或更新  
-  pushProcess(process:Process!, timestamp:Long):Process
+  pushProcess(process:ProcessInput!, timestamp:Long):Process
   # Mutation【3】：增量删除一个流程实例的Tasks列表，Tasks列表仅需给出Id即可   
-  deleteTasks(process:Process!, timestamp:Long):Process  
+  deleteTasks(process:ProcessInput!, timestamp:Long):Process  
   # Mutation【4】：删除一个流程实例，仅需给出Id（或entry+system）即可   
-  deleteProcess(process:Process!, timestamp:Long):Process 
+  deleteProcess(process:ProcessInput!, timestamp:Long):Process 
 }
 ``` 
 
