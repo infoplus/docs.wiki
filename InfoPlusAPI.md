@@ -146,6 +146,8 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 | 1.5(s)   | DEL    | /me/preference/{k}/{v} | profile_edit |u/s | 删除用户偏好条目
 | 1.6(6.1s)| GET    | /me/positions | triple       |user| 获取用户岗位
 | 1.7(7.1s)| GET    | /me/accesses  | access       |user| 获取用户权限
+| 1.8(s)   | GET    | /preference/{k}/{v}/users            | sys_profile         | sys   | 按照偏(单值)好获取用户列表
+| 1.9(s)   | GET    | /preference/{k}/{vs}/users/count     | sys_profile         | sys   | 对某些偏好(多值)的用户计数
 
 * 注意：形如1.1(s)格式的Id表示此API可同时支持user和sys两种token，但有两点不同：  
   * /me/profile仅支持user类型的token，相应的sys版的接口需要换成 /user/{userId}/profile  
