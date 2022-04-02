@@ -55,7 +55,7 @@ GET /occupies  @returns Response<Occupy>
 
 { 
     "account": {string},          // not null 
-    "accountFriendly": {string},  // nullable, used for display only, since 2022/01
+    "accountFriendly": {string},  // nullable, used as an alternative & for display only. since 2022/01
     "openid": {string},           // nullable, used for migration only, since 2022/01 
     "name": {string},             // not null 
     "email": {string},
