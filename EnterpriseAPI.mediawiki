@@ -54,14 +54,14 @@ GET /occupies  @returns Response<Occupy>
 ```javascript
 
 { 
-    "account": {string},    // not null 
-    "name": {string},       // not null 
-    "userName": {string},   // nullable, used for display only, since 2022/01
-    "openid": {string},     // nullable, used for migration only, since 2022/01 
+    "account": {string},          // not null 
+    "accountFriendly": {string},  // nullable, used for display only, since 2022/01
+    "openid": {string},           // nullable, used for migration only, since 2022/01 
+    "name": {string},             // not null 
     "email": {string},
     "phone": {string},
-    "cardType": {string},   // verbose-field. (cardType:cardCode) identifies an unique person
-    "cardCode": {String},   // verbose-field, as above
+    "cardType": {string},      // verbose-field. (cardType:cardCode) identifies an unique person
+    "cardCode": {String},      // verbose-field, as above
 }
 ```
 
