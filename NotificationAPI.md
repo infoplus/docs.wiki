@@ -46,7 +46,8 @@ POST /user/{id}/notification/{ids}?action=read @return Response<Notification>
          "email":{string},              // 邮箱
          "phone":{string},              // 手机号
          "enterprise: {enterprise}      // 用户所属租户信息
-     }]
+     }],
+     "userFilters":[{string}],          // 收信人UserFilter列表
 ｝
 ```
 
@@ -56,7 +57,7 @@ POST /user/{id}/notification/{ids}?action=read @return Response<Notification>
 2. users是用户账号数组，可以用于一条消息发送给多个用户，目前基本是一个消息发送给一个用户，但不排除将来扩展。 
 3. user的数据格式，和[InfoPlusAPI的Profile结构](InfoPlusAPI#1x-user-api)兼容  
 4. channels是推送方式数组，例如“channels”:["weixin","weibo","qq"] 。    
-
+5. UserFilter格式参考：[UserFilter](https://github.com/infoplus/docs/wiki/UserFilter)
 
 # Data structures
 
