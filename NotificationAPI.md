@@ -45,7 +45,7 @@ POST /user/{id}/notification/{ids}?action=read @return Response<Notification>
          "account":{string},            // 账号 
          "email":{string},              // 邮箱
          "phone":{string},              // 手机号
-         "enterprise: {enterprise}      // 用户所属租户信息
+         "enterprise": {enterprise}      // 用户所属租户信息
      }],
      "userFilters":[{string}],          // 收信人UserFilter列表
 ｝
