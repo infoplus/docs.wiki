@@ -83,9 +83,14 @@ POST /{format}?template={url}&data={json}&fields={json}&page={integer}
 * 仅支持date或datetime类型  
 * format 参数格式参考：[.NET Custom date and time format strings](https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings) 举例：${fieldDate:yyyy-MM-dd HH:mm:ss}，${field1:yyyy} 
 
-### 格式5：--${variable}-- 与 ---${variable}---
+### 格式5：--${variable}-- 
 * 2020/07/02 新增 
-* 分别表示单元格隐藏和行隐藏，即，当variable为false时，存在此标记的单元格(行)将被隐藏 
+* 表示单元格内容隐藏。即，当variable为false时，存在此标记的单元格的内容不显示
+* 注意：和格式3不同，无需也不支持成对使用；支持重复节表内的数组变量 
+
+### 格式6: ---${variable}---
+* 2020/07/02 新增 
+* 分别表示其所在的重复节的一项（一行、一节）隐藏
 * 注意：和格式3不同，无需也不支持成对使用；支持重复节表内的数组变量 
 
 # API 1.2 导出到Excel
