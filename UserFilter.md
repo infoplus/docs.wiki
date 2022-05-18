@@ -10,8 +10,9 @@ UserFilter     <User> | <DeptPost>
 User           "::" <UserID> 
 DeptPost       <Dept> ":" <Post>
 Dept           <DeptID> | <Wildcard> ( <DeptSuffix> )*
-Post           <PostID> | <Wildcard> 
+Post           <PostID> | <Wildcard> ( <PostSuffix> )*
 DeptSuffix     "=" | "*" | "#" 
+PostSuffix     "=" | "*" 
 Wildcard       "*" | "#" 
 ```
 
@@ -22,6 +23,9 @@ Wildcard       "*" | "#"
   * `*`：含所有子部门（递归、默认）
   * `=`：仅当前部门
   * `+`：含所有非独立子部门（递归）
+* PostSuffix/岗位后缀：
+  * `*`：含所有子岗位（递归）
+  * `=`：仅当前岗位（默认）
 
 # 举例：
 * 范例部门树：
