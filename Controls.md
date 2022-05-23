@@ -155,7 +155,7 @@ Signature  | Sig | 数字签章 |
 [OptionList](#optionlist)	|||||||||||*||||||
 [Select](#select) 	    |||||||||||*||||||
 [Suggester](#suggester) |||||||||*|*|*||||||
-[Label](#label) 	    |*|*|*|*|*|*|*|*|*|*|*|*|||||
+[Label](#label) 	    |*|*|*|*|*|*|*|*|*|*|*|*||*|*||
 [Hidden](#hidden) 	    |*|*||*|*|*|*||*|*|*|*|||||
 [Anchor](#anchor) 	    |*|*|||||||||*||||||
 [File](#file)   	    |*|||||||||||*|*||||
