@@ -42,10 +42,13 @@ POST /user/{id}/notification/{ids}?action=read @return Response<Notification>
      "users":[{                     // 收信人列表，对应于其他渠道，比如外部ChannelAPI
          "id":{guid},                   // 无意义的唯一id
          "name":{string},               // 实名
-         "account":{string},            // 账号 
+         "account":{string},            // 账号，根据调用者token.principal确定账号主体[6]
+         "openid":{string},             // 可选，制定使用`OPENID`的账号主体[6]，2022/06/14新增
+         "userName":{string},           // 可选，制定使用`USER_NAME`的账号主体[6]，2022/06/14新增 
+         "userCode":{string},           // 可选，制定使用`USER_CODE`的账号主体[6]，2022/06/14新增
          "email":{string},              // 邮箱
          "phone":{string},              // 手机号
-         "enterprise": {enterprise}      // 用户所属租户信息
+         "enterprise": {enterprise}     // 用户所属租户信息
      }],
      "userFilters":[{string}],          // 收信人UserFilter列表
 ｝
@@ -57,7 +60,8 @@ POST /user/{id}/notification/{ids}?action=read @return Response<Notification>
 2. users是用户账号数组，可以用于一条消息发送给多个用户，目前基本是一个消息发送给一个用户，但不排除将来扩展。 
 3. user的数据格式，和[InfoPlusAPI的Profile结构](InfoPlusAPI#1x-user-api)兼容  
 4. channels是推送方式数组，例如“channels”:["weixin","weibo","qq"] 。    
-5. UserFilter格式参考：[UserFilter](https://github.com/infoplus/docs/wiki/UserFilter)
+5. UserFilter格式参考：[UserFilter](https://github.com/infoplus/docs/wiki/UserFilter). 
+6. 账号主题参考文档：[Principal](https://github.com/ketanyun/docs/wiki/Principal)  
 
 # Data structures
 
