@@ -36,9 +36,10 @@ POST /user/{id}/notification/{ids}?action=read @return Response<Notification>
      "body":{string},               // 正文，富文本格式
      "html":{string},               // 正文，html格式
      "contentAbstract": {string},   // 正文摘要。可选，如给出，优先应用于sms渠道(小于2048个字符)。
+     "tags": {string},              // 标签，可选，用于Web展示时的分类 
      "channels":[{string}],         // 通知推送渠道数组，内置渠道为email和sms，其他渠道需通过ChannelAPI定制
      "emails":[{string}],           // 收信人邮件列表，对应于email渠道
-     "phones":[{string}],           // 收信人手机列表，对应于sms渠道
+     "phones":[{string}],           // 收信人手机列表，对应于sms渠道 
      "users":[{                     // 收信人列表，对应于其他渠道，比如外部ChannelAPI
          "id":{guid},                   // 无意义的唯一id
          "name":{string},               // 实名
