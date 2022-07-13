@@ -167,7 +167,7 @@ type Milestone {
     # 里程碑状态：[todo|doing|done]
     status: String 
     # 里程碑到达时条件的描述
-    nameIn": {string} 
+    nameIn: {string} 
     # 里程碑所属分支，层次关系即branch间的前缀关系
     branch: String 
 }
