@@ -553,7 +553,9 @@ d）3为完整的第一步Task数据结构的JSON
 | Parameter | Type  |  Description   | 
 |----------:|:------|:---------------|
 |version    |string | 可选，用于查询指定版本的schema信息 |
+|includeForms    |boolean | 可选，默认false。是否返回表单信息 |
 |includeVersions    |boolean | 可选，默认false。是否返回该应用的版本列表信息 |
+|includeDefinition    |boolean | 可选，默认false。是否返回原始流程图定义 |
 
 * Version对象：表示一个工作流版本的所有配置，定义如下：
 ```javascript
