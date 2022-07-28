@@ -49,6 +49,8 @@ type Mutation {
 type SignatureConfiguration {
   # 签章选择器URI地址 
   sealSelector: String 
+  # 签章生成器URI地址 
+  sealGenerator: String 
   # 是否支持文本签名 
   sealText: Boolean 
 }
