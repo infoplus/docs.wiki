@@ -18,6 +18,7 @@
 | Var         | Explain     | 
 |:------------|:------------|
 | _VAR_ACTION_ACCOUNT  | 当前办理用户的账号 |
+| _VAR_ACTION_ACCOUNT_FRIENDLY  | 当前办理用户友好的帐号（对于openid主体），202207新增 |
 | _VAR_ACTION_REALNAME | 当前办理用户名字   |
 | _VAR_ACTION_ORGANIZE | 当前办理用户的部门，如有多个不保障顺序   |
 | _VAR_ACTION_ORGANIZES | 当前办理用户的部门列表，可作Datasource |
@@ -27,8 +28,10 @@
 | _VAR_EXECUTE_ORGANIZES | 当前办理用户在该步骤有权限的岗位对应的部门列表，可作Datasource |
 | _VAR_EXECUTE_INDEP_ORGANIZES | 同上，但是是其独立部门列表 |
 | _VAR_EXECUTE_POSITIONS | 当前用户在该步骤有权限的身份，符合[UserFilter](UserFilter)格式 | 
+| _VAR_EXECUTE_USERCODES | 当前用户在该步骤有权限的身份编号列表，202207新增 |
 | _VAR_POSITIONS | 当前用户的身份，符合[UserFilter](UserFilter)格式 |
 | _VAR_OWNER_ACCOUNT | 实例所有者的账号 |
+| _VAR_ACTION_ACCOUNT_FRIENDLY  | 实例所有者友好的帐号（对于openid主体），202207新增 |
 | _VAR_OWNER_REALNAME | 实例所有者的姓名 |
 | _VAR_OWNER_ORGANIZES | 实例所有者部门列表 |
 | _VAR_OWNER_USERCODES | 实例所有者学工号列表 |
