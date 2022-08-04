@@ -17,7 +17,8 @@
     11. [Thing API](#11x-thing-api)   
 3. [InfoPlus Push API](#infoplus-push-api-long-polling)   
 4. [InfoPlus Messenger API](#infoplus-messenger-api)   
-5. [Platform APIs](#platform-apis)  
+5. [InfoPlus Data API](#infoplus-data-api)   
+6. [Platform APIs](#platform-apis)  
     1. [Enterprise API](#enterprise-api)   
     2. [Notification API](#notification-api)   
     3. [File API](#file-api)   
@@ -1133,6 +1134,9 @@ GET "https://{平台域名}/infoplus/message/sub"
 * Messenger API为引擎和Messneger之间传输的标准接口 
 * 其细节一般由SDK封装一般来说开发者无需关注，请参考[InfoPlus SDK](InfoPlusSDK)访问开源项目和架构文档  
 * 如果您使用Python、Perl、NodeJS等我们尚未支持的SDK，请阅读Write your own [SDK](InfoPlusSDK)  
+
+# InfoPlus Data API
+* 表单数据的查询接口，GraphQL格式，具体参考[InfoPlusDataAPI](InfoPlusDataAPI)
 
 # Platform APIs
 
