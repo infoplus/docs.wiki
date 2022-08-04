@@ -91,7 +91,7 @@ double     | dbl | 浮点型 |
 boolean    | bln | 布尔型 |
 date       | dte | 日期，Unix时间戳,记录了1970年1月1日（00:00:00 GMT）以来的秒数 |
 datetime   | dtm | 时间，Unix时间戳,记录了1970年1月1日（00:00:00 GMT）以来的秒数 |
-time       | tm | 时间，记录了从00:00:00到该时刻以来的秒数 ｜
+time       | tm | 时间，记录了从00:00:00到该时刻以来的秒数 |
 User       | Usr | 用户账号 |
 Organize   | Org | 组织机构 |
 Code       | Co | 代码表 |
