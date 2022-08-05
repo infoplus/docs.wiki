@@ -67,7 +67,7 @@ type Thing {
 
 ```graphql
 # URL链接地址，实际类型为 String 
-scaler anyURI 
+scalar anyURI 
 
 # 富文本，实际类型为 String 
 scalar XHTML 
