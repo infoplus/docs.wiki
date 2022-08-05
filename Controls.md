@@ -92,13 +92,15 @@ boolean    | bln | 布尔型 |
 date       | dte | 日期，Unix时间戳,记录了1970年1月1日（00:00:00 GMT）以来的秒数 |
 datetime   | dtm | 时间，Unix时间戳,记录了1970年1月1日（00:00:00 GMT）以来的秒数 |
 time       | tm | 时间，记录了从00:00:00到该时刻以来的秒数 |
-User       | Usr | 用户账号 |
-Organize   | Org | 组织机构 |
-Code       | Co | 代码表 |
+User       | Usr | 用户账号，KV格式 |
+Organize   | Org | 组织机构，KV格式 |
+Code       | Co | 代码表，KV格式 |
 File       | Fi | 文件(JSON格式) |
-Thing      | Th | 物品(JSON格式) |
+Thing      | Th | 物品，KV格式 |
 Location   | Loc | 位置类型,采用WGS84坐标系  |
 Signature  | Sig | 数字签章 | 
+
+* 注：KV格式是指，该字段存储key（比如用户帐号），字段_Name存储显示内容（比如用户姓名），字段_Attrs存储其他属性。
 
 ## 控件类型
 目前支持的控件类型: 
