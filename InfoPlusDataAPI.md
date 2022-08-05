@@ -1,2 +1,134 @@
 # 流程数据API 
-* 
+
+## 概述
+* 此组API提供对流程数据的强类型查询 
+* 使用[GraphQL](https://spec.graphql.org/)协议 
+* 支持多租户参数（参数 tenant 和 X-Tenant-ID），参考[Multitenancy](https://github.com/ketanyun/docs/wiki/Multitenancy) 
+* 类型按流程区分，而非按刘版本。多版本流程以上线版主表单结构为准；否则，以该流程产生的最大流水号的正式流水的主表单结构为准。
+
+
+## 表单数据类型
+* 完整解释参考[表单控件](Controls)
+
+ 数据类型   | 缩写 | 说明 |
+--------- | --- | ---  |
+string     | str | 字符 |
+anyURI     | URI | URI链接地址 |
+XHTML      | XH | 富文本 |
+integer    | int | 整型 |
+double     | dbl | 浮点型 |
+boolean    | bln | 布尔型 |
+date       | dte | 日期，Unix时间戳,记录了1970年1月1日（00:00:00 GMT）以来的秒数 |
+datetime   | dtm | 时间，Unix时间戳,记录了1970年1月1日（00:00:00 GMT）以来的秒数 |
+time       | tm | 时间，记录了从00:00:00到该时刻以来的秒数 |
+User       | Usr | 用户账号，KV格式 |
+Organize   | Org | 组织机构，KV格式 |
+Code       | Co | 代码表，KV格式 |
+File       | Fi | 文件(JSON格式) |
+Thing      | Th | 物品，KV格式 |
+Location   | Loc | 位置类型,采用WGS84坐标系  |
+Signature  | Sig | 数字签章 | 
+
+* 注：KV格式是指，该字段存储key（比如用户帐号），字段_Name存储显示内容（比如用户姓名），字段_Attrs存储其他属性。 
+
+## 通用类型定义
+
+### 表单字段类型对应的Key/Value类型定义
+
+```graphql
+# 用户 
+type User {
+  code: String
+  text: String 
+}
+
+# 组织机构
+type Organize {
+  code: String
+  text: String 
+}
+
+# 代码表项
+type Code {
+  code: String
+  text: String 
+}
+
+# 物品
+type Thing {
+  code: String
+  text: String 
+}
+
+```
+### 其他类型定义为标量（scalar）
+
+```graphql
+# URL链接地址，实际类型为 String 
+scaler anyURI 
+
+# 富文本，实际类型为 String 
+scalar XHTML 
+
+# 日期，实际类型为 Int，Unix时间戳 
+scalar date  
+
+# 时间日期，实际类型为 Int，Unix时间戳 
+scalar datetime
+
+# 时间，实际类型为 Int，记录了从00:00:00到该时刻以来的秒数
+scalar time   
+# 数字签章，实际类型为 String（JSON格式）
+scalar File  
+
+# 位置类型，实际类型为 String，采用WGS84坐标系，逗号分隔
+scalar Location 
+
+# 数字签章，实际类型为 String（JSON格式）
+scalar Signature 
+```
+
+### 其他通用类型定义 
+
+```graphql
+
+# 下拉框数据项，符合[Provider代码表注解](https://github.com/infoplus/canvas-docs/wiki/Provider)
+type DataSourceItem {
+  # @code
+  code: String
+  # @text
+  text: String 
+}
+
+# 下拉框数据项查询方法
+type Query {
+
+}
+
+```
+
+## 动态类型定义  
+* 每个类型按表单内容生成数据结构 
+
+### 字段名规约
+* 改名规则：定义表单字段名到GraphQL类型字段名的映射
+  * 如字段以field开头，则自动去掉field
+  * ？
+  * 否则，表单字段名和类型字段名一致
+* 丢弃规则：
+  * 如类型字段名不符合GraphQL字段要求（含有特殊字符等），丢改该字段
+  * 如字段改名后如果和其他未改名的字段冲突，则丢弃改名字段
+
+* 通用属性定义（例）
+
+```graphql
+
+type Foo {
+
+  _entry: Int  // 流水号 
+
+}
+
+```
+
+
