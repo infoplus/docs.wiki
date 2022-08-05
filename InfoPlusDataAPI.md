@@ -4,7 +4,9 @@
 * 此组API提供对流程数据的强类型查询 
 * 使用[GraphQL](https://spec.graphql.org/)协议 
 * 支持多租户参数（参数 tenant 和 X-Tenant-ID），参考[Multitenancy](https://github.com/ketanyun/docs/wiki/Multitenancy) 
-* 类型按流程区分，而非按刘版本。多版本流程以上线版主表单结构为准；否则，以该流程产生的最大流水号的正式流水的主表单结构为准。
+* 类型按流程区分，而非按流程版本
+  * 多版本流程以上线版主表单结构为准
+  * 否则，以该流程产生的最大流水号的正式流水的主表单结构为准。
 
 
 ## 表单数据类型
