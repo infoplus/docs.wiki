@@ -104,8 +104,10 @@ type DataSourceItem {
 
 # 下拉框数据项查询方法
 type Query {
-
+   # 
+   dataSourceItems(filter: DataSourceItemFilter): DataSourceItemConnection 
 }
+
 
 ```
 
@@ -127,8 +129,9 @@ type Query {
 
 type Foo {
 
-  _entry: Int  // 流水号 
+  _entry: Int          // 流水号 
 
+  _parent: {父对象类型}  // 父对象类型引用，仅适用于子类型 
 }
 
 ```
