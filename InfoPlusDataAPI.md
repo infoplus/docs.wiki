@@ -104,13 +104,18 @@ type DataSourceItem {
 
 # 下拉框数据项查询方法
 type Query {
-  # 
-  dataSourceItems(filter: DataSourceItemFilter): DataSourceItemConnection 
+  # 默认查询
+  dataSourceItems(
+    # 搜索关键字
+    keywords: String, 
+    # 按流程名、字段名过滤 
+    filter: DataSourceItemFilter,
+  ): DataSourceItemConnection 
 }
 
 input DataSourceItemFilter {
   # 流程代码
-  appCode: StringFilter
+  app: StringFilter
   # 字段名称
   field: StringFilter 
 }
@@ -125,10 +130,11 @@ input StringFilter {
 ## 动态类型定义  
 * 每个类型按表单内容生成数据结构 
 
-### 类型名规约（待完善） 
+### 类型名规约 
 * 根类型使用`流程代码`
-* 重复节 
-* 如字段以 `"group"` 开头，则自动去掉 `"group"`
+* 如重复节/表以 `"group"` 开头，则自动去掉 `"group"`
+* 重复节/表需以自身名称下划线拼接其父类型名构成完整类型名称，如 `流程名_第一层重复节_第二层重复节` 
+* 丢弃规则，
 
 ### 字段名规约
 * 改名规则：定义表单字段名到GraphQL类型字段名的映射
