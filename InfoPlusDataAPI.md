@@ -104,8 +104,19 @@ type DataSourceItem {
 
 # 下拉框数据项查询方法
 type Query {
-   # 
-   dataSourceItems(filter: DataSourceItemFilter): DataSourceItemConnection 
+  # 
+  dataSourceItems(filter: DataSourceItemFilter): DataSourceItemConnection 
+}
+
+input DataSourceItemFilter {
+  # 流程代码
+  appCode: StringFilter
+  # 字段名称
+  field: StringFilter 
+}
+
+input StringFilter {
+  eq: String
 }
 
 
