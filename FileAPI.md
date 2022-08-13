@@ -1,6 +1,7 @@
 # 接口概述
 
 * FileAPI旨在存储、管理文件。上传到FileAPI的文件会产生持久化的链接（或也可以认为是文件的唯一id）
+* GraphQL版文档请访问：[FileAPIv2](FileAPIv2) 
 
 ## 文件上传 
 ```php
