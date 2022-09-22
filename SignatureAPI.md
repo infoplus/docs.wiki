@@ -28,7 +28,7 @@ type Query {
   # 服务发现，查询跳转地址 
   discovery() : SignatureConfiguration
   # 查询签章列表 
-  userSeals(user:String, tenant:String): [Seal!]
+  userSeals(user:String): [Seal!]
 }
 type Mutation {
   # 对PDF文件签名
