@@ -445,6 +445,19 @@ Task API 提供工作流、任务相关的查询接口
 | docTemplate  | string | 可选。流程中配置的Word模版的名称或者Id，使用名称时必须唯一。如不给出，使用该流程配置的导出模版。
 
 
+```php
+[2.11] POST "/process/{id}/data" @returns Response<Map<String, Object>>
+```
+* 修改表单数据。
+* 除非指定 `skipStatusCheck=true`，否则仅允许修改未结束流程的数据。
+* 参数：
+
+| Parameter | Type  |  Description   | 
+|----------:|:------|:---------------|
+| data  | string | JSON格式的表单数据，Map<字段, 数据>，可仅给出要修改的字段 | 
+| remark  | string | 可选。备注信息，会记录在操作日志（Activity)中，可通过API 4.13 查询 | 
+| skipStatusCheck | boolean | 可选，默认false。设置为true可强制修改已结束流程的数据。2022/10新增。 |
+
 ## 3.x Task Execution API  
 
 | Id         | Method | EndPoint   |  Scope   | Token  | Description    |
