@@ -328,7 +328,7 @@ Task API 提供工作流、任务相关的查询接口
     "remark":{string},            // 办理用户填写的备注信息
     "review":{string},            // 办理用户填写的批注信息
     "screen":{string},            // 办理用户使用的终端：desktop/mobile/ios/android/wechat 之一 
-    "status":{int},               // 状态：1.待做，2.已做，3.子流程 
+    "status":{int},               // 状态：待做(1)，已做(2)，子流程(4) 
     "thing": {                    // 任务物品
         "id":{uuid},              // 物品Id
         "code":{string},          // 物品条形码
