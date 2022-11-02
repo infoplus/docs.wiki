@@ -99,6 +99,7 @@ File       | Fi | 文件(JSON格式) |
 Thing      | Th | 物品，KV格式 |
 Location   | Loc | 位置类型,采用WGS84坐标系  |
 Signature  | Sig | 数字签章 | 
+List  | Ls | 回车分隔的字符串，每行存储一个控件值，2019新增 | 
 
 * 注：KV格式是指，该字段存储key（比如用户帐号），字段_Name存储显示内容（比如用户姓名），字段_Attrs存储其他属性。
 
@@ -135,6 +136,7 @@ Signature  | Sig | 数字签章 |
 | [Map](#map) 			| 地图   | 用于显示位置或者让用户选取位置 |   
 | [Seal](#seal) 		| 印章   | 数字印章的选取和显示 |   
 | [Signature](#signature) 	| 签名   | 对指定表单数据进行签名和验证 |  
+| [UserSelector](#userselector) 	| 用户选择器   | 待完善 |  
 
 另有2个重复控件: RepeatSection（重复节） RepeatTable（重复表），这两个控件可以是其它控件的容器，重复节和重复表的内容都由多行组成，可以进行行的增、删、上下移功能
 
@@ -143,36 +145,37 @@ Signature  | Sig | 数字签章 |
 
 * table 
 
-|控件类型\数据类型	|str|URI|XH|int|dbl|bln|dte|dtm|Usr|Org|Co|Fi|Doc|Th|Loc|Sig|
-|----|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-[Edit](#edit)  	    |*|||*|*|||||||||||||
-[TextArea](#textarea)   |*||||||||||||||||
-[RichText](#richtext)   |||*||||||||||||||
-[Remark](#remark)	    |*||||||||||||||||
-[Date](#date)		    |||||||*||||||||||
-[Check](#check) 	    ||||||*|||||||||||
-[Switch](#switch) 	    ||||||*|||||||||||
-[CheckList](#checklist) |*||||||||||[1]||||||
-[Option](#option)       |*|||||*|||||||||||
-[OptionList](#optionlist)	|||||||||||*||||||
-[Select](#select) 	    |||||||||||*||||||
-[Suggester](#suggester) |||||||||*|*|*||||||
-[Label](#label) 	    |*|*|*|*|*|*|*|*|*|*|*|*||*|*||
-[Hidden](#hidden) 	    |*|*||*|*|*|*||*|*|*|*|||||
-[Anchor](#anchor) 	    |*|*|||||||||*||||||
-[File](#file)   	    |*|||||||||||*|*||||
-[Doc](#doc) 	  	    |||||||||||||*||||
-[Image](#image) 	    |*|*||||||||||*|||||
-[Picture](#picture)     |*|||||||||||*|||||
-[Help](#help)  		    |*||||||||||||||||
-[Button](#button)	    |*||||||||||||||||
-[LinkButton](#linkbutton)	|*||||||||||||||||
-[CheckButton](#checkbutton)	||||||*|||||*||||||
-[IFrame](#iframe)	    ||*|||||||||||||||
-[Thing](#thing)		    ||||||||||||||*|||
-[Map](#map)			    |||||||||||||||*||
-[Seal](#seal)		    ||||||||||||||||*|
-[Signature](#signature)	    ||||||||||||||||*|
+|控件类型\数据类型	|str|URI|XH|int|dbl|bln|dte|dtm|Usr|Org|Co|Fi|Doc|Th|Loc|Sig|Ls|
+|----|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+[Edit](#edit)  	    |*|||*|*||||||||||||||
+[TextArea](#textarea)   |*|||||||||||||||||
+[RichText](#richtext)   |||*|||||||||||||||
+[Remark](#remark)	    |*|||||||||||||||||
+[Date](#date)		    |||||||*|||||||||||
+[Check](#check) 	    ||||||*||||||||||||
+[Switch](#switch) 	    ||||||*||||||||||||
+[CheckList](#checklist) |*||||||||||[1]||||||*|
+[Option](#option)       |*|||||*||||||||||||
+[OptionList](#optionlist)	|||||||||||*||||||*|
+[Select](#select) 	    |||||||||||*|||||||
+[Suggester](#suggester) |||||||||*|*|*|||||||
+[Label](#label) 	    |*|*|*|*|*|*|*|*|*|*|*|*||*|*||*|
+[Hidden](#hidden) 	    |*|*||*|*|*|*||*|*|*|*|||||*|
+[Anchor](#anchor) 	    |*|*|||||||||*|||||||
+[File](#file)   	    |*|||||||||||*|*||||*|
+[Doc](#doc) 	  	    |||||||||||||*|||||
+[Image](#image) 	    |*|*||||||||||*||||||
+[Picture](#picture)     |*|||||||||||*||||||
+[Help](#help)  		    |*|||||||||||||||||
+[Button](#button)	    |*|||||||||||||||||
+[LinkButton](#linkbutton)	|*|||||||||||||||||
+[CheckButton](#checkbutton)	||||||*|||||*|||||||
+[IFrame](#iframe)	    ||*||||||||||||||||
+[Thing](#thing)		    ||||||||||||||*||||
+[Map](#map)			    |||||||||||||||*|||
+[Seal](#seal)		    ||||||||||||||||*||
+[Signature](#signature)	    ||||||||||||||||*||
+[UserSelector](#userselector)	    |||||||||||||||||*|
 
 * [1] CheckList 不支持Code类型作为数据类型，但支持选择Code作为数据源。
 
