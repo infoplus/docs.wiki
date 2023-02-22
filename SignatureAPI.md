@@ -30,7 +30,8 @@ type Query {
   # 查询签章列表 
   userSeals(user:String): [Seal!]
 }
-type Mutation {
+type Mutation { 
+
   # 对PDF文件签名
   signFile(# 待签署文件地址
            file:URL!, 
@@ -41,9 +42,26 @@ type Mutation {
            # 盖章意见 和 盖章意见位置 
            comment:String, commentLoc: SignatureLocation
            # 是否归档、归档/签署时的流程 
-           archive: Boolean, task: SignatureTask) : SignatureFile
+           archive: Boolean, task: SignatureTask) : SignatureFile 
+
   # 对文本进行签名
-  signText(text:String!, signer:String!, mfa:String!, seal:String!, sealAttr:String) : Signature
+  signText(text:String!, signer:String!, mfa:String!, seal:String!, sealAttr:String) : Signature 
+
+  # 新建印章
+  createSeal( 
+    # 签章创建者用户ID
+    user: String!,
+    # 签章显示名
+    text:String!,
+    # 签章图片数据，格式："data:image/png;base64,iVBORw0KGgoA..." 
+    imageData:String, 
+    # 印章类型，可选值为："personal", "corporate"。目前仅支持个人章
+    kind: String
+  ) : Seal!
+
+  # 删除印章
+  deleteSeal(id: ID!) : Seal
+
 }
  
 type SignatureConfiguration {
@@ -51,8 +69,10 @@ type SignatureConfiguration {
   sealSelector: String 
   # 签章生成器URI地址 
   sealGenerator: String 
-  # 是否支持文本签名 
+  # 是否支持文本签名，默认 false  
   sealText: Boolean 
+  # 是否支持签章增删，默认 false  
+  sealEdit: Boolean
 }
 
 # 一个电子印章 
