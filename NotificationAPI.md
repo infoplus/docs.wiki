@@ -44,9 +44,9 @@ POST /user/{id}/notification/{ids}?action=read @return Response<Notification>
          "id":{guid},                   // 无意义的唯一id
          "name":{string},               // 实名
          "account":{string},            // 账号，根据调用者token.principal确定账号主体[5]
-         "openid":{string},             // 可选，制定使用`OPENID`的账号主体[5]，2022/06/14新增
-         "userName":{string},           // 可选，制定使用`USER_NAME`的账号主体[5]，2022/06/14新增 
-         "userCode":{string},           // 可选，制定使用`USER_CODE`的账号主体[5]，2022/06/14新增
+         "openid":{string},             // 可选，指定使用`OPENID`的账号主体[5]，2022/06/14新增
+         "userName":{string},           // 可选，指定使用`USER_NAME`的账号主体[5]，2022/06/14新增 
+         "userCode":{string},           // 可选，指定使用`USER_CODE`的账号主体[5]，2022/06/14新增
          "email":{string},              // 邮箱
          "phone":{string},              // 手机号
          "enterprise": {enterprise}     // 用户所属租户信息
