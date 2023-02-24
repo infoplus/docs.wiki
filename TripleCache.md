@@ -35,7 +35,7 @@ type Occupy {
 * 类型：string 
 
 ## 2. 用户ID转换
-* KEY: `triple:user.acs` 
+* KEY: `triple:user.idmap:{principal}` 
 * 类型：hash
   * 哈希key：`用户名@租户ID`
   * 哈希value: `openid`
