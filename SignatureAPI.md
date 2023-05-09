@@ -27,7 +27,7 @@
 type Query {
   # 服务发现，查询跳转地址 
   discovery() : SignatureConfiguration
-  # 查询签章列表 
+  # 查询用户可使用的印章列表，必须使用用户token或者account参数
   userSeals(): [Seal!]
 }
 type Mutation { 
