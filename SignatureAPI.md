@@ -47,10 +47,8 @@ type Mutation {
   # 对文本进行签名
   signText(text:String!, signer:String!, mfa:String!, seal:String!, sealAttr:String) : Signature 
 
-  # 新建印章
+  # 新建印章，必须使用用户token或者openid参数
   createSeal( 
-    # 签章创建者用户ID
-    user: String!,
     # 签章显示名
     text:String!,
     # 签章图片数据，格式："data:image/png;base64,iVBORw0KGgoA..." 
@@ -59,7 +57,7 @@ type Mutation {
     kind: String
   ) : Seal!
 
-  # 删除印章
+  # 删除印章，必须使用用户token或者openid参数
   deleteSeal(id: ID!) : Seal
 
 }
