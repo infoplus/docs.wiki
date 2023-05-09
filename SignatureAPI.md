@@ -28,7 +28,7 @@ type Query {
   # 服务发现，查询跳转地址 
   discovery() : SignatureConfiguration
   # 查询签章列表 
-  userSeals(user:String): [Seal!]
+  userSeals(): [Seal!]
 }
 type Mutation { 
 
@@ -47,7 +47,7 @@ type Mutation {
   # 对文本进行签名
   signText(text:String!, signer:String!, mfa:String!, seal:String!, sealAttr:String) : Signature 
 
-  # 新建印章，必须使用用户token或者openid参数
+  # 新建印章，必须使用用户token或者account参数
   createSeal( 
     # 签章显示名
     text:String!,
@@ -57,7 +57,7 @@ type Mutation {
     kind: String
   ) : Seal!
 
-  # 删除印章，必须使用用户token或者openid参数
+  # 删除印章，必须使用用户token或者account参数
   deleteSeal(id: ID!) : Seal
 
 }
