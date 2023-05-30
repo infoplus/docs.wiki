@@ -7,7 +7,7 @@
 ```Lex
 UserFilters    <UserFilter> ("," <UserFilter> )*
 UserFilter     <User> | <DeptPost> 
-User           "::" <UserID> 
+User           "::" (<UserID> | <Wildcard>)
 DeptPost       <Dept> ":" <Post>
 Dept           <DeptID> | <Wildcard> ( <DeptSuffix> )*
 Post           <PostID> | <Wildcard> ( <PostSuffix> )*
@@ -17,8 +17,8 @@ Wildcard       "*" | "#"
 ```
 
 * Wildcard/通配符：
+  * `*`：`所有部门` 或 `所有岗位` 或 `所有用户`
   * `#`：正式岗
-  * `*`：所有部门或所有岗位
 * DeptSuffix/部门后缀：
   * `*`：含所有子部门（递归、默认）
   * `=`：仅当前部门
