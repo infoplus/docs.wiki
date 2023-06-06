@@ -37,8 +37,12 @@ type Occupy {
 ## 2. 用户ID转换
 * KEY: `triple:user.idmap:{principal}` 
 * 类型：hash
-  * 哈希key：`用户名@租户ID`
+  * 哈希key：`UserPrincipalName@租户ID`
   * 哈希value: `openid`
+* KEY: `triple:user.idmap.reverse:{principal}` 
+* 类型：hash
+  * 哈希key：`openid`
+  * 哈希value: 1对1的账号主体为`UserPrincipalName@租户ID`，多值为 `JSON List`
 
 ## 3. 实体立方体
 * KEY：`enterprise:{tenant}:cube:{type}`
