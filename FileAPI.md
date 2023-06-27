@@ -16,7 +16,7 @@ curl -XPUT -F file=@local-file.txt "http://example.com/file?access_token={token}
 |----------:|:------|:---------------|
 | secure  | boolean | 指定下载文件时是否需要token控制，参考 [安全文件](#安全文件）  | 
 | download | boolean | 浏览器访问时是否强制下载（通过 Content-Disposition:attachment 头）  |
-| meta | JSON | 额外meta信息  |
+| meta | JSON | 额外meta信息，比如指定token等信息  |
 
 
 ## 文件下载 
