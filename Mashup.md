@@ -45,6 +45,7 @@
 |----------:|:------|:-------|:---------------|
 | clear	  | boolean |  false | 仅显示表单，隐藏掉其他部分   
 | entrust | boolean | false | 提示切换委托/模拟调试的用户
+| entrance | string | - | 工作流入口自动节点的code（入口为人工节点请不要给此参数），仅多入口流程需要
 | theme	  | string  | - | 使用哪个主题，默认使用租户配置的   
 | lang	  | string  | - | 显示语言，参考[Internationalization](Internationalization)   
 | locale  | string  | - | 同上，但会持久化，影响当前浏览器所有表单    
