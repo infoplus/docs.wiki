@@ -18,7 +18,7 @@
     "version": {string},        // 主题版本
     "description": {string},    // 主题描述
     "authors": [ {string} ],    // 作者列表    
-    "designFor": {string},      // 表单引擎，可选 InfoPathDesigner 或 InfoPlusDesigner
+    "kind": {string},           // 用于哪种表单引擎，`InfoPathDesigner`（默认） 或 `InfoPlusDesigner`
     "screens": [{
         // 屏的名字，可枚举，必填
         // 目前支持下面5种：desktop/mobile/android/ios/wechat
