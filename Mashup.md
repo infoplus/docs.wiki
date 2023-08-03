@@ -1,30 +1,25 @@
 # InfoPlus Form URIs
 
-## 
+## 概览
 
-| ID| 级别 | 渲染URL | 新版路由 |
-|-----|------|--------|----------|
-| a1 | 流程级 | `/form/{code}/start` | `#/{code}/start` |
-| e1 | 实例级 | `/form/e{entry-id}/render  ` | `#/e{entry-id}/render` |
+| ID| 级别 | 描述 | 渲染URL | 新版路由 |
+|----|------|----|-------|----------|
+| `a1` | 流程级 | `指南页` | /form/{code}/start | #/{code}/start |
+| `e1` | 实例级 | `查看页` | /form/e{entry-id}/render | #/e{entry-id}/render |
+| `e2` | 实例级 | `管理页` | /form/e{entry-id}/admim | #/e{entry-id}/admin |
+| `e3` | 实例级 | `打印页` | /form/e{entry-id}/print[/{digest}] | #/e{entry-id}/print[/{digest}] |
+| `e4` | 实例级 | `导出页` | /form/e{entry-id}/export/{format}   | #/e{entry-id}/export/{format}   |
+| `e5-1` | 实例级 | `匿名验真页` | /form/e{entry-id}/view/{digest}  | #/e{entry-id}/view/{digest}  |
+| `e5-2` | 实例级 | `匿名验真页` | /form/{entry-uuid}/view/{digest} | #/{entry-uuid}/view/{digest} |
+| `e6` | 实例级 | `转跳页` | /form/{entry-uuid}/render   | #/{entry-uuid}/render  |
+| `s1` | 步骤级 | `待办页（待办）` | /form/{step-id}/render   | #/{step-id}/render  |
+| `s2` | 步骤级 | `回顾页（已办）` | /form/{step-id}/render   | #/{step-id}/render  |
+| `s3` | 步骤级 | `打印页` | /form/{step-id}/print[/{digest}]   | #/{step-id}/print[/{digest}]  |
+| `s4` | 步骤级 | `导出页` | /form/{step-id}/export/{format}     | #/{step-id}/export/{format}  |
+| `s5-1` | 步骤级 | `匿名验真页` | /form/{step-id}/view/{digest}   | #/{step-id}/view/{digest}   |
+| `s5-2` | 步骤级 | `匿名验真页` | /form/{step-uuid}/view/{digest} | #/{step-uuid}/view/{digest}  |
+| `s6` | 步骤级 | `抄送查看页` | /form/{step-id}/render?cc=true    | #/{step-id}/render?cc=true   |
 
-## 流程级  
-* 【a1】指南页：/form/{code}/start   
-
-## 实例级 
-* 【e1】查看页：/form/e{entry-id}/render  
-* 【e2】管理页：/form/e{entry-id}/admin    
-* 【e3】打印页：/form/e{entry-id}/print[/{digest}]   
-* 【e4】导出页：/form/e{entry-id}/export/{format}  
-* 【e5】匿名验真页：/form/e{entry-id}/view/{digest} 或 /form/{entry-uuid}/view/{digest}
-* 【e6】转跳页：/form/{entry-uuid}/render  
-
-## 步骤级  
-* 【s1】待办页（待办）：/form/{step-id}/render  
-* 【s2】回顾页（已办）：/form/{step-id}/render  
-* 【s3】打印页：/form/{step-id}/print[/{digest}]  
-* 【s4】导出页：/form/{step-id}/export/{format}  
-* 【s5】匿名验真页：/form/{step-id}/view/{digest} 或 /form/{step-uuid}/view/{digest} 
-* 【s6】抄送查看页：/form/{step-id}/render?cc=true  
 
 # InfoPlus Form Path Parameters
 
