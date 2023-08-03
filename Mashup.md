@@ -1,5 +1,12 @@
 # InfoPlus Form URIs
 
+## 
+
+| ID| 级别 | 渲染URL | 新版路由 |
+|-----|------|--------|----------|
+| a1 | 流程级 | `/form/{code}/start` | `#/{code}/start` |
+| e1 | 实例级 | `/form/e{entry-id}/render  ` | `#/e{entry-id}/render` |
+
 ## 流程级  
 * 【a1】指南页：/form/{code}/start   
 
