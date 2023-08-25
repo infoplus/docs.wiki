@@ -1,5 +1,6 @@
 # UserFilter
 * 通过岗位、部门来表示一组用户的范围 
+* 支持包含和排除（`减号`开头），排除优先 
 
 # Syntax
 * UserFilters由多组UserFiler通过逗号分隔构成，组间为"或"的关系 
