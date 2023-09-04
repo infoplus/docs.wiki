@@ -29,6 +29,8 @@ type Query {
   discovery() : SignatureConfiguration
   # 查询用户可使用的印章列表，必须使用用户token或者account参数
   userSeals(): [Seal!]
+  # 查询用户可管理的签章列表 
+  adminSeals(filter: SealFilter): [Seal!]
 }
 type Mutation { 
 
@@ -60,6 +62,11 @@ type Mutation {
   # 删除印章，必须使用用户token或者account参数
   deleteSeal(id: ID!) : Seal
 
+  # 更新签章信息、签章使用权限
+  updateSeal(id: ID!, userFilters: String) 
+
+  # 分级授权：签章管理权限 
+  updateSealAdmins(id: ID!, adminFilters: String, filter: SealFilter) 
 }
  
 type SignatureConfiguration {
@@ -85,6 +92,12 @@ type Seal {
   kind: String
   # 证书
   certificate: Certificate 
+  # 印章权限：可使用的人员身份列表 
+  # UserFilter参考定义：https://github.com/infoplus/docs/wiki/UserFilter 
+  userFilters: String 
+  # 印章权限：可管理的人员身份列表 
+  # UserFilter参考定义：https://github.com/infoplus/docs/wiki/UserFilter 
+  adminFilters: String 
 }
 
 # 证书
@@ -216,6 +229,19 @@ type SignatureApp {
   # 流程应用名称
   text: String 
 }
+
+
+# 印章过滤器
+input SealFilter { 
+  # 数据权限过滤器
+  data: DataFilter 
+}
+
+# 数据权限过滤器 
+input DataFilter {
+  # 仅支持 "seal" （按印章的 adminFilters 过滤） 
+  in: [ String! ]
+} 
 
 ```
 
