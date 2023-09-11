@@ -40,6 +40,7 @@ POST /user/{id}/notification/{ids}?action=read @return Response<Notification>
      "channels":[{string}],         // 通知推送渠道数组，内置渠道为email和sms，其他渠道需通过ChannelAPI定制
      "emails":[{string}],           // 收信人邮件列表，对应于email渠道
      "phones":[{string}],           // 收信人手机列表，对应于sms渠道 
+     "bizId":String,                //uuid发送方提供,用于关联发送方具体业务
      "users":[{                     // 收信人列表，对应于其他渠道，比如外部ChannelAPI
          "id":{guid},                   // 无意义的唯一id
          "name":{string},               // 实名
