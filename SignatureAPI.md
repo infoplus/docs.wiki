@@ -72,8 +72,10 @@ type Mutation {
 type SignatureConfiguration {
   # 签章选择器URI地址 
   sealSelector: String 
-  # 签章生成器URI地址 
+  # 签章生成器URI地址，PC端，通过链接 
   sealGenerator: String 
+  # 签章生成器URI地址，移动端，通过扫码 
+  sealGeneratorBarcode: String 
   # 是否支持文本签名，默认 false  
   sealText: Boolean 
   # 是否支持签章增删，默认 false  
