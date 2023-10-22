@@ -429,6 +429,7 @@ Task API 提供工作流、任务相关的查询接口
 | visibility | string  | 如果为"all"，不隐藏步骤。要起应用token或者管理员token   |
 | entryRef   | int     | 用户参与过的流水号，用于子流程查询的权限判断（2020/04新增）  |
 | includeAncestors   | boolean | 如果为true且为子流程，额外返回ancestors结构*（2020/04新增）  |
+| includeCcUserFilters   | boolean | 如果为true且为子流程，额外返回手工抄送权限信息（2022/10新增）  |
 
 * 注：由于某些步骤可能对用户不可见，ancestors不一定连续，且最大返回16层。
 
