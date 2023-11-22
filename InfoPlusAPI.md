@@ -303,7 +303,10 @@ Task API 提供工作流、任务相关的查询接口
         "timestamp": {long},    // 时间戳
         "tags": {string}        // 动态的类型：[INSTANCE_ADMIN|INSTANCE_KILL|INSTANCE_WITHDRAW]
     }],
-    "ancestors": [{process}]    // 祖先流程，近当前流程为“子流程”时有效
+    "ancestors": [{process}],   // 祖先流程，近当前流程为“子流程”时有效
+    "permission": {             // 注意：此结构默认不返回，需通过参数指定 `includePermission = true`
+        "ccUser": {boolean}     // 该流程实例是否有可手工抄送的步骤，2023/11新增 
+    }
 }
 ```
 * Task：需要用户办理的任务。不存在并发的Process最多只有一个当前任务；并发后可有多个。
@@ -343,8 +346,9 @@ Task API 提供工作流、任务相关的查询接口
     "actioners": [{profile}],      // 可办理人列表，仅用于GraphQL查询，2018/09新增
     "reviewers": [{profile}],      // 被抄送人列表，仅用于GraphQL查询，2018/09新增  
     "permission": {
-        "print":{boolean},         // 该步骤是否支持打印
-        "remind":{boolean}         // 该步骤是否允许催办，2020/03新增
+        "print": {boolean},        // 该步骤是否支持打印
+        "remind": {boolean},       // 该步骤是否允许催办，2020/03新增
+        "ccUserFilters": {string}  // 对于允许手工抄送的步骤，可抄送的用户身份（格式参考UserFilter文档）。2023/10新增
     }
 }
 ```
@@ -411,7 +415,8 @@ Task API 提供工作流、任务相关的查询接口
 | start	  | integer | 分页起始条序号，0下标
 | limit	  | integer | 分页返回条数，不给此参数则返回条目数由系统来决定。
 | order      | string   | 格式 **"{field} \[desc\|asc\]"**，2018/10新增 
-
+| includeAncestors   | boolean | 如果为true且为子流程，额外返回ancestors结构*（2020/04新增）  |
+| includePermission  | boolean | 如果为true，额外返回 permission 结构（2023/11新增）  |
 
 * 搜索逻辑（keyword参数）详述  
   * keyword的分词逻辑是"空格或逗号分隔"  
@@ -429,7 +434,7 @@ Task API 提供工作流、任务相关的查询接口
 | visibility | string  | 如果为"all"，不隐藏步骤。要起应用token或者管理员token   |
 | entryRef   | int     | 用户参与过的流水号，用于子流程查询的权限判断（2020/04新增）  |
 | includeAncestors   | boolean | 如果为true且为子流程，额外返回ancestors结构*（2020/04新增）  |
-| includeCcUserFilters   | boolean | 如果为true且为子流程，额外返回手工抄送权限信息（2022/10新增）  |
+| includeCcUserFilters   | boolean | 如果为true且为子流程，额外返回手工抄送权限信息（2023/10新增）  |
 
 * 注：由于某些步骤可能对用户不可见，ancestors不一定连续，且最大返回16层。
 
