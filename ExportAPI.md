@@ -1,3 +1,5 @@
+* 异步GraphQL版本请参考 [ExportAPI v2](https://github.com/ketanyun/docs/wiki/ExportAPIv2)
+
 # API 1.1 导出Word/PDF/PNG  
 * 根据Word模版（docx格式），填充表单数据并导出为docx或pdf或png文件。 
 * png文件每页一个  
