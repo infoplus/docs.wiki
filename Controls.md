@@ -532,6 +532,8 @@ flyout窗口中的页面同样需要引用[infoplus.sdk.js](https://github.com/i
 	11 数学函数isNaN parseInt parseFloat abs acos asin atan atan2 ceil cos exp floor log max min pow random round sin sqrt tan 其中isNaN是对js原生函数isNaN的封装，parseInt和parseFloat和javascript中原生的两个解析int float类型的函数作用相同，其余函数和Math类里的同名方法作用相同，详细请参考javascript文档。<br>
 	12 params 可以将传递给这个函数的参数传递给动态动作，用于支持动态动作的多参数。params函数可以省略函数名，即只用一对小括号将参数括起来即可，例如params($fieldUser.organize,true)和($fieldUser.organize,true)是等价的。
 
+$viewWidth==640 PC端 $viewWidth < 640 移动端
+
 #### 表单字段的值与对象
 
 　　表达式中用到表单字段时，可以直接用其值也可以用其对象，多数情况下用值就可以满足需求，例如$fieldA表示字段fieldA的值，如果想用表单对象，那么需要在字段名后面跟上Ref表示引用对象，例如$fieldARef表示引用fieldA字段对应的控件对象，这个控件对象中会封装一些属性供表达式中使用。
