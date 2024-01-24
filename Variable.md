@@ -44,6 +44,7 @@
 | _VAR_NOW_MONTH | 当前时间:月 |
 | _VAR_NOW_DAY | 当前时间:日 |
 | _VAR_RELEASE | 当前实例的是否时正式，ture或者false |
+| _VAR_URL | 当前表单的链接 |
 
 # User类型的属性 
 * Type说明：
