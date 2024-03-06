@@ -60,7 +60,7 @@
 | userCodesFiltered | 数据源 | 学工号列表（[UserFilter](Controls#suggester)过滤后的三元组）|
 | organizeCode | string | 所在部门代码（所有三元组中索引最高的） |
 | organizeName | string | 所在部门名称（与organizeCode对应） |
-| organize ｜ 数据源 | 所在部门列表（所有三元组） | 
+| organize | 数据源 | 所在部门列表（所有三元组） | 
 | organizeFiltered | 数据源 | 所在部门列表（[UserFilter](Controls#suggester)过滤后的三元组） | 
 | indepOrganize| 键值对/数据源 | 所在独立部门/列表（所有三元组中索引最高的） |
 | indepOrganizeFiltered | 数据源 | 所在独立部门/列表（[UserFilter](Controls#suggester)过滤后的三元组） |
