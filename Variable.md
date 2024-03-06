@@ -122,7 +122,8 @@ return "some";
 ```
 
 # 通知提醒模版变量
- 
+* 以下变量仅支持freemarker语法，变量替换方式仅支持[FormData](FormData)和内部变量
+
 | Var         |   Type    |  Explain     | 
 |:------------|:----------|:------------|
 | URI_TASK_CENTER  | URL | 办事大厅URL，来自租户配置  |
@@ -139,7 +140,7 @@ return "some";
 | tasks[].app  | [App](https://github.com/infoplus/docs/wiki/InfoPlusAPI#2x-task-api) | 待办任务所属应用 |
 | tasks[].process  | [Process](https://github.com/infoplus/docs/wiki/InfoPlusAPI#2x-task-api) | 待办任务所输流水 |
 | tasks[].instanceName  | String | 同 process.name，待废弃 |
-| 各表单字段 | 同表单字段 | 仅步骤模版提醒支持，合并提醒不支持 |
+| 各表单字段和内部变量 | 同字段名 | 仅步骤模版提醒支持，合并提醒不支持 |
 
 
 
