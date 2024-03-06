@@ -121,4 +121,26 @@ if (passedCount == size) return "all";
 return "some";
 ```
 
+# 通知提醒模版变量
+ 
+| Var         |   Type    |  Explain     | 
+|:------------|:----------|:------------|
+| URI_TASK_CENTER  | URL | 办事大厅URL，来自租户配置  |
+| user  | User | 用户，来自用户表 |
+| user.trueName  | String | 用户：姓名 |
+| user.tenantUserId  | String | 用户：账号 |
+| user.openid  | String | 用户：openid，可为空 |
+| user.userName  | String | 用户：用户名，可为空 |
+| user.email  | String | 用户：邮箱，可为空 |
+| user.phone  | String | 用户：手机，可为空 |
+| tasks  | List<UserTask> | 待办任务数组 |
+| tasks[].url  | URL | 待办任务办理地址 |
+| tasks[].name  | URL | 待办步骤名 |
+| tasks[].app  | [App](https://github.com/infoplus/docs/wiki/InfoPlusAPI#2x-task-api) | 待办任务所属应用 |
+| tasks[].process  | [Process](https://github.com/infoplus/docs/wiki/InfoPlusAPI#2x-task-api) | 待办任务所输流水 |
+| tasks[].instanceName  | String | 同 process.name，待废弃 |
+| 各表单字段 | 同表单字段 | 仅步骤模版提醒支持，合并提醒不支持 |
+
+
+
 
