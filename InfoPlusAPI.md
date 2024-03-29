@@ -908,6 +908,14 @@ d）3为完整的第一步Task数据结构的JSON
 ```php
 [8.1] GET "/stats/apps" @returns Response<App>  
 ```
+
+* 参数   
+
+| Parameter | Type  |  Description   |  
+|----------:|:------|:---------------| 
+|start     |long | 统计范围：流程发起时间最小值的Unix时间戳 |
+|finish     |long    | 统计范围：流程发起时间最大值的Unix时间戳  |
+
 * App主要字段: { processCount, creationDate, release, tags }  
 * 前台可呈现的统计结果建议：  
 a) 按tag分类的应用（即流程）数饼图  
