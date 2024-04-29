@@ -71,7 +71,7 @@ type Mutation {
  
 type SignatureConfiguration { 
   # API版本，用于兼容性判断 
-  apiVersion: String 
+  apiVersion: Int 
   # 签章选择器URI地址 
   sealSelector: String 
   # 签章生成器URI地址，PC端，通过链接 
