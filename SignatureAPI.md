@@ -69,7 +69,9 @@ type Mutation {
   updateSealAdmins(id: ID!, adminFilters: String, filter: SealFilter) 
 }
  
-type SignatureConfiguration {
+type SignatureConfiguration { 
+  # API版本，用于兼容性判断 
+  apiVersion: String 
   # 签章选择器URI地址 
   sealSelector: String 
   # 签章生成器URI地址，PC端，通过链接 
@@ -80,6 +82,8 @@ type SignatureConfiguration {
   sealText: Boolean 
   # 是否支持签章增删，默认 false  
   sealEdit: Boolean
+  # 功能特征列表，20240429 新增
+  features: [ String! ]
 }
 
 # 一个电子印章 
