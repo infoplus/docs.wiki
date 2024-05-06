@@ -83,7 +83,7 @@ type SignatureConfiguration {
   # 是否支持签章增删，默认 false  
   sealEdit: Boolean
   # 功能特征列表，20240429 新增
-  # "unique-personal-seal": 没用户只支持一个手写签名
+  # "unique-personal-seal": 每用户只支持一个手写签名
   features: [ String! ]
 }
 
