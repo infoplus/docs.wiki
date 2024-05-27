@@ -54,7 +54,7 @@ Wildcard         "*" | "#"
 | :Teacher | 所有`教师` | 
 | *:Teacher | 同上 | 
 | SW:Teacher,Computer:Teacher | `计算机系`及其所有下属部门的所有`教师` | 
-| SW:Student,History:Teacher | `软件系`的所有`教师`和`历史学院`的所有`学生` | 
+| SW:Student,History:Teacher | `软件系`的所有`学生`和`历史学院`的所有`教师` | 
 | ::007 | 用户ID为007的用户 | 
 | ::* | 所有用户（Everyone） |
 | Computer:Teacher,-SW:Teacher | `计算机系`及其所有下属部门的所有`教师`，排除`软件系`及其所有下属部门的`教师` | 
