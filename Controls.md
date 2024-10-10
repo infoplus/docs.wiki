@@ -90,7 +90,7 @@ integer    | int | 整型 |
 double     | dbl | 浮点型 |
 boolean    | bln | 布尔型 |
 date       | dte | 日期，Unix时间戳,记录了1970年1月1日（00:00:00 GMT）以来的秒数 |
-datetime   | dtm | 时间，Unix时间戳,记录了1970年1月1日（00:00:00 GMT）以来的秒数 |
+dateTime   | dtm | 时间，Unix时间戳,记录了1970年1月1日（00:00:00 GMT）以来的秒数 |
 time       | tm | 时间，记录了从00:00:00到该时刻以来的秒数 |
 User       | Usr | 用户账号，KV格式 |
 Organize   | Org | 组织机构，KV格式 |
@@ -340,7 +340,7 @@ List  | Ls | 回车分隔的字符串，每行存储一个控件值，2019新增
 名称：标签<br>
 用途：用于显示，不能编辑内容<br>
 推荐使用infopath控件：文本框<br>
-支持的数据类型：string,anyURI,XHTML,integer,double,boolean,date,datetime,Code,User,Organize<br>
+支持的数据类型：string,anyURI,XHTML,integer,double,boolean,date,dateTime,Code,User,Organize<br>
 #### Hidden
 名称：隐藏字段<br>
 用途：用于只记录字段值，但是在界面中不显示<br>
