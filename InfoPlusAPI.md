@@ -417,6 +417,7 @@ Task API 提供工作流、任务相关的查询接口
 | order      | string   | 格式 **"{field} \[desc\|asc\]"**，2018/10新增 
 | includeAncestors   | boolean | 如果为true且为子流程，额外返回ancestors结构*（2020/04新增）  |
 | includePermission  | boolean | 如果为true，额外返回 permission 结构（2023/11新增）  |
+| includeOwnerDepts  | boolean | 如果为true，额外返回创建人有权限的部门列表（2025/01新增）  |
 
 * 搜索逻辑（keyword参数）详述  
   * keyword的分词逻辑是"空格或逗号分隔"  
