@@ -200,6 +200,7 @@ v2和v2d，区别是：v2针对的流程数据是正式数据；v2d针对的流�
 | FavoriteApps  | 集合  | String  | 用户收藏的应用，Element建议为应用代码  
 | FavoriteTasks | 集合  | Integer | 用户置顶的流程，Element建议为流水号  
 | FavoriteTags  | 集合  | String  | 用户收藏的标签，Element建议为标签本身  
+| FavoriteForwarders | 集合 | JSON | 常用转交人，用于自由流 
   
 * 可任意指定
 * value 即集合中元素，1.4和1.5分别用于在集合中增加、删除一个元素
