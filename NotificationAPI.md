@@ -40,7 +40,11 @@ POST /user/{id}/notification/{ids}?action=read @return Response<Notification>
      "channels":[{string}],         // 通知推送渠道数组，内置渠道为email和sms，其他渠道需通过ChannelAPI定制
      "emails":[{string}],           // 收信人邮件列表，对应于email渠道
      "phones":[{string}],           // 收信人手机列表，对应于sms渠道 
-     "bizId":string,                //uuid发送方提供,用于关联发送方具体业务
+     "bizId":string,                // 用于关联发送方具体业务的UUID。发送方提供，2023/09新增
+     "bizInfo":[{                   // 用于关联发送方具体业务的更复杂的结构。发送方提供，2025/05新增
+       "bizType": {string},           // 业务实体类型，参考`业务类型枚举`[7]
+       "bizIds": [{string}],          // 关联业务标识，内容为对应`bizType`的业务实体标识
+     }],
      "users":[{                     // 收信人列表，对应于其他渠道，比如外部ChannelAPI
          "id":{guid},                   // 无意义的唯一id
          "name":{string},               // 实名
@@ -64,6 +68,8 @@ POST /user/{id}/notification/{ids}?action=read @return Response<Notification>
 4. channels是推送方式数组，例如“channels”:["weixin","weibo","qq"] 。    
 5. 账号主体参考文档：[Principal](https://github.com/ketanyun/docs/wiki/Principal)  
 6. UserFilter格式参考：[UserFilter](https://github.com/infoplus/docs/wiki/UserFilter). 
+7. 业务类型枚举：`WORKFLOW`(流程编码)、`WORKFLOW_ENTRY`(流程流水号)、`WORKFLOW_TASK`(流程流水任务号)
+
 
 # Data structures
 
