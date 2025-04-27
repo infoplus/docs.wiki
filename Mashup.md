@@ -58,7 +58,8 @@
 | cc      | boolean | false | 仅【s6】自动标记为已读   
 | expire  | long    | - | 仅【e5】【s5】，超时Unix时间戳   
 | template| string  | - | 表单视图id，仅用于匿名验真页，可指定使用哪个视图显示   
-| back    | uri/int  | - | 办理成功后的返回地址uri; 如为int则视为按历史栈会跳，即，history.go(-back)   
+| back    | uri/int | - | 办理成功后的返回地址uri; 如为int则视为按历史栈会跳，即，history.go(-back)   
+| snapshot| boolean | - | 仅【s2】，是否当时步骤的快照数据    
 
 * 进一步的back参数解释：
   * 如果uri跨域，会提醒用户并给出倒计时。可通过主题修改此行为 
