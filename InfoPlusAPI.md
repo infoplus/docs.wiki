@@ -333,6 +333,7 @@ Task API 提供工作流、任务相关的查询接口
     "review":{string},            // 办理用户填写的批注信息
     "screen":{string},            // 办理用户使用的终端：desktop/mobile/ios/android/wechat 之一 
     "status":{int},               // 状态：待做(1)，已做(2)，子流程(4) 
+    "withdrawTo":{int},           // 撤回标记。此字段存在则表示本任务无效（已被撤回）
     "thing": {                    // 任务物品
         "id":{uuid},              // 物品Id
         "code":{string},          // 物品条形码
