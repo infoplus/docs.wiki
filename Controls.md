@@ -136,7 +136,7 @@ List  | Ls | 回车分隔的字符串，每行存储一个控件值，2019新增
 | [Map](#map) 			| 地图   | 用于显示位置或者让用户选取位置 |   
 | [Seal](#seal) 		| 印章   | 数字印章的选取和显示 |   
 | [Signature](#signature) 	| 签名   | 对指定表单数据进行签名和验证 |  
-| [UserSelector](#userselector) 	| 用户选择器   | 待完善 |  
+| [UserList](#userlist) 	| 多用户选择器   | - |  
 
 另有2个重复控件: RepeatSection（重复节） RepeatTable（重复表），这两个控件可以是其它控件的容器，重复节和重复表的内容都由多行组成，可以进行行的增、删、上下移功能
 
