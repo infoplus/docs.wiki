@@ -485,6 +485,18 @@ flyout窗口中的页面同样需要引用[infoplus.sdk.js](https://github.com/i
 3. 导航功能：在移动版支持对地图上已经标记的位置进行导航，会调用手机上已经安装的百度地图，高德地图，腾讯地图其中之一，如果都没安装，那么会没有效果。<br>
 4. 初始位置：如果地图没有初值位置，那么会自动定位用户的当前位置，这个需要用户在浏览器弹出询问窗口时点击允许，如果用户拒绝或者无法定位，在系统设置里有个缺省位置LOCATION，地图会以此坐标为中心点，如果这个系统配置为空，那么会以用户所在城市为地图中心点。
 
+#### UserList
+名称：用户多选<br>
+支持的数据类型：List<br>
+
+* List格式为回车分隔的JSON，其结构和 [ProfileAPI](https://github.com/infoplus/docs/wiki/InfoPlusAPI#1x-user-api) 一致但仅有少量属性： 
+
+```javascript
+{
+    "name":{string},        // 实名
+    "account":{string},     // 租户内的用户id，租户唯一  
+}
+```
 
 #### RepeatSection
 #### RepeatTable
