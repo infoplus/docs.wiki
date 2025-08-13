@@ -73,6 +73,7 @@ GET /occupies  @returns Response<Occupy>
     "organizeName": {string},     // not null 
     "parentOrganizeId": {string}, // nullable    
     "independent": {boolean},     // true for top-level depts. sometimes parent=null is only adequate
+    "index": {integer},           // used by sorting, in DESC order, "NULL == 0". since 2025/08
 }
 ```
 
@@ -84,6 +85,7 @@ GET /occupies  @returns Response<Occupy>
     "postName": {string},   // not null 
     "parentCode": {string}, // nullable, parent post code, since 2022/01
     "formal": {boolean},    // true for triple of this post to mark a user's "official" dept  
+    "index": {integer},     // used by sorting, in DESC order, "NULL == 0". since 2025/08
     "bizTypes": [{          // business types(refer to code.name) that related to this posts 
        "bizType": {string}
      }],
