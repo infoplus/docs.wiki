@@ -40,7 +40,8 @@
 | _VAR_ENTRY_NUMBER | 当前流程实例的流水号 |
 | _VAR_STEP_CODE | 当前步骤代码 |
 | _VAR_ADDR | 当前用户IP地址 |
-| _VAR_NOW | 当前时间 |
+| _VAR_NOW | 当前日期 |
+| _VAR_NOW_TIME | 当前时间（适用于time控件） |
 | _VAR_NOW_YEAR | 当前时间:年 |
 | _VAR_NOW_MONTH | 当前时间:月 |
 | _VAR_NOW_DAY | 当前时间:日 |
