@@ -123,6 +123,19 @@ POST /xlsx?template={url}&data={object[][]}&fields={json}&label={boolean}&row={i
 ### row/column:{int}
 * 可选，启始行、列的位置，0下标。默认是0，0 
 
+### 可支持的字段类型（`fields[].type`）
+
+| 类型 | 含义 | 
+|-----|-------|
+| string | 字符串 ｜
+| integer | 数字 ｜
+| boolean | 布尔 ｜
+| double | 浮点型 ｜
+| file | [文件](Controls)，从JSON中提取 ｜
+| doc | [文档](Controls)，从JSON中提取 ｜
+| date | 自动识别：数值型视为Unix时间戳，字符串型格式 'yyyy-MM-dd'｜
+
+
 ## 举例：
 
 ### POST /xlsx
