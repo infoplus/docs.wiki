@@ -374,6 +374,7 @@ Task API 提供工作流、任务相关的查询接口
 | sep	  | boolean | 是否别人发起的，为空表示全部   
 | thing	  | boolean | 是否是物品待收，为空表示全部   
 | entrust | boolean | 是否是委托待办，为空表示false   
+| app | string  | 按应用编码筛选（20251031版新增）
 | appTags | string  | 按应用标签筛选，可逗号多值(逻辑或)（20210815版新增）
 | start	  | integer | 分页起始条序号，0下标
 | limit	  | integer | 分页返回条数，不给此参数则返回条目数由系统来决定。
