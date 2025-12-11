@@ -42,10 +42,10 @@ type Query {
   tasksPaged(cate:String!, userId:String, first: Int, offset: Int, filter:TaskFilter):TaskConnection 
   ###
   # Query【3】：查询用户的流程实例列表
-  #   cate可选范围：[doing|done|completed]，含义：[进行中]已完成|doing+done]
+  #   cate可选范围：[doing|done|completed]，含义：[进行中]已完成|doing+done] order：[create asc|create desc|update asc|update desc]，含义：[创建时间升序]创建时间升序|更新时间升序|更新时间降序]
   #   keyword：[流水号|来源名称|实例名称|发起人账号|发起人姓名]
   ###
-  processes(cate:String!, userId:String, keyword:String, first: Int, offset: Int, filter: ProcessFilter, order: String):ProcessConnection
+  processes(cate:String!, userId:String, keyword:String, page: Int, size: Int, filter: ProcessFilter, order: String):ProcessConnection
   # Query【4】：查询应用自身的流程 
   processesAdmin(cate:String, first: Int, offset: Int, filter: ProcessFilter): ProcessConnection 
   # Query【5】：查询系统及其统计，filter支持 "userId-eq"
