@@ -444,6 +444,18 @@ Task API 提供工作流、任务相关的查询接口
 
 * 注：由于某些步骤可能对用户不可见，ancestors不一定连续，且最大返回16层。
 
+
+```php
+[2.9] GET "/process/{id}/data" @returns Response<Map<String, Object>>
+```
+* 获取指定Process的数据 
+
+| Parameter | Type  |  Description   | 
+|----------:|:------|:---------------|
+| stepId   | int     | 步骤号，优先于流水号（2026/04新增）  |
+| snapshot   | boolean | 如果为true且stepId给出，则返回该步骤的快照数据（2026/04新增）  |
+
+
 ```php
 [2.10] GET "/process/{id}/data/{format}" @returns bytes[]
 ```
