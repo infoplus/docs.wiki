@@ -452,8 +452,7 @@ Task API 提供工作流、任务相关的查询接口
 
 | Parameter | Type  |  Description   | 
 |----------:|:------|:---------------|
-| stepId   | int     | 步骤号，优先于流水号（2026/04新增）  |
-| snapshot   | boolean | 如果为true且stepId给出，则返回该步骤的快照数据（2026/04新增）  |
+| stepId   | int     | 步骤号，可选，如给出返回该步骤的快照数据（2026/04新增）  |
 
 
 ```php
