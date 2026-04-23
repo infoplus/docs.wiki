@@ -123,6 +123,54 @@ if (passedCount == size) return "all";
 return "some";
 ```
 
+```java
+// cal对象功能介绍
+	
+/**
+* 返回当前时间起，第days个工作日的起始时间。当天不考虑在内。比如days为1表示获取下一个工作日的起始时间(0点)。
+* @param days 必须大于零。
+* @param vacationAsWorkDay true表示寒暑假作为工作日，false表示寒暑假不作为工作日
+* @throws CalendarNotSetException 查询要求的时间范围内，日历数据未设置。
+*/
+Date getStartWorkDayFromNow(int days, boolean vacationAsWorkDay) throws CalendarNotSetException;
+
+/**
+* 返回当前时间起，第days个工作日的结束时间。当天不考虑在内。比如days为1表示获取下一个工作日的结束时间(24点)。
+*/
+Date getEndWorkDayFromNow(int days, boolean vacationAsWorkDay) throws CalendarNotSetException;
+
+/**
+* 返回当前时间起，到第days个工作日0点的分钟数。
+*/
+int minutesToStartWorkDayFromNow(int days, boolean vacationAsWorkDay) throws CalendarNotSetException;
+
+/**
+* 返回当前时间起，到第days个工作日24点的分钟数。
+*/
+int minutesToEndWorkDayFromNow(int days, boolean vacationAsWorkDay) throws CalendarNotSetException;
+
+/**
+* 返回当前时间起，第days天的起始时间。当天不考虑在内。比如days为1表示获取明天的起始时间(0点)。
+*/
+Date getStartDayFromNow(int days);
+
+/**
+* 返回当前时间起，第days天的结束时间。当天不考虑在内。比如days为1表示获取明天的结束时间(24点)。
+*/
+Date getEndDayFromNow(int days);
+
+/**
+* 返回当前时间起，到第days天0点的分钟数。
+*/
+int minutesToStartDayFromNow(int days);
+
+/**
+* 返回当前时间起，到第days天24点的分钟数。
+*/
+int minutesToEndWorkFromNow(int days);
+```
+
+
 # 通知提醒模版变量
 * 以下变量仅支持freemarker语法，变量替换方式仅支持[FormData](FormData)和内部变量
 
