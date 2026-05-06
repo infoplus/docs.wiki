@@ -192,6 +192,13 @@ int minutesToEndWorkFromNow(int days);
 | tasks[].instanceName  | String | 同 process.name，待废弃 |
 | 各表单字段和内部变量 | 同字段名 | 仅步骤模版提醒支持，合并提醒不支持 |
 
+# UserInfo控件：个人中心信息填充
+* 填充条件表达式支持如下变量：
+  * `$user`：当前登录用户，属性 `.account` `.name` `.openid`
+  * `$step`：当前流程步骤，属性 `.code` `.name`
+  * `$input`：当前输入控件，属性 `.value` `.field`
+  * `$entity`：查询结果的当前行
+  * 其他所有表单变量 
 
 
 
