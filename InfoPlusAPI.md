@@ -284,6 +284,7 @@ Task API 提供工作流、任务相关的查询接口
     "rating":{int},             // 评价星级，1-5
     "review":{string},          // 评价内容
     "screen":{string},          // 发起人使用的终端：desktop/mobile/ios/android/wechat 之一 
+    "addr":{string},            // 发起人IP地址。仅管理API提供此信息，2026/06新增
     "pendingTasks":{string},    // 当前的待办
     "priority":{string},        // 优先级：normal、important，可为空默认normal
     "tasks":[{task}]            // 任务列表，仅当GET /process/{id} 时有效
@@ -332,6 +333,7 @@ Task API 提供工作流、任务相关的查询接口
     "remark":{string},            // 办理用户填写的备注信息
     "review":{string},            // 办理用户填写的批注信息
     "screen":{string},            // 办理用户使用的终端：desktop/mobile/ios/android/wechat 之一 
+    "addr":{string},              // 办理用户IP地址。需参数includePrivate=true，2026/06新增
     "status":{int},               // 状态：待做(1)，已做(2)，子流程(4) 
     "withdrawTo":{int},           // 撤回标记。此字段存在则表示本任务无效（已被撤回）
     "stepId":{long},              // 步骤Id。2025/07/02新增
@@ -441,6 +443,8 @@ Task API 提供工作流、任务相关的查询接口
 | entryRef   | int     | 用户参与过的流水号，用于子流程查询的权限判断（2020/04新增）  |
 | includeAncestors   | boolean | 如果为true且为子流程，额外返回ancestors结构*（2020/04新增）  |
 | includeCcUserFilters   | boolean | 如果为true且为子流程，额外返回手工抄送权限信息（2023/10新增）  |
+| includePrivate   | boolean | 需管理员权限，额外返回办理人IP地址（2026/06新增）  |
+
 
 * 注：由于某些步骤可能对用户不可见，ancestors不一定连续，且最大返回16层。
 
