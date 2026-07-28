@@ -49,7 +49,7 @@ GET/POST "/file/{id}/meta" @returns Response<File>
 * 获取或修改该文件的meta数据，包含文件名、创建日期、修改日期、文件大小等
 * 举例：
 ```
-curl -XPOST -d '{"meta":{"secure":true,"token":"********"}}' "http://example.com/file?access_token={token}"
+curl -XPOST -d '{"meta":{"secure":true,"token":"********"}}' "http://example.com/file/{id}/meta?access_token={token}"
 ```
 * 可在meta中指定需要生成的缩略图尺寸  
 * 可在meta中制定download参数修改“强制下载”的开关 
